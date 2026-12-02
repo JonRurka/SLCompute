@@ -8,7 +8,7 @@ class slcomputeRecipe(ConanFile):
     package_type = "library"
 
     # Optional metadata
-    license = "MIT"
+    license = "GPL-3.0-or-later"
     author = "Jonathan Rurka, jon@rurka.net"
     # url = "<Package recipe repository url here, for issues about the package>"
     description = "Full port of GNU Science Library to compute shader languages."
