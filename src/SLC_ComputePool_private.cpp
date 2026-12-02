@@ -30,11 +30,15 @@ void ComputePool_private::Init()
 SL_Float ComputePool_private::Get_Float()
 {
 	Logger::LogDebug(LOG_LOC, "Create Float Buffer");
+
+	float* src_data = new float[m_elements];
+	std::fill(src_data, src_data + m_elements, 0.0f);
+
 	SL_Float res = new SL_Float_struct();
 	sl_buffer b{};
 
 	res->pool = this;
-	res->source = nullptr;
+	res->source = src_data;
 
 	if (m_type == PoolType::Dynamic) {
 
@@ -42,7 +46,7 @@ SL_Float ComputePool_private::Get_Float()
 
 		Logger::LogDebug(LOG_LOC, "\tCreate Float Buffer Compute Buffer");
 		b.comp_buffer = ProgramController::CreateBuffer(m_prog_inst, m_elements * res->Stride(), sizeof(float));
-		//b.comp_buffer->SetData(res->source);
+		b.comp_buffer->SetData(res->source);
 	}
 	else if (m_type == PoolType::Static) {
 		res->id = m_static_buffer_idx;
@@ -58,6 +62,9 @@ SL_Float ComputePool_private::Get_Float()
 SL_Float ComputePool_private::Get_Float(std::vector<float> data)
 {
 	Logger::LogDebug(LOG_LOC, "Create Float Buffer");
+
+	SL_ASSERT(data.size() == m_elements, "Source data must equal pool element size!");
+
 	float* src_data = new float[data.size()];
 	memcpy(src_data, data.data(), data.size() * sizeof(float));
 
@@ -89,18 +96,22 @@ SL_Float ComputePool_private::Get_Float(std::vector<float> data)
 SL_Complex ComputePool_private::Get_Complex()
 {
 	Logger::LogDebug(LOG_LOC, "\tCreate Complex Buffer");
+
+	Complex* src_data = new Complex[m_elements];
+	std::fill(src_data, src_data + m_elements, Complex{0.0f, 0.0f});
+
 	SL_Complex res = new SL_Complex_struct();
 	sl_buffer b{};
 
 	res->pool = this;
-	res->source = nullptr;
+	res->source = src_data;
 
 	if (m_type == PoolType::Dynamic) {
 		res->id = 0;
 
 		Logger::LogDebug(LOG_LOC, "\tCreate Complex Buffer Compute Buffer");
 		b.comp_buffer = ProgramController::CreateBuffer(m_prog_inst, m_elements * res->Stride(), sizeof(float));
-		//b.comp_buffer->SetData(res->source);
+		b.comp_buffer->SetData(res->source);
 	}
 	else if (m_type == PoolType::Static) {
 		res->id = m_static_buffer_idx;
@@ -114,6 +125,7 @@ SL_Complex ComputePool_private::Get_Complex()
 
 SL_Complex ComputePool_private::Get_Complex(std::vector<Complex> data)
 {
+	SL_ASSERT(data.size() == m_elements, "Source data must equal pool element size!");
 
 	Complex* src_data = new Complex[data.size()];
 	memcpy(src_data, data.data(), data.size() * sizeof(Complex));
@@ -445,9 +457,12 @@ void ComputePool_private::load_source_data()
 		Flush_Complex(gp_float);
 	}*/
 
-	for (auto& [key, val] : m_pool_buffers) {
-		SL_ASSERT(val.info_buffer->source != nullptr, "Buffer source null!");
-		m_static_buffer->SetData(val.info_buffer->source, val.info_buffer->ID() * sizeof(float), m_elements * val.info_buffer->Stride() * sizeof(float));
+	if (m_type == PoolType::Static) {
+		SL_ASSERT(m_static_buffer != nullptr, "StaticBuffer is null!");
+		for (auto& [key, val] : m_pool_buffers) {
+			SL_ASSERT(val.info_buffer->source != nullptr, "Buffer source null!");
+			m_static_buffer->SetData(val.info_buffer->source, val.info_buffer->ID() * sizeof(float), m_elements * val.info_buffer->Stride() * sizeof(float));
+		}
 	}
 }
 

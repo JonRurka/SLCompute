@@ -213,7 +213,7 @@ slc_type Get_Float(uint p, uint idx){
 
 // #### Complex Accessors ####
 #ifndef INCLUDE_COMPLEX_ACCESSORS
-#define INCLUDE_COMPLEX_ACCESSORS 0
+#define INCLUDE_COMPLEX_ACCESSORS 1
 #endif
 
 #if INCLUDE_COMPLEX_ACCESSORS

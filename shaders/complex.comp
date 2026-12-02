@@ -21,6 +21,7 @@ layout (local_size_x = SIZE_X, local_size_y = SIZE_Y, local_size_z = SIZE_Z) in;
 void main()
 {
 	uint x = gl_GlobalInvocationID.x;
+	if (x >= NUM_ELEMENTS()) return;
 	Execute(x);
 	
 	//FUNC (gl_GlobalInvocationID.x);
