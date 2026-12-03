@@ -5,6 +5,8 @@
 build/
 cmake-build-*/
 
+reference/
+
 # CMake user-local presets (machine-specific)
 CMakeUserPresets.json
 
