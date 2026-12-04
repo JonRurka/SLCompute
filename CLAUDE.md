@@ -87,6 +87,31 @@ A single SPIR-V binary implements multiple SLC functions. Fixed-binding SSBOs dr
 
 `Execute(uint x)` in the shader reads `func_id` from settings and switches to the appropriate `*_main(x)` function.
 
+### Specfunc function pattern
+
+Every specfunc `.inc` file (e.g. `trig.inc`, `exp.inc`) must follow this three-section layout:
+
+1. **Top — selector macros** (`#ifndef` guards, default `false`):
+   ```glsl
+   #ifndef SLC_SF_FOO_USE_GPU_IMPL
+   #define SLC_SF_FOO_USE_GPU_IMPL false
+   #endif
+   ```
+   Setting a macro to `true` forces the GPU path regardless of the `gpu` argument. Default is `false` — the `gpu` parameter drives the decision at runtime.
+
+2. **Middle — implementation helpers** (`_gpu` / `_gsl` variants and any internal helpers):
+   - `slc_sf_foo_gpu(...)` — uses hardware built-ins; may include `#if USL_OPENCL` guards for platform-specific built-ins
+   - `slc_sf_foo_gsl(...)` — portable GSL algorithm port (Horner series, Chebyshev, etc.)
+
+3. **Bottom — selector function** (the public entry point, declared in `specfunc_core.inc`):
+   ```glsl
+   slc_type slc_sf_foo(bool gpu, slc_type x) {
+       if (SLC_SF_FOO_USE_GPU_IMPL || gpu) return slc_sf_foo_gpu(x);
+       return slc_sf_foo_gsl(x);
+   }
+   ```
+   The macro forces GPU when `true`; the `gpu` argument allows the caller to request GPU at runtime. If neither is set, the GSL path runs. `FLT_EXECUTE_FLT1` in `specfunc_imp.inc` passes `true` for the `gpu` argument by default.
+
 ### Shader buffer accessor pitfall
 
 `set_buffer_scalar` / `get_buffer_scalar` in `shaders/libUSL/Buffers.inc` pack scalars into `fvec4[]` as `buf[(N)/4][(N)%4]`. The parentheses around `N` are critical — without them, C/GLSL operator precedence applies `/4` and `%4` only to the last additive term (e.g. `offset + idx*stride + 0/4` evaluates as `offset + idx*stride + 0`), leaving the same raw value for both the array index and the vector component. This writes silently out of bounds on the GPU. Always ensure any index expression passed to these macros is fully parenthesized.

@@ -2,31 +2,31 @@
 #define _SLC_SPECFUNC_TRIG_INC_
 
 #ifndef SLC_SF_SIN_USE_GPU_IMPL
-#define SLC_SF_SIN_USE_GPU_IMPL 1
+#define SLC_SF_SIN_USE_GPU_IMPL false
 #endif
 
 #ifndef SLC_SF_COS_USE_GPU_IMPL
-#define SLC_SF_COS_USE_GPU_IMPL 1
+#define SLC_SF_COS_USE_GPU_IMPL false
 #endif
 
 #ifndef SLC_SF_SINC_USE_GPU_IMPL
-#define SLC_SF_SINC_USE_GPU_IMPL 1
+#define SLC_SF_SINC_USE_GPU_IMPL false
 #endif
 
 #ifndef SLC_SF_LNSINH_USE_GPU_IMPL
-#define SLC_SF_LNSINH_USE_GPU_IMPL 1
+#define SLC_SF_LNSINH_USE_GPU_IMPL false
 #endif
 
 #ifndef SLC_SF_LNCOSH_USE_GPU_IMPL
-#define SLC_SF_LNCOSH_USE_GPU_IMPL 1
+#define SLC_SF_LNCOSH_USE_GPU_IMPL false
 #endif
 
 #ifndef SLC_SF_ANGLE_RESTRICT_SYMM_USE_GPU_IMPL
-#define SLC_SF_ANGLE_RESTRICT_SYMM_USE_GPU_IMPL 1
+#define SLC_SF_ANGLE_RESTRICT_SYMM_USE_GPU_IMPL false
 #endif
 
 #ifndef SLC_SF_ANGLE_RESTRICT_POS_USE_GPU_IMPL
-#define SLC_SF_ANGLE_RESTRICT_POS_USE_GPU_IMPL 1
+#define SLC_SF_ANGLE_RESTRICT_POS_USE_GPU_IMPL false
 #endif
 
 /* Trigonometric functions (gsl_sf_trig) */
@@ -429,64 +429,43 @@ slc_type slc_sf_angle_restrict_pos_gsl(slc_type theta) {
 
 /* =========================================================================
  * Implementation selectors
- * Define <FUNC>_USE_GPU_IMPL=0 before including this file to use the GSL
- * algorithm instead of the hardware built-in for that function.
+ * gpu=true or <FUNC>_USE_GPU_IMPL=true: use hardware built-in.
+ * gpu=false and <FUNC>_USE_GPU_IMPL=false: use GSL algorithm port.
  * ========================================================================= */
 
-slc_type slc_sf_sin(slc_type x) {
-#if SLC_SF_SIN_USE_GPU_IMPL
-    return slc_sf_sin_gpu(x);
-#else
+slc_type slc_sf_sin(bool gpu, slc_type x) {
+    if (SLC_SF_SIN_USE_GPU_IMPL || gpu) return slc_sf_sin_gpu(x);
     return slc_sf_sin_gsl(x);
-#endif
 }
 
-slc_type slc_sf_cos(slc_type x) {
-#if SLC_SF_COS_USE_GPU_IMPL
-    return slc_sf_cos_gpu(x);
-#else
+slc_type slc_sf_cos(bool gpu, slc_type x) {
+    if (SLC_SF_COS_USE_GPU_IMPL || gpu) return slc_sf_cos_gpu(x);
     return slc_sf_cos_gsl(x);
-#endif
 }
 
-slc_type slc_sf_sinc(slc_type x) {
-#if SLC_SF_SINC_USE_GPU_IMPL
-    return slc_sf_sinc_gpu(x);
-#else
+slc_type slc_sf_sinc(bool gpu, slc_type x) {
+    if (SLC_SF_SINC_USE_GPU_IMPL || gpu) return slc_sf_sinc_gpu(x);
     return slc_sf_sinc_gsl(x);
-#endif
 }
 
-slc_type slc_sf_lnsinh(slc_type x) {
-#if SLC_SF_LNSINH_USE_GPU_IMPL
-    return slc_sf_lnsinh_gpu(x);
-#else
+slc_type slc_sf_lnsinh(bool gpu, slc_type x) {
+    if (SLC_SF_LNSINH_USE_GPU_IMPL || gpu) return slc_sf_lnsinh_gpu(x);
     return slc_sf_lnsinh_gsl(x);
-#endif
 }
 
-slc_type slc_sf_lncosh(slc_type x) {
-#if SLC_SF_LNCOSH_USE_GPU_IMPL
-    return slc_sf_lncosh_gpu(x);
-#else
+slc_type slc_sf_lncosh(bool gpu, slc_type x) {
+    if (SLC_SF_LNCOSH_USE_GPU_IMPL || gpu) return slc_sf_lncosh_gpu(x);
     return slc_sf_lncosh_gsl(x);
-#endif
 }
 
-slc_type slc_sf_angle_restrict_symm(slc_type theta) {
-#if SLC_SF_ANGLE_RESTRICT_SYMM_USE_GPU_IMPL
-    return slc_sf_angle_restrict_symm_gpu(theta);
-#else
+slc_type slc_sf_angle_restrict_symm(bool gpu, slc_type theta) {
+    if (SLC_SF_ANGLE_RESTRICT_SYMM_USE_GPU_IMPL || gpu) return slc_sf_angle_restrict_symm_gpu(theta);
     return slc_sf_angle_restrict_symm_gsl(theta);
-#endif
 }
 
-slc_type slc_sf_angle_restrict_pos(slc_type theta) {
-#if SLC_SF_ANGLE_RESTRICT_POS_USE_GPU_IMPL
-    return slc_sf_angle_restrict_pos_gpu(theta);
-#else
+slc_type slc_sf_angle_restrict_pos(bool gpu, slc_type theta) {
+    if (SLC_SF_ANGLE_RESTRICT_POS_USE_GPU_IMPL || gpu) return slc_sf_angle_restrict_pos_gpu(theta);
     return slc_sf_angle_restrict_pos_gsl(theta);
-#endif
 }
 
 #endif

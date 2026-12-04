@@ -143,20 +143,20 @@ Each function exists in two forms: `double gsl_sf_X(params)` (simple, direct ret
 | `gsl_sf_lncosh` | `double x` | `double` | log(cosh(x)) | [specfunc/gsl_sf_trig.h:103](reference/gsl/specfunc/gsl_sf_trig.h) | S | |
 | `gsl_sf_angle_restrict_symm` | `double* theta` | `int` | Restrict θ to (−π, π] in-place | [specfunc/gsl_sf_trig.h:133](reference/gsl/specfunc/gsl_sf_trig.h) | S | |
 | `gsl_sf_angle_restrict_pos` | `double* theta` | `int` | Restrict θ to [0, 2π) in-place | [specfunc/gsl_sf_trig.h:142](reference/gsl/specfunc/gsl_sf_trig.h) | S | |
-| `gsl_sf_exp` | `double x` | `double` | eˣ with error estimate | [specfunc/gsl_sf_exp.h:46](reference/gsl/specfunc/gsl_sf_exp.h) | | G H C |
-| `gsl_sf_expm1` | `double x` | `double` | eˣ−1, accurate for small x | [specfunc/gsl_sf_exp.h:76](reference/gsl/specfunc/gsl_sf_exp.h) | | C |
-| `gsl_sf_exprel` | `double x` | `double` | (eˣ−1)/x, accurate near x=0 | [specfunc/gsl_sf_exp.h:84](reference/gsl/specfunc/gsl_sf_exp.h) | | |
-| `gsl_sf_exprel_2` | `double x` | `double` | 2(eˣ−1−x)/x² | [specfunc/gsl_sf_exp.h:92](reference/gsl/specfunc/gsl_sf_exp.h) | | |
-| `gsl_sf_log` | `double x` | `double` | log(x) | [specfunc/gsl_sf_log.h:45](reference/gsl/specfunc/gsl_sf_log.h) | | G H C |
-| `gsl_sf_log_abs` | `double x` | `double` | log\|x\| | [specfunc/gsl_sf_log.h:53](reference/gsl/specfunc/gsl_sf_log.h) | | |
-| `gsl_sf_log_1plusx` | `double x` | `double` | log(1+x), accurate near x=0 | [specfunc/gsl_sf_log.h:70](reference/gsl/specfunc/gsl_sf_log.h) | | C |
-| `gsl_sf_log_1plusx_mx` | `double x` | `double` | log(1+x)−x | [specfunc/gsl_sf_log.h:78](reference/gsl/specfunc/gsl_sf_log.h) | | |
-| `gsl_sf_erf` | `double x` | `double` | erf(x) = (2/√π)∫₀ˣ e^(−t²) dt | [specfunc/gsl_sf_erf.h:63](reference/gsl/specfunc/gsl_sf_erf.h) | | H C |
-| `gsl_sf_erfc` | `double x` | `double` | erfc(x) = 1−erf(x), stable for large x | [specfunc/gsl_sf_erf.h:46](reference/gsl/specfunc/gsl_sf_erf.h) | | H C |
-| `gsl_sf_log_erfc` | `double x` | `double` | log(erfc(x)) | [specfunc/gsl_sf_erf.h:54](reference/gsl/specfunc/gsl_sf_erf.h) | | |
-| `gsl_sf_erf_Z` | `double x` | `double` | Z(x) = e^(−x²/2)/√(2π) — standard normal PDF | [specfunc/gsl_sf_erf.h:74](reference/gsl/specfunc/gsl_sf_erf.h) | | |
-| `gsl_sf_erf_Q` | `double x` | `double` | Q(x) = P(X>x), X∼N(0,1) — normal tail | [specfunc/gsl_sf_erf.h:75](reference/gsl/specfunc/gsl_sf_erf.h) | | |
-| `gsl_sf_hazard` | `double x` | `double` | h(x) = Z(x)/Q(x) — inverse Mills ratio | [specfunc/gsl_sf_erf.h:86](reference/gsl/specfunc/gsl_sf_erf.h) | | |
+| `gsl_sf_exp` | `double x` | `double` | eˣ with error estimate | [specfunc/gsl_sf_exp.h:46](reference/gsl/specfunc/gsl_sf_exp.h) | S | G H C |
+| `gsl_sf_expm1` | `double x` | `double` | eˣ−1, accurate for small x | [specfunc/gsl_sf_exp.h:76](reference/gsl/specfunc/gsl_sf_exp.h) | S | C |
+| `gsl_sf_exprel` | `double x` | `double` | (eˣ−1)/x, accurate near x=0 | [specfunc/gsl_sf_exp.h:84](reference/gsl/specfunc/gsl_sf_exp.h) | S | |
+| `gsl_sf_exprel_2` | `double x` | `double` | 2(eˣ−1−x)/x² | [specfunc/gsl_sf_exp.h:92](reference/gsl/specfunc/gsl_sf_exp.h) | S | |
+| `gsl_sf_log` | `double x` | `double` | log(x) | [specfunc/gsl_sf_log.h:45](reference/gsl/specfunc/gsl_sf_log.h) | S | G H C |
+| `gsl_sf_log_abs` | `double x` | `double` | log\|x\| | [specfunc/gsl_sf_log.h:53](reference/gsl/specfunc/gsl_sf_log.h) | S | |
+| `gsl_sf_log_1plusx` | `double x` | `double` | log(1+x), accurate near x=0 | [specfunc/gsl_sf_log.h:70](reference/gsl/specfunc/gsl_sf_log.h) | S | C |
+| `gsl_sf_log_1plusx_mx` | `double x` | `double` | log(1+x)−x | [specfunc/gsl_sf_log.h:78](reference/gsl/specfunc/gsl_sf_log.h) | S | |
+| `gsl_sf_erf` | `double x` | `double` | erf(x) = (2/√π)∫₀ˣ e^(−t²) dt | [specfunc/gsl_sf_erf.h:63](reference/gsl/specfunc/gsl_sf_erf.h) | S | C |
+| `gsl_sf_erfc` | `double x` | `double` | erfc(x) = 1−erf(x), stable for large x | [specfunc/gsl_sf_erf.h:46](reference/gsl/specfunc/gsl_sf_erf.h) | S | C |
+| `gsl_sf_log_erfc` | `double x` | `double` | log(erfc(x)) | [specfunc/gsl_sf_erf.h:54](reference/gsl/specfunc/gsl_sf_erf.h) | S | |
+| `gsl_sf_erf_Z` | `double x` | `double` | Z(x) = e^(−x²/2)/√(2π) — standard normal PDF | [specfunc/gsl_sf_erf.h:74](reference/gsl/specfunc/gsl_sf_erf.h) | S | |
+| `gsl_sf_erf_Q` | `double x` | `double` | Q(x) = P(X>x), X∼N(0,1) — normal tail | [specfunc/gsl_sf_erf.h:75](reference/gsl/specfunc/gsl_sf_erf.h) | S | |
+| `gsl_sf_hazard` | `double x` | `double` | h(x) = Z(x)/Q(x) — inverse Mills ratio | [specfunc/gsl_sf_erf.h:86](reference/gsl/specfunc/gsl_sf_erf.h) | S | |
 | `gsl_sf_dawson` | `double x` | `double` | Daw(x) = e^(−x²)∫₀ˣ e^(t²) dt | [specfunc/gsl_sf_dawson.h:47](reference/gsl/specfunc/gsl_sf_dawson.h) | | |
 | `gsl_sf_clausen` | `double x` | `double` | Cl₂(x) = −∫₀ˣ log\|2 sin(t/2)\| dt | [specfunc/gsl_sf_clausen.h:47](reference/gsl/specfunc/gsl_sf_clausen.h) | | |
 | `gsl_sf_dilog` | `double x` | `double` | Li₂(x) = −∫₀ˣ log(1−s)/s ds | [specfunc/gsl_sf_dilog.h:53](reference/gsl/specfunc/gsl_sf_dilog.h) | | |
