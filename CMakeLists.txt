@@ -134,11 +134,22 @@ add_custom_command(
 )
 
 add_custom_command(
+    OUTPUT "${SHADER_DIR}/bin/specfunc.spv"
+    COMMAND ${GLSLC_EXECUTABLE} "${SHADER_DIR}/specfunc.comp" -o "${SHADER_DIR}/bin/specfunc.spv"
+        -MD -MF "${SHADER_DIR}/bin/specfunc.d"
+    DEPENDS "${SHADER_DIR}/specfunc.comp"
+    DEPFILE "${SHADER_DIR}/bin/specfunc.d"
+    COMMENT "Compiling specfunc.comp to SPIR-V"
+    VERBATIM
+)
+
+add_custom_command(
     OUTPUT "${BINARY_RESOURCES_HPP}"
     COMMAND ${Python3_EXECUTABLE} "${CMAKE_SOURCE_DIR}/Embed_Shaders.py"
     DEPENDS
         "${SHADER_DIR}/bin/complex.spv"
         "${SHADER_DIR}/bin/utilities.spv"
+        "${SHADER_DIR}/bin/specfunc.spv"
     WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
     COMMENT "Embedding SPIR-V binaries into binary_resources.hpp"
     VERBATIM

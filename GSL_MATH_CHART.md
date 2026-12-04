@@ -4,8 +4,9 @@ Groups are ordered from simplest average parameter signature to most complex.
 Within each group, functions are ordered from simplest to most complex parameters.
 
 **Parameter notation shorthand**
+
 | Symbol | Type |
-|--------|------|-----------|
+|--------|------|
 | `z` | `gsl_complex` (two doubles: real + imaginary) |
 | `x y r` | `double` scalar |
 | `n m l` | `int` / `unsigned int` |
@@ -17,9 +18,16 @@ Within each group, functions are ordered from simplest to most complex parameter
 | `tau` | `gsl_vector*` (Householder scalars) |
 | `mode` | `gsl_mode_t` (precision flag) |
 
-**Impl** column: ✓ = implemented as a dispatched GPU kernel in SLCompute shaders (see `shaders/libSLC/complex_imp.inc`).
+**Impl** column:
+
+| Symbol | Meaning |
+|--------|---------|
+| `S` | Implemented in GLSL shader (`shaders/libSLC/`) |
+| `C` | Implemented in C++ |
+| `✓` | Passed testing |
 
 **GPU Equiv** column: indicates a direct built-in equivalent exists in the given language (no implementation needed).
+
 | Symbol | Language |
 |--------|----------|
 | `G` | GLSL |
@@ -126,15 +134,15 @@ Each function exists in two forms: `double gsl_sf_X(params)` (simple, direct ret
 
 | Function | Parameters | Returns | Description | Source | Impl | GPU Equiv |
 |----------|------------|---------|-------------|--------|------|-----------|
-| `gsl_sf_sin` | `double x` | `double` | sin(x) with error tracking | [specfunc/gsl_sf_trig.h:46](reference/gsl/specfunc/gsl_sf_trig.h) | | G H C |
-| `gsl_sf_cos` | `double x` | `double` | cos(x) with error tracking | [specfunc/gsl_sf_trig.h:52](reference/gsl/specfunc/gsl_sf_trig.h) | | G H C |
-| `gsl_sf_sinc` | `double x` | `double` | sinc(x) = sin(πx)/(πx) | [specfunc/gsl_sf_trig.h:87](reference/gsl/specfunc/gsl_sf_trig.h) | | |
+| `gsl_sf_sin` | `double x` | `double` | sin(x) with error tracking | [specfunc/gsl_sf_trig.h:46](reference/gsl/specfunc/gsl_sf_trig.h) | S | G H C |
+| `gsl_sf_cos` | `double x` | `double` | cos(x) with error tracking | [specfunc/gsl_sf_trig.h:52](reference/gsl/specfunc/gsl_sf_trig.h) | S | G H C |
+| `gsl_sf_sinc` | `double x` | `double` | sinc(x) = sin(πx)/(πx) | [specfunc/gsl_sf_trig.h:87](reference/gsl/specfunc/gsl_sf_trig.h) | S | |
 | `gsl_sf_sin_pi` | `double x` | `double` | sin(πx), exact for integer x | [specfunc/gsl_sf_sincos_pi.h:46](reference/gsl/specfunc/gsl_sf_sincos_pi.h) | | C |
 | `gsl_sf_cos_pi` | `double x` | `double` | cos(πx), exact for integer x | [specfunc/gsl_sf_sincos_pi.h:52](reference/gsl/specfunc/gsl_sf_sincos_pi.h) | | C |
-| `gsl_sf_lnsinh` | `double x` | `double` | log(sinh(x)) | [specfunc/gsl_sf_trig.h:95](reference/gsl/specfunc/gsl_sf_trig.h) | | |
-| `gsl_sf_lncosh` | `double x` | `double` | log(cosh(x)) | [specfunc/gsl_sf_trig.h:103](reference/gsl/specfunc/gsl_sf_trig.h) | | |
-| `gsl_sf_angle_restrict_symm` | `double* theta` | `int` | Restrict θ to (−π, π] in-place | [specfunc/gsl_sf_trig.h:133](reference/gsl/specfunc/gsl_sf_trig.h) | | |
-| `gsl_sf_angle_restrict_pos` | `double* theta` | `int` | Restrict θ to [0, 2π) in-place | [specfunc/gsl_sf_trig.h:142](reference/gsl/specfunc/gsl_sf_trig.h) | | |
+| `gsl_sf_lnsinh` | `double x` | `double` | log(sinh(x)) | [specfunc/gsl_sf_trig.h:95](reference/gsl/specfunc/gsl_sf_trig.h) | S | |
+| `gsl_sf_lncosh` | `double x` | `double` | log(cosh(x)) | [specfunc/gsl_sf_trig.h:103](reference/gsl/specfunc/gsl_sf_trig.h) | S | |
+| `gsl_sf_angle_restrict_symm` | `double* theta` | `int` | Restrict θ to (−π, π] in-place | [specfunc/gsl_sf_trig.h:133](reference/gsl/specfunc/gsl_sf_trig.h) | S | |
+| `gsl_sf_angle_restrict_pos` | `double* theta` | `int` | Restrict θ to [0, 2π) in-place | [specfunc/gsl_sf_trig.h:142](reference/gsl/specfunc/gsl_sf_trig.h) | S | |
 | `gsl_sf_exp` | `double x` | `double` | eˣ with error estimate | [specfunc/gsl_sf_exp.h:46](reference/gsl/specfunc/gsl_sf_exp.h) | | G H C |
 | `gsl_sf_expm1` | `double x` | `double` | eˣ−1, accurate for small x | [specfunc/gsl_sf_exp.h:76](reference/gsl/specfunc/gsl_sf_exp.h) | | C |
 | `gsl_sf_exprel` | `double x` | `double` | (eˣ−1)/x, accurate near x=0 | [specfunc/gsl_sf_exp.h:84](reference/gsl/specfunc/gsl_sf_exp.h) | | |

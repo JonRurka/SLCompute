@@ -38,7 +38,7 @@
 #endif
 
 #ifdef GLSL
-#define SLC_TYPE(x) (slc_type)(x)
+#define SLC_TYPE(x) slc_type(x)
 #define SLC_CAST(t, x) t(x)
 #define FOUND_LANG
 #endif

@@ -74,9 +74,18 @@
 
 /* other needlessly compulsive abstractions */
 
-#define SLC_IS_ODD(n)  ((n) & 1)
-#define SLC_IS_EVEN(n) (!(SLC_IS_ODD(n)))
-#define SLC_SIGN(x)    ((x) >= 0.0 ? 1 : -1)
+#define SLC_IS_ODD(n)  (((n) & 1) != 0)
+#define SLC_IS_EVEN(n) (((n) & 1) == 0)
+
+#ifndef SLC_SIGN_USE_GPU_IMPL
+#define SLC_SIGN_USE_GPU_IMPL 0
+#endif
+
+#if SLC_SIGN_USE_GPU_IMPL
+#define SLC_SIGN(x) sign(x)
+#else
+#define SLC_SIGN(x) ((x) >= 0.0 ? 1 : -1)
+#endif
 
 /* Return nonzero if x is a real number, i.e. non NaN or infinite. */
 #define SLC_IS_REAL(x) (slc_finite(x))
