@@ -39,15 +39,87 @@
 #define FUNC_ID_SF_ERF_Q                    20
 #define FUNC_ID_SF_HAZARD                   21
 
+// Bessel functions (gsl_sf_bessel)
+#define FUNC_ID_SF_BESSEL_J0                22
+#define FUNC_ID_SF_BESSEL_J1                23
+#define FUNC_ID_SF_BESSEL_Y0                24
+#define FUNC_ID_SF_BESSEL_Y1                25
+#define FUNC_ID_SF_BESSEL_I0                26
+#define FUNC_ID_SF_BESSEL_I1                27
+#define FUNC_ID_SF_BESSEL_K0                28
+#define FUNC_ID_SF_BESSEL_K1                29
+#define FUNC_ID_SF_BESSEL_I0_SCALED         30
+#define FUNC_ID_SF_BESSEL_I1_SCALED         31
+#define FUNC_ID_SF_BESSEL_K0_SCALED         32
+#define FUNC_ID_SF_BESSEL_K1_SCALED         33
+#define FUNC_ID_SF_BESSEL_j0                34
+#define FUNC_ID_SF_BESSEL_j1                35
+#define FUNC_ID_SF_BESSEL_y0                36
+#define FUNC_ID_SF_BESSEL_y1                37
+
+// Transport functions (gsl_sf_transport)
+#define FUNC_ID_SF_TRANSPORT_2              38
+#define FUNC_ID_SF_TRANSPORT_3              39
+#define FUNC_ID_SF_TRANSPORT_4              40
+#define FUNC_ID_SF_TRANSPORT_5              41
+
+// Debye functions (gsl_sf_debye)
+#define FUNC_ID_SF_DEBYE_1                  42
+#define FUNC_ID_SF_DEBYE_2                  43
+#define FUNC_ID_SF_DEBYE_3                  44
+#define FUNC_ID_SF_DEBYE_4                  45
+#define FUNC_ID_SF_DEBYE_5                  46
+#define FUNC_ID_SF_DEBYE_6                  47
+
+// Gamma functions (gsl_sf_gamma)
+#define FUNC_ID_SF_LNGAMMA                  48
+#define FUNC_ID_SF_GAMMA                    57
+#define FUNC_ID_SF_GAMMASTAR                58
+#define FUNC_ID_SF_GAMMAINV                 59
+
+// Psi / Polygamma functions (gsl_sf_psi)
+#define FUNC_ID_SF_PSI                      60
+#define FUNC_ID_SF_PSI_1                    61
+#define FUNC_ID_SF_PSI_1PIY                 62
+
+// Eta / Zeta functions (gsl_sf_zeta)
+#define FUNC_ID_SF_ZETA                     63
+#define FUNC_ID_SF_ZETAM1                   64
+#define FUNC_ID_SF_ETA                      65
+#define FUNC_ID_SF_ETA_INT                  49
+
+// Fermi-Dirac functions (gsl_sf_fermi_dirac)
+#define FUNC_ID_SF_FERMI_DIRAC_M1           50
+#define FUNC_ID_SF_FERMI_DIRAC_0            51
+#define FUNC_ID_SF_FERMI_DIRAC_1            52
+#define FUNC_ID_SF_FERMI_DIRAC_2            53
+#define FUNC_ID_SF_FERMI_DIRAC_MHALF        54
+#define FUNC_ID_SF_FERMI_DIRAC_HALF         55
+#define FUNC_ID_SF_FERMI_DIRAC_3HALF        56
+
 
 
 
 // Combinations of result buffers, and parameter type presets
 
-#define FLT_EXECUTE_FLT1(func, idx)\
+#define FLT_EXECUTE_INT1(func, idx)\
+    write_res_float(idx,            \
+        func(                       \
+            INT(Get_Float(1, idx))  \
+            )                       \
+        );
+
+#define FLT_EXECUTE_GPU_FLT1(func, idx)\
     write_res_float(idx,        \
         func(                   \
             true,               \
+            Get_Float(1, idx)   \
+            )                   \
+        );
+
+#define FLT_EXECUTE_FLT1(func, idx)\
+    write_res_float(idx,        \
+        func(                   \
             Get_Float(1, idx)   \
             )                   \
         );
@@ -65,33 +137,91 @@
 // Function implementations
 
 // Trigonometric special functions
-IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_sin)
-IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_cos)
-IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_sinc)
-IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_lnsinh)
-IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_lncosh)
-IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_angle_restrict_symm)
-IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_angle_restrict_pos)
+IMPLEMENT(FLT_EXECUTE_GPU_FLT1, slc_sf_sin)
+IMPLEMENT(FLT_EXECUTE_GPU_FLT1, slc_sf_cos)
+IMPLEMENT(FLT_EXECUTE_GPU_FLT1, slc_sf_sinc)
+IMPLEMENT(FLT_EXECUTE_GPU_FLT1, slc_sf_lnsinh)
+IMPLEMENT(FLT_EXECUTE_GPU_FLT1, slc_sf_lncosh)
+IMPLEMENT(FLT_EXECUTE_GPU_FLT1, slc_sf_angle_restrict_symm)
+IMPLEMENT(FLT_EXECUTE_GPU_FLT1, slc_sf_angle_restrict_pos)
 
 // Exponential special functions
 IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_exp)
-IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_expm1)
-IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_exprel)
-IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_exprel_2)
+IMPLEMENT(FLT_EXECUTE_GPU_FLT1, slc_sf_expm1)
+IMPLEMENT(FLT_EXECUTE_GPU_FLT1, slc_sf_exprel)
+IMPLEMENT(FLT_EXECUTE_GPU_FLT1, slc_sf_exprel_2)
 
 // Logarithm special functions
 IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_log)
 IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_log_abs)
-IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_log_1plusx)
-IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_log_1plusx_mx)
+IMPLEMENT(FLT_EXECUTE_GPU_FLT1, slc_sf_log_1plusx)
+IMPLEMENT(FLT_EXECUTE_GPU_FLT1, slc_sf_log_1plusx_mx)
 
 // Error functions
-IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_erfc)
-IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_log_erfc)
-IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_erf)
+IMPLEMENT(FLT_EXECUTE_GPU_FLT1, slc_sf_erfc)
+IMPLEMENT(FLT_EXECUTE_GPU_FLT1, slc_sf_log_erfc)
+IMPLEMENT(FLT_EXECUTE_GPU_FLT1, slc_sf_erf)
 IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_erf_Z)
-IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_erf_Q)
-IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_hazard)
+IMPLEMENT(FLT_EXECUTE_GPU_FLT1, slc_sf_erf_Q)
+IMPLEMENT(FLT_EXECUTE_GPU_FLT1, slc_sf_hazard)
+
+// Bessel functions
+IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_bessel_J0)
+IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_bessel_J1)
+IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_bessel_Y0)
+IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_bessel_Y1)
+IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_bessel_I0)
+IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_bessel_I1)
+IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_bessel_K0)
+IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_bessel_K1)
+IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_bessel_I0_scaled)
+IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_bessel_I1_scaled)
+IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_bessel_K0_scaled)
+IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_bessel_K1_scaled)
+IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_bessel_j0)
+IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_bessel_j1)
+IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_bessel_y0)
+IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_bessel_y1)
+
+// Transport functions
+IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_transport_2)
+IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_transport_3)
+IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_transport_4)
+IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_transport_5)
+
+// Debye functions
+IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_debye_1)
+IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_debye_2)
+IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_debye_3)
+IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_debye_4)
+IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_debye_5)
+IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_debye_6)
+
+// Gamma functions
+IMPLEMENT(FLT_EXECUTE_GPU_FLT1, slc_sf_lngamma)
+IMPLEMENT(FLT_EXECUTE_GPU_FLT1, slc_sf_gamma)
+IMPLEMENT(FLT_EXECUTE_GPU_FLT1, slc_sf_gammastar)
+IMPLEMENT(FLT_EXECUTE_GPU_FLT1, slc_sf_gammainv)
+
+// Psi / Polygamma functions
+IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_psi)
+IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_psi_1)
+IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_psi_1piy)
+
+// Eta / Zeta functions
+IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_zeta)
+IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_zetam1)
+IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_eta)
+IMPLEMENT(FLT_EXECUTE_INT1, slc_sf_eta_int)
+
+// Fermi-Dirac functions
+IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_fermi_dirac_m1)
+IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_fermi_dirac_0)
+IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_fermi_dirac_1)
+IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_fermi_dirac_2)
+IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_fermi_dirac_mhalf)
+IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_fermi_dirac_half)
+IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_fermi_dirac_3half)
 
 
 
@@ -128,6 +258,64 @@ void Execute(uint x) {
 		case FUNC_ID_SF_ERF_Z:                  slc_sf_erf_Z_main(x);                  break;
 		case FUNC_ID_SF_ERF_Q:                  slc_sf_erf_Q_main(x);                  break;
 		case FUNC_ID_SF_HAZARD:                 slc_sf_hazard_main(x);                 break;
+
+		// Bessel functions
+		case FUNC_ID_SF_BESSEL_J0:              slc_sf_bessel_J0_main(x);              break;
+		case FUNC_ID_SF_BESSEL_J1:              slc_sf_bessel_J1_main(x);              break;
+		case FUNC_ID_SF_BESSEL_Y0:              slc_sf_bessel_Y0_main(x);              break;
+		case FUNC_ID_SF_BESSEL_Y1:              slc_sf_bessel_Y1_main(x);              break;
+		case FUNC_ID_SF_BESSEL_I0:              slc_sf_bessel_I0_main(x);              break;
+		case FUNC_ID_SF_BESSEL_I1:              slc_sf_bessel_I1_main(x);              break;
+		case FUNC_ID_SF_BESSEL_K0:              slc_sf_bessel_K0_main(x);              break;
+		case FUNC_ID_SF_BESSEL_K1:              slc_sf_bessel_K1_main(x);              break;
+		case FUNC_ID_SF_BESSEL_I0_SCALED:       slc_sf_bessel_I0_scaled_main(x);       break;
+		case FUNC_ID_SF_BESSEL_I1_SCALED:       slc_sf_bessel_I1_scaled_main(x);       break;
+		case FUNC_ID_SF_BESSEL_K0_SCALED:       slc_sf_bessel_K0_scaled_main(x);       break;
+		case FUNC_ID_SF_BESSEL_K1_SCALED:       slc_sf_bessel_K1_scaled_main(x);       break;
+		case FUNC_ID_SF_BESSEL_j0:              slc_sf_bessel_j0_main(x);              break;
+		case FUNC_ID_SF_BESSEL_j1:              slc_sf_bessel_j1_main(x);              break;
+		case FUNC_ID_SF_BESSEL_y0:              slc_sf_bessel_y0_main(x);              break;
+		case FUNC_ID_SF_BESSEL_y1:              slc_sf_bessel_y1_main(x);              break;
+
+		// Transport functions
+		case FUNC_ID_SF_TRANSPORT_2:            slc_sf_transport_2_main(x);            break;
+		case FUNC_ID_SF_TRANSPORT_3:            slc_sf_transport_3_main(x);            break;
+		case FUNC_ID_SF_TRANSPORT_4:            slc_sf_transport_4_main(x);            break;
+		case FUNC_ID_SF_TRANSPORT_5:            slc_sf_transport_5_main(x);            break;
+
+		// Debye functions
+		case FUNC_ID_SF_DEBYE_1:                slc_sf_debye_1_main(x);                break;
+		case FUNC_ID_SF_DEBYE_2:                slc_sf_debye_2_main(x);                break;
+		case FUNC_ID_SF_DEBYE_3:                slc_sf_debye_3_main(x);                break;
+		case FUNC_ID_SF_DEBYE_4:                slc_sf_debye_4_main(x);                break;
+		case FUNC_ID_SF_DEBYE_5:                slc_sf_debye_5_main(x);                break;
+		case FUNC_ID_SF_DEBYE_6:                slc_sf_debye_6_main(x);                break;
+
+		// Gamma functions
+		case FUNC_ID_SF_LNGAMMA:                slc_sf_lngamma_main(x);                break;
+		case FUNC_ID_SF_GAMMA:                  slc_sf_gamma_main(x);                  break;
+		case FUNC_ID_SF_GAMMASTAR:              slc_sf_gammastar_main(x);              break;
+		case FUNC_ID_SF_GAMMAINV:               slc_sf_gammainv_main(x);               break;
+
+		// Psi / Polygamma functions
+		case FUNC_ID_SF_PSI:                    slc_sf_psi_main(x);                    break;
+		case FUNC_ID_SF_PSI_1:                  slc_sf_psi_1_main(x);                  break;
+		case FUNC_ID_SF_PSI_1PIY:               slc_sf_psi_1piy_main(x);               break;
+
+		// Eta / Zeta functions
+		case FUNC_ID_SF_ZETA:                   slc_sf_zeta_main(x);                   break;
+		case FUNC_ID_SF_ZETAM1:                 slc_sf_zetam1_main(x);                 break;
+		case FUNC_ID_SF_ETA:                    slc_sf_eta_main(x);                    break;
+		case FUNC_ID_SF_ETA_INT:                slc_sf_eta_int_main(x);                break;
+
+		// Fermi-Dirac functions
+		case FUNC_ID_SF_FERMI_DIRAC_M1:         slc_sf_fermi_dirac_m1_main(x);         break;
+		case FUNC_ID_SF_FERMI_DIRAC_0:          slc_sf_fermi_dirac_0_main(x);          break;
+		case FUNC_ID_SF_FERMI_DIRAC_1:          slc_sf_fermi_dirac_1_main(x);          break;
+		case FUNC_ID_SF_FERMI_DIRAC_2:          slc_sf_fermi_dirac_2_main(x);          break;
+		case FUNC_ID_SF_FERMI_DIRAC_MHALF:      slc_sf_fermi_dirac_mhalf_main(x);      break;
+		case FUNC_ID_SF_FERMI_DIRAC_HALF:       slc_sf_fermi_dirac_half_main(x);       break;
+		case FUNC_ID_SF_FERMI_DIRAC_3HALF:      slc_sf_fermi_dirac_3half_main(x);      break;
 
 		default: break;
 	}

@@ -164,49 +164,49 @@ Each function exists in two forms: `double gsl_sf_X(params)` (simple, direct ret
 | `gsl_sf_lambert_Wm1` | `double x` | `double` | W₋₁(x): secondary branch, −1/e≤x<0 | [specfunc/gsl_sf_lambert.h:64](reference/gsl/specfunc/gsl_sf_lambert.h) | | |
 | `gsl_sf_synchrotron_1` | `double x` | `double` | x·∫ₓ∞ K_{5/3}(t) dt | [specfunc/gsl_sf_synchrotron.h:46](reference/gsl/specfunc/gsl_sf_synchrotron.h) | | |
 | `gsl_sf_synchrotron_2` | `double x` | `double` | x·K_{2/3}(x) | [specfunc/gsl_sf_synchrotron.h:55](reference/gsl/specfunc/gsl_sf_synchrotron.h) | | |
-| `gsl_sf_transport_2` | `double x` | `double` | J₂(x) = ∫₀ˣ t²eᵗ/(eᵗ−1)² dt | [specfunc/gsl_sf_transport.h:49](reference/gsl/specfunc/gsl_sf_transport.h) | | |
-| `gsl_sf_transport_3` | `double x` | `double` | J₃(x) | [specfunc/gsl_sf_transport.h:57](reference/gsl/specfunc/gsl_sf_transport.h) | | |
-| `gsl_sf_transport_4` | `double x` | `double` | J₄(x) | [specfunc/gsl_sf_transport.h:65](reference/gsl/specfunc/gsl_sf_transport.h) | | |
-| `gsl_sf_transport_5` | `double x` | `double` | J₅(x) | [specfunc/gsl_sf_transport.h:73](reference/gsl/specfunc/gsl_sf_transport.h) | | |
-| `gsl_sf_debye_1` | `double x` | `double` | D₁(x) = (1/x)∫₀ˣ t/(eᵗ−1) dt | [specfunc/gsl_sf_debye.h:48](reference/gsl/specfunc/gsl_sf_debye.h) | | |
-| `gsl_sf_debye_2` | `double x` | `double` | D₂(x) | [specfunc/gsl_sf_debye.h:56](reference/gsl/specfunc/gsl_sf_debye.h) | | |
-| `gsl_sf_debye_3` | `double x` | `double` | D₃(x) | [specfunc/gsl_sf_debye.h:64](reference/gsl/specfunc/gsl_sf_debye.h) | | |
-| `gsl_sf_debye_4` | `double x` | `double` | D₄(x) | [specfunc/gsl_sf_debye.h:72](reference/gsl/specfunc/gsl_sf_debye.h) | | |
-| `gsl_sf_debye_5` | `double x` | `double` | D₅(x) | [specfunc/gsl_sf_debye.h:79](reference/gsl/specfunc/gsl_sf_debye.h) | | |
-| `gsl_sf_debye_6` | `double x` | `double` | D₆(x) | [specfunc/gsl_sf_debye.h:86](reference/gsl/specfunc/gsl_sf_debye.h) | | |
-| `gsl_sf_fermi_dirac_m1` | `double x` | `double` | F₋₁(x) = e^x/(1+e^x) | [specfunc/gsl_sf_fermi_dirac.h:56](reference/gsl/specfunc/gsl_sf_fermi_dirac.h) | | |
-| `gsl_sf_fermi_dirac_0` | `double x` | `double` | F₀(x) = log(1+eˣ) | [specfunc/gsl_sf_fermi_dirac.h:64](reference/gsl/specfunc/gsl_sf_fermi_dirac.h) | | |
-| `gsl_sf_fermi_dirac_1` | `double x` | `double` | F₁(x) | [specfunc/gsl_sf_fermi_dirac.h:72](reference/gsl/specfunc/gsl_sf_fermi_dirac.h) | | |
-| `gsl_sf_fermi_dirac_2` | `double x` | `double` | F₂(x) | [specfunc/gsl_sf_fermi_dirac.h:80](reference/gsl/specfunc/gsl_sf_fermi_dirac.h) | | |
-| `gsl_sf_fermi_dirac_mhalf` | `double x` | `double` | F₋½(x) | [specfunc/gsl_sf_fermi_dirac.h:97](reference/gsl/specfunc/gsl_sf_fermi_dirac.h) | | |
-| `gsl_sf_fermi_dirac_half` | `double x` | `double` | F½(x) | [specfunc/gsl_sf_fermi_dirac.h:105](reference/gsl/specfunc/gsl_sf_fermi_dirac.h) | | |
-| `gsl_sf_fermi_dirac_3half` | `double x` | `double` | F³/₂(x) | [specfunc/gsl_sf_fermi_dirac.h:113](reference/gsl/specfunc/gsl_sf_fermi_dirac.h) | | |
-| `gsl_sf_gamma` | `double x` | `double` | Γ(x), Lanczos approximation | [specfunc/gsl_sf_gamma.h:67](reference/gsl/specfunc/gsl_sf_gamma.h) | | C |
-| `gsl_sf_lngamma` | `double x` | `double` | log\|Γ(x)\| | [specfunc/gsl_sf_gamma.h:48](reference/gsl/specfunc/gsl_sf_gamma.h) | | C |
-| `gsl_sf_gammastar` | `double x` | `double` | Γ*(x) = Γ(x)/(√(2π) x^(x−½) e^(−x)) | [specfunc/gsl_sf_gamma.h:78](reference/gsl/specfunc/gsl_sf_gamma.h) | | |
-| `gsl_sf_gammainv` | `double x` | `double` | 1/Γ(x), finite at poles | [specfunc/gsl_sf_gamma.h:87](reference/gsl/specfunc/gsl_sf_gamma.h) | | |
-| `gsl_sf_psi` | `double x` | `double` | ψ(x) = Γ'(x)/Γ(x) — digamma | [specfunc/gsl_sf_psi.h:61](reference/gsl/specfunc/gsl_sf_psi.h) | | |
-| `gsl_sf_psi_1` | `double x` | `double` | ψ₁(x) = d²log Γ(x)/dx² — trigamma | [specfunc/gsl_sf_psi.h:99](reference/gsl/specfunc/gsl_sf_psi.h) | | |
-| `gsl_sf_psi_1piy` | `double y` | `double` | ψ(1+iy) for real y | [specfunc/gsl_sf_psi.h:69](reference/gsl/specfunc/gsl_sf_psi.h) | | |
-| `gsl_sf_zeta` | `double s` | `double` | ζ(s) Riemann zeta, s≠1 | [specfunc/gsl_sf_zeta.h:57](reference/gsl/specfunc/gsl_sf_zeta.h) | | |
-| `gsl_sf_zetam1` | `double s` | `double` | ζ(s)−1 | [specfunc/gsl_sf_zeta.h:68](reference/gsl/specfunc/gsl_sf_zeta.h) | | |
-| `gsl_sf_eta` | `double s` | `double` | η(s) = (1−2^(1−s))·ζ(s) Dirichlet eta | [specfunc/gsl_sf_zeta.h:107](reference/gsl/specfunc/gsl_sf_zeta.h) | | |
-| `gsl_sf_bessel_J0` | `double x` | `double` | J₀(x) regular cylindrical Bessel | [specfunc/gsl_sf_bessel.h:48](reference/gsl/specfunc/gsl_sf_bessel.h) | | |
-| `gsl_sf_bessel_J1` | `double x` | `double` | J₁(x) | [specfunc/gsl_sf_bessel.h:56](reference/gsl/specfunc/gsl_sf_bessel.h) | | |
-| `gsl_sf_bessel_Y0` | `double x` | `double` | Y₀(x) irregular cylindrical Bessel | [specfunc/gsl_sf_bessel.h:80](reference/gsl/specfunc/gsl_sf_bessel.h) | | |
-| `gsl_sf_bessel_Y1` | `double x` | `double` | Y₁(x) | [specfunc/gsl_sf_bessel.h:89](reference/gsl/specfunc/gsl_sf_bessel.h) | | |
-| `gsl_sf_bessel_I0` | `double x` | `double` | I₀(x) modified cylindrical Bessel, regular | [specfunc/gsl_sf_bessel.h:114](reference/gsl/specfunc/gsl_sf_bessel.h) | | |
-| `gsl_sf_bessel_I1` | `double x` | `double` | I₁(x) | [specfunc/gsl_sf_bessel.h:122](reference/gsl/specfunc/gsl_sf_bessel.h) | | |
-| `gsl_sf_bessel_K0` | `double x` | `double` | K₀(x) modified cylindrical Bessel, irregular | [specfunc/gsl_sf_bessel.h:183](reference/gsl/specfunc/gsl_sf_bessel.h) | | |
-| `gsl_sf_bessel_K1` | `double x` | `double` | K₁(x) | [specfunc/gsl_sf_bessel.h:192](reference/gsl/specfunc/gsl_sf_bessel.h) | | |
-| `gsl_sf_bessel_I0_scaled` | `double x` | `double` | e^(−\|x\|)·I₀(x) | [specfunc/gsl_sf_bessel.h:147](reference/gsl/specfunc/gsl_sf_bessel.h) | | |
-| `gsl_sf_bessel_I1_scaled` | `double x` | `double` | e^(−\|x\|)·I₁(x) | [specfunc/gsl_sf_bessel.h:156](reference/gsl/specfunc/gsl_sf_bessel.h) | | |
-| `gsl_sf_bessel_K0_scaled` | `double x` | `double` | e^x·K₀(x) | [specfunc/gsl_sf_bessel.h:219](reference/gsl/specfunc/gsl_sf_bessel.h) | | |
-| `gsl_sf_bessel_K1_scaled` | `double x` | `double` | e^x·K₁(x) | [specfunc/gsl_sf_bessel.h:229](reference/gsl/specfunc/gsl_sf_bessel.h) | | |
-| `gsl_sf_bessel_j0` | `double x` | `double` | j₀(x) = sin(x)/x — spherical Bessel | [specfunc/gsl_sf_bessel.h:255](reference/gsl/specfunc/gsl_sf_bessel.h) | | |
-| `gsl_sf_bessel_j1` | `double x` | `double` | j₁(x) = sin(x)/x²−cos(x)/x | [specfunc/gsl_sf_bessel.h:263](reference/gsl/specfunc/gsl_sf_bessel.h) | | |
-| `gsl_sf_bessel_y0` | `double x` | `double` | y₀(x) irregular spherical Bessel | [specfunc/gsl_sf_bessel.h:303](reference/gsl/specfunc/gsl_sf_bessel.h) | | |
-| `gsl_sf_bessel_y1` | `double x` | `double` | y₁(x) | [specfunc/gsl_sf_bessel.h:311](reference/gsl/specfunc/gsl_sf_bessel.h) | | |
+| `gsl_sf_transport_2` | `double x` | `double` | J₂(x) = ∫₀ˣ t²eᵗ/(eᵗ−1)² dt | [specfunc/gsl_sf_transport.h:49](reference/gsl/specfunc/gsl_sf_transport.h) | S | |
+| `gsl_sf_transport_3` | `double x` | `double` | J₃(x) | [specfunc/gsl_sf_transport.h:57](reference/gsl/specfunc/gsl_sf_transport.h) | S | |
+| `gsl_sf_transport_4` | `double x` | `double` | J₄(x) | [specfunc/gsl_sf_transport.h:65](reference/gsl/specfunc/gsl_sf_transport.h) | S | |
+| `gsl_sf_transport_5` | `double x` | `double` | J₅(x) | [specfunc/gsl_sf_transport.h:73](reference/gsl/specfunc/gsl_sf_transport.h) | S | |
+| `gsl_sf_debye_1` | `double x` | `double` | D₁(x) = (1/x)∫₀ˣ t/(eᵗ−1) dt | [specfunc/gsl_sf_debye.h:48](reference/gsl/specfunc/gsl_sf_debye.h) | S | |
+| `gsl_sf_debye_2` | `double x` | `double` | D₂(x) | [specfunc/gsl_sf_debye.h:56](reference/gsl/specfunc/gsl_sf_debye.h) | S | |
+| `gsl_sf_debye_3` | `double x` | `double` | D₃(x) | [specfunc/gsl_sf_debye.h:64](reference/gsl/specfunc/gsl_sf_debye.h) | S | |
+| `gsl_sf_debye_4` | `double x` | `double` | D₄(x) | [specfunc/gsl_sf_debye.h:72](reference/gsl/specfunc/gsl_sf_debye.h) | S | |
+| `gsl_sf_debye_5` | `double x` | `double` | D₅(x) | [specfunc/gsl_sf_debye.h:79](reference/gsl/specfunc/gsl_sf_debye.h) | S | |
+| `gsl_sf_debye_6` | `double x` | `double` | D₆(x) | [specfunc/gsl_sf_debye.h:86](reference/gsl/specfunc/gsl_sf_debye.h) | S | |
+| `gsl_sf_fermi_dirac_m1` | `double x` | `double` | F₋₁(x) = e^x/(1+e^x) | [specfunc/gsl_sf_fermi_dirac.h:56](reference/gsl/specfunc/gsl_sf_fermi_dirac.h) | S | |
+| `gsl_sf_fermi_dirac_0` | `double x` | `double` | F₀(x) = log(1+eˣ) | [specfunc/gsl_sf_fermi_dirac.h:64](reference/gsl/specfunc/gsl_sf_fermi_dirac.h) | S | |
+| `gsl_sf_fermi_dirac_1` | `double x` | `double` | F₁(x) | [specfunc/gsl_sf_fermi_dirac.h:72](reference/gsl/specfunc/gsl_sf_fermi_dirac.h) | S | |
+| `gsl_sf_fermi_dirac_2` | `double x` | `double` | F₂(x) | [specfunc/gsl_sf_fermi_dirac.h:80](reference/gsl/specfunc/gsl_sf_fermi_dirac.h) | S | |
+| `gsl_sf_fermi_dirac_mhalf` | `double x` | `double` | F₋½(x) | [specfunc/gsl_sf_fermi_dirac.h:97](reference/gsl/specfunc/gsl_sf_fermi_dirac.h) | S | |
+| `gsl_sf_fermi_dirac_half` | `double x` | `double` | F½(x) | [specfunc/gsl_sf_fermi_dirac.h:105](reference/gsl/specfunc/gsl_sf_fermi_dirac.h) | S | |
+| `gsl_sf_fermi_dirac_3half` | `double x` | `double` | F³/₂(x) | [specfunc/gsl_sf_fermi_dirac.h:113](reference/gsl/specfunc/gsl_sf_fermi_dirac.h) | S | |
+| `gsl_sf_gamma` | `double x` | `double` | Γ(x), Lanczos approximation | [specfunc/gsl_sf_gamma.h:67](reference/gsl/specfunc/gsl_sf_gamma.h) | S | C |
+| `gsl_sf_lngamma` | `double x` | `double` | log\|Γ(x)\| | [specfunc/gsl_sf_gamma.h:48](reference/gsl/specfunc/gsl_sf_gamma.h) | S | C |
+| `gsl_sf_gammastar` | `double x` | `double` | Γ*(x) = Γ(x)/(√(2π) x^(x−½) e^(−x)) | [specfunc/gsl_sf_gamma.h:78](reference/gsl/specfunc/gsl_sf_gamma.h) | S | |
+| `gsl_sf_gammainv` | `double x` | `double` | 1/Γ(x), finite at poles | [specfunc/gsl_sf_gamma.h:87](reference/gsl/specfunc/gsl_sf_gamma.h) | S | |
+| `gsl_sf_psi` | `double x` | `double` | ψ(x) = Γ'(x)/Γ(x) — digamma | [specfunc/gsl_sf_psi.h:61](reference/gsl/specfunc/gsl_sf_psi.h) | S | |
+| `gsl_sf_psi_1` | `double x` | `double` | ψ₁(x) = d²log Γ(x)/dx² — trigamma | [specfunc/gsl_sf_psi.h:99](reference/gsl/specfunc/gsl_sf_psi.h) | S | |
+| `gsl_sf_psi_1piy` | `double y` | `double` | ψ(1+iy) for real y | [specfunc/gsl_sf_psi.h:69](reference/gsl/specfunc/gsl_sf_psi.h) | S | |
+| `gsl_sf_zeta` | `double s` | `double` | ζ(s) Riemann zeta, s≠1 | [specfunc/gsl_sf_zeta.h:57](reference/gsl/specfunc/gsl_sf_zeta.h) | S | |
+| `gsl_sf_zetam1` | `double s` | `double` | ζ(s)−1 | [specfunc/gsl_sf_zeta.h:68](reference/gsl/specfunc/gsl_sf_zeta.h) | S | |
+| `gsl_sf_eta` | `double s` | `double` | η(s) = (1−2^(1−s))·ζ(s) Dirichlet eta | [specfunc/gsl_sf_zeta.h:107](reference/gsl/specfunc/gsl_sf_zeta.h) | S | |
+| `gsl_sf_bessel_J0` | `double x` | `double` | J₀(x) regular cylindrical Bessel | [specfunc/gsl_sf_bessel.h:48](reference/gsl/specfunc/gsl_sf_bessel.h) | S | |
+| `gsl_sf_bessel_J1` | `double x` | `double` | J₁(x) | [specfunc/gsl_sf_bessel.h:56](reference/gsl/specfunc/gsl_sf_bessel.h) | S | |
+| `gsl_sf_bessel_Y0` | `double x` | `double` | Y₀(x) irregular cylindrical Bessel | [specfunc/gsl_sf_bessel.h:80](reference/gsl/specfunc/gsl_sf_bessel.h) | S | |
+| `gsl_sf_bessel_Y1` | `double x` | `double` | Y₁(x) | [specfunc/gsl_sf_bessel.h:89](reference/gsl/specfunc/gsl_sf_bessel.h) | S | |
+| `gsl_sf_bessel_I0` | `double x` | `double` | I₀(x) modified cylindrical Bessel, regular | [specfunc/gsl_sf_bessel.h:114](reference/gsl/specfunc/gsl_sf_bessel.h) | S | |
+| `gsl_sf_bessel_I1` | `double x` | `double` | I₁(x) | [specfunc/gsl_sf_bessel.h:122](reference/gsl/specfunc/gsl_sf_bessel.h) | S | |
+| `gsl_sf_bessel_K0` | `double x` | `double` | K₀(x) modified cylindrical Bessel, irregular | [specfunc/gsl_sf_bessel.h:183](reference/gsl/specfunc/gsl_sf_bessel.h) | S | |
+| `gsl_sf_bessel_K1` | `double x` | `double` | K₁(x) | [specfunc/gsl_sf_bessel.h:192](reference/gsl/specfunc/gsl_sf_bessel.h) | S | |
+| `gsl_sf_bessel_I0_scaled` | `double x` | `double` | e^(−\|x\|)·I₀(x) | [specfunc/gsl_sf_bessel.h:147](reference/gsl/specfunc/gsl_sf_bessel.h) | S | |
+| `gsl_sf_bessel_I1_scaled` | `double x` | `double` | e^(−\|x\|)·I₁(x) | [specfunc/gsl_sf_bessel.h:156](reference/gsl/specfunc/gsl_sf_bessel.h) | S | |
+| `gsl_sf_bessel_K0_scaled` | `double x` | `double` | e^x·K₀(x) | [specfunc/gsl_sf_bessel.h:219](reference/gsl/specfunc/gsl_sf_bessel.h) | S | |
+| `gsl_sf_bessel_K1_scaled` | `double x` | `double` | e^x·K₁(x) | [specfunc/gsl_sf_bessel.h:229](reference/gsl/specfunc/gsl_sf_bessel.h) | S | |
+| `gsl_sf_bessel_j0` | `double x` | `double` | j₀(x) = sin(x)/x — spherical Bessel | [specfunc/gsl_sf_bessel.h:255](reference/gsl/specfunc/gsl_sf_bessel.h) | S | |
+| `gsl_sf_bessel_j1` | `double x` | `double` | j₁(x) = sin(x)/x²−cos(x)/x | [specfunc/gsl_sf_bessel.h:263](reference/gsl/specfunc/gsl_sf_bessel.h) | S | |
+| `gsl_sf_bessel_y0` | `double x` | `double` | y₀(x) irregular spherical Bessel | [specfunc/gsl_sf_bessel.h:303](reference/gsl/specfunc/gsl_sf_bessel.h) | S | |
+| `gsl_sf_bessel_y1` | `double x` | `double` | y₁(x) | [specfunc/gsl_sf_bessel.h:311](reference/gsl/specfunc/gsl_sf_bessel.h) | S | |
 | `gsl_sf_legendre_P1` | `double x` | `double` | P₁(x) = x | [specfunc/gsl_sf_legendre.h:79](reference/gsl/specfunc/gsl_sf_legendre.h) | | |
 | `gsl_sf_legendre_P2` | `double x` | `double` | P₂(x) = (3x²−1)/2 | [specfunc/gsl_sf_legendre.h:80](reference/gsl/specfunc/gsl_sf_legendre.h) | | |
 | `gsl_sf_legendre_P3` | `double x` | `double` | P₃(x) = (5x³−3x)/2 | [specfunc/gsl_sf_legendre.h:81](reference/gsl/specfunc/gsl_sf_legendre.h) | | |

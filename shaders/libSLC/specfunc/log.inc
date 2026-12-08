@@ -99,12 +99,12 @@ slc_type slc_sf_log_1plusx_mx_gsl(slc_type x) {
  * Implementation selectors
  * ========================================================================= */
 
-slc_type slc_sf_log(bool gpu, slc_type x) {
+slc_type slc_sf_log(slc_type x) {
     if (x <= SLC_TYPE(0.0)) return SLC_TYPE(SLC_NAN);
     return log(x);
 }
 
-slc_type slc_sf_log_abs(bool gpu, slc_type x) {
+slc_type slc_sf_log_abs(slc_type x) {
     if (x == SLC_TYPE(0.0)) return SLC_TYPE(SLC_NAN);
     return log(FABS(x));
 }

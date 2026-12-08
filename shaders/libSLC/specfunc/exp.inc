@@ -117,7 +117,7 @@ slc_type slc_sf_exprel_2_gsl(slc_type x) {
  * gpu=false and <FUNC>_USE_GPU_IMPL=false: use GSL algorithm port.
  * ========================================================================= */
 
-slc_type slc_sf_exp(bool gpu, slc_type x) {
+slc_type slc_sf_exp(slc_type x) {
     return exp(x);
 }
 

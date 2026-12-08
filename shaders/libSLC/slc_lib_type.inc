@@ -16,20 +16,27 @@
 #ifdef SLC_FLOAT
 //typedef float slc_type;
 #define slc_type float
+#define slc_result vec2
 #define FOUND_TYPE
 #endif
-	
+
 #ifdef  SLC_DOUBLE
 //typedef double slc_type;
 #define slc_type double
+#define slc_result dvec2
 #define FOUND_TYPE
 #endif
-	
+
 #ifndef FOUND_TYPE
 //typedef float slc_type;
 #define slc_type float
+#define slc_result vec2
 #define SLC_FLOAT
 #endif
+
+/* slc_result: val/err pair returned by helper functions.
+ * .x = value, .y = absolute error estimate.
+ * Construct with slc_result(val, err); access with .x / .y. */
 
 #ifdef HLSL
 #define SLC_TYPE(x) slc_type(x)

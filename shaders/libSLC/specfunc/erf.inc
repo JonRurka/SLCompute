@@ -332,7 +332,7 @@ slc_type slc_sf_erf(bool gpu, slc_type x) {
  * sqrt(2π) = M_SQRT2 * M_SQRTPI
  * ------------------------------------------------------------------------- */
 
-slc_type slc_sf_erf_Z(bool gpu, slc_type x) {
+slc_type slc_sf_erf_Z(slc_type x) {
     return exp(SLC_TYPE(-0.5) * x * x) / (SLC_TYPE(M_SQRT2) * SLC_TYPE(M_SQRTPI));
 }
 
@@ -354,7 +354,7 @@ slc_type slc_sf_erf_Q(bool gpu, slc_type x) {
 
 slc_type slc_sf_hazard(bool gpu, slc_type x) {
     if (x < SLC_TYPE(12.0)) {
-        return slc_sf_erf_Z(gpu, x) / slc_sf_erf_Q(gpu, x);
+        return slc_sf_erf_Z(x) / slc_sf_erf_Q(gpu, x);
     }
     slc_type w = SLC_TYPE(1.0) / (x * x);
     return x / (SLC_TYPE(1.0) + w * (SLC_TYPE(-1.0) + w * (SLC_TYPE(3.0) + w * (SLC_TYPE(-15.0) + w * SLC_TYPE(105.0)))));
