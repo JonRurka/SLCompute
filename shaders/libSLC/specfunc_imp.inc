@@ -19,6 +19,13 @@
 #define FUNC_ID_SF_ANGLE_RESTRICT_SYMM      6
 #define FUNC_ID_SF_ANGLE_RESTRICT_POS       7
 
+// Exact sin/cos at multiples of π (gsl_sf_sincos_pi)
+#define FUNC_ID_SF_SIN_PI                   71
+#define FUNC_ID_SF_COS_PI                   72
+
+// Dawson integral (gsl_sf_dawson)
+#define FUNC_ID_SF_DAWSON                   73
+
 // Exponential special functions (gsl_sf_exp)
 #define FUNC_ID_SF_EXP                      8
 #define FUNC_ID_SF_EXPM1                    9
@@ -88,6 +95,13 @@
 #define FUNC_ID_SF_ETA                      65
 #define FUNC_ID_SF_ETA_INT                  49
 
+// Legendre polynomials (gsl_sf_legendre)
+#define FUNC_ID_SF_LEGENDRE_P1              66
+#define FUNC_ID_SF_LEGENDRE_P2              67
+#define FUNC_ID_SF_LEGENDRE_P3              68
+#define FUNC_ID_SF_LEGENDRE_Q0              69
+#define FUNC_ID_SF_LEGENDRE_Q1              70
+
 // Fermi-Dirac functions (gsl_sf_fermi_dirac)
 #define FUNC_ID_SF_FERMI_DIRAC_M1           50
 #define FUNC_ID_SF_FERMI_DIRAC_0            51
@@ -144,6 +158,13 @@ IMPLEMENT(FLT_EXECUTE_GPU_FLT1, slc_sf_lnsinh)
 IMPLEMENT(FLT_EXECUTE_GPU_FLT1, slc_sf_lncosh)
 IMPLEMENT(FLT_EXECUTE_GPU_FLT1, slc_sf_angle_restrict_symm)
 IMPLEMENT(FLT_EXECUTE_GPU_FLT1, slc_sf_angle_restrict_pos)
+
+// Exact sin/cos at multiples of π
+IMPLEMENT(FLT_EXECUTE_GPU_FLT1, slc_sf_sin_pi)
+IMPLEMENT(FLT_EXECUTE_GPU_FLT1, slc_sf_cos_pi)
+
+// Dawson integral
+IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_dawson)
 
 // Exponential special functions
 IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_exp)
@@ -214,6 +235,13 @@ IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_zetam1)
 IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_eta)
 IMPLEMENT(FLT_EXECUTE_INT1, slc_sf_eta_int)
 
+// Legendre polynomials
+IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_legendre_P1)
+IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_legendre_P2)
+IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_legendre_P3)
+IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_legendre_Q0)
+IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_legendre_Q1)
+
 // Fermi-Dirac functions
 IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_fermi_dirac_m1)
 IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_fermi_dirac_0)
@@ -238,6 +266,13 @@ void Execute(uint x) {
 		case FUNC_ID_SF_LNCOSH:                 slc_sf_lncosh_main(x);                 break;
 		case FUNC_ID_SF_ANGLE_RESTRICT_SYMM:    slc_sf_angle_restrict_symm_main(x);    break;
 		case FUNC_ID_SF_ANGLE_RESTRICT_POS:     slc_sf_angle_restrict_pos_main(x);     break;
+
+		// Exact sin/cos at multiples of π
+		case FUNC_ID_SF_SIN_PI:                 slc_sf_sin_pi_main(x);                 break;
+		case FUNC_ID_SF_COS_PI:                 slc_sf_cos_pi_main(x);                 break;
+
+		// Dawson integral
+		case FUNC_ID_SF_DAWSON:                 slc_sf_dawson_main(x);                 break;
 
 		// Exponential special functions
 		case FUNC_ID_SF_EXP:                    slc_sf_exp_main(x);                    break;
@@ -307,6 +342,13 @@ void Execute(uint x) {
 		case FUNC_ID_SF_ZETAM1:                 slc_sf_zetam1_main(x);                 break;
 		case FUNC_ID_SF_ETA:                    slc_sf_eta_main(x);                    break;
 		case FUNC_ID_SF_ETA_INT:                slc_sf_eta_int_main(x);                break;
+
+		// Legendre polynomials
+		case FUNC_ID_SF_LEGENDRE_P1:            slc_sf_legendre_P1_main(x);            break;
+		case FUNC_ID_SF_LEGENDRE_P2:            slc_sf_legendre_P2_main(x);            break;
+		case FUNC_ID_SF_LEGENDRE_P3:            slc_sf_legendre_P3_main(x);            break;
+		case FUNC_ID_SF_LEGENDRE_Q0:            slc_sf_legendre_Q0_main(x);            break;
+		case FUNC_ID_SF_LEGENDRE_Q1:            slc_sf_legendre_Q1_main(x);            break;
 
 		// Fermi-Dirac functions
 		case FUNC_ID_SF_FERMI_DIRAC_M1:         slc_sf_fermi_dirac_m1_main(x);         break;

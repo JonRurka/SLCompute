@@ -11,6 +11,11 @@ slc_type slc_sf_lncosh (bool gpu, slc_type x);                 /* log(cosh(x)) *
 slc_type slc_sf_angle_restrict_symm (bool gpu, slc_type theta); /* restrict theta to (-PI, PI] */
 slc_type slc_sf_angle_restrict_pos (bool gpu, slc_type theta);  /* restrict theta to [0, 2*PI) */
 
+/* Exact sin/cos at multiples of π (gsl_sf_sincos_pi) */
+
+slc_type slc_sf_sin_pi (bool gpu, slc_type x); /* sin(πx), exact for integer x */
+slc_type slc_sf_cos_pi (bool gpu, slc_type x); /* cos(πx), exact for integer x */
+
 /* Exponential functions (gsl_sf_exp) */
 
 slc_type slc_sf_exp      (slc_type x);                         /* e^x */
@@ -33,6 +38,11 @@ slc_type slc_sf_erf       (bool gpu, slc_type x);              /* erf(x) = (2/sq
 slc_type slc_sf_erf_Z     (slc_type x);                        /* Z(x) = exp(-x^2/2) / sqrt(2*pi), normal PDF */
 slc_type slc_sf_erf_Q     (bool gpu, slc_type x);              /* Q(x) = P(X > x) for X~N(0,1), normal tail */
 slc_type slc_sf_hazard    (bool gpu, slc_type x);              /* H(x) = Z(x)/Q(x), inverse Mills ratio */
+
+/* Dawson integral (gsl_sf_dawson) */
+
+slc_result slc_sf_dawson_r (bool compute_err, slc_type x); /* Daw(x) with error estimate */
+slc_type   slc_sf_dawson   (slc_type x);                   /* Daw(x) = e^(−x²) ∫₀ˣ e^(t²) dt */
 
 /* Bessel functions (gsl_sf_bessel) */
 

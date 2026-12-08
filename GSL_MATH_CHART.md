@@ -137,8 +137,8 @@ Each function exists in two forms: `double gsl_sf_X(params)` (simple, direct ret
 | `gsl_sf_sin` | `double x` | `double` | sin(x) with error tracking | [specfunc/gsl_sf_trig.h:46](reference/gsl/specfunc/gsl_sf_trig.h) | S | G H C |
 | `gsl_sf_cos` | `double x` | `double` | cos(x) with error tracking | [specfunc/gsl_sf_trig.h:52](reference/gsl/specfunc/gsl_sf_trig.h) | S | G H C |
 | `gsl_sf_sinc` | `double x` | `double` | sinc(x) = sin(πx)/(πx) | [specfunc/gsl_sf_trig.h:87](reference/gsl/specfunc/gsl_sf_trig.h) | S | |
-| `gsl_sf_sin_pi` | `double x` | `double` | sin(πx), exact for integer x | [specfunc/gsl_sf_sincos_pi.h:46](reference/gsl/specfunc/gsl_sf_sincos_pi.h) | | C |
-| `gsl_sf_cos_pi` | `double x` | `double` | cos(πx), exact for integer x | [specfunc/gsl_sf_sincos_pi.h:52](reference/gsl/specfunc/gsl_sf_sincos_pi.h) | | C |
+| `gsl_sf_sin_pi` | `double x` | `double` | sin(πx), exact for integer x | [specfunc/gsl_sf_sincos_pi.h:46](reference/gsl/specfunc/gsl_sf_sincos_pi.h) | S | C |
+| `gsl_sf_cos_pi` | `double x` | `double` | cos(πx), exact for integer x | [specfunc/gsl_sf_sincos_pi.h:52](reference/gsl/specfunc/gsl_sf_sincos_pi.h) | S | C |
 | `gsl_sf_lnsinh` | `double x` | `double` | log(sinh(x)) | [specfunc/gsl_sf_trig.h:95](reference/gsl/specfunc/gsl_sf_trig.h) | S | |
 | `gsl_sf_lncosh` | `double x` | `double` | log(cosh(x)) | [specfunc/gsl_sf_trig.h:103](reference/gsl/specfunc/gsl_sf_trig.h) | S | |
 | `gsl_sf_angle_restrict_symm` | `double* theta` | `int` | Restrict θ to (−π, π] in-place | [specfunc/gsl_sf_trig.h:133](reference/gsl/specfunc/gsl_sf_trig.h) | S | |
@@ -157,7 +157,7 @@ Each function exists in two forms: `double gsl_sf_X(params)` (simple, direct ret
 | `gsl_sf_erf_Z` | `double x` | `double` | Z(x) = e^(−x²/2)/√(2π) — standard normal PDF | [specfunc/gsl_sf_erf.h:74](reference/gsl/specfunc/gsl_sf_erf.h) | S | |
 | `gsl_sf_erf_Q` | `double x` | `double` | Q(x) = P(X>x), X∼N(0,1) — normal tail | [specfunc/gsl_sf_erf.h:75](reference/gsl/specfunc/gsl_sf_erf.h) | S | |
 | `gsl_sf_hazard` | `double x` | `double` | h(x) = Z(x)/Q(x) — inverse Mills ratio | [specfunc/gsl_sf_erf.h:86](reference/gsl/specfunc/gsl_sf_erf.h) | S | |
-| `gsl_sf_dawson` | `double x` | `double` | Daw(x) = e^(−x²)∫₀ˣ e^(t²) dt | [specfunc/gsl_sf_dawson.h:47](reference/gsl/specfunc/gsl_sf_dawson.h) | | |
+| `gsl_sf_dawson` | `double x` | `double` | Daw(x) = e^(−x²)∫₀ˣ e^(t²) dt | [specfunc/gsl_sf_dawson.h:47](reference/gsl/specfunc/gsl_sf_dawson.h) | S | |
 | `gsl_sf_clausen` | `double x` | `double` | Cl₂(x) = −∫₀ˣ log\|2 sin(t/2)\| dt | [specfunc/gsl_sf_clausen.h:47](reference/gsl/specfunc/gsl_sf_clausen.h) | | |
 | `gsl_sf_dilog` | `double x` | `double` | Li₂(x) = −∫₀ˣ log(1−s)/s ds | [specfunc/gsl_sf_dilog.h:53](reference/gsl/specfunc/gsl_sf_dilog.h) | | |
 | `gsl_sf_lambert_W0` | `double x` | `double` | W₀(x): principal branch of W·eᵂ=x, x≥−1/e | [specfunc/gsl_sf_lambert.h:50](reference/gsl/specfunc/gsl_sf_lambert.h) | | |
@@ -207,11 +207,11 @@ Each function exists in two forms: `double gsl_sf_X(params)` (simple, direct ret
 | `gsl_sf_bessel_j1` | `double x` | `double` | j₁(x) = sin(x)/x²−cos(x)/x | [specfunc/gsl_sf_bessel.h:263](reference/gsl/specfunc/gsl_sf_bessel.h) | S | |
 | `gsl_sf_bessel_y0` | `double x` | `double` | y₀(x) irregular spherical Bessel | [specfunc/gsl_sf_bessel.h:303](reference/gsl/specfunc/gsl_sf_bessel.h) | S | |
 | `gsl_sf_bessel_y1` | `double x` | `double` | y₁(x) | [specfunc/gsl_sf_bessel.h:311](reference/gsl/specfunc/gsl_sf_bessel.h) | S | |
-| `gsl_sf_legendre_P1` | `double x` | `double` | P₁(x) = x | [specfunc/gsl_sf_legendre.h:79](reference/gsl/specfunc/gsl_sf_legendre.h) | | |
-| `gsl_sf_legendre_P2` | `double x` | `double` | P₂(x) = (3x²−1)/2 | [specfunc/gsl_sf_legendre.h:80](reference/gsl/specfunc/gsl_sf_legendre.h) | | |
-| `gsl_sf_legendre_P3` | `double x` | `double` | P₃(x) = (5x³−3x)/2 | [specfunc/gsl_sf_legendre.h:81](reference/gsl/specfunc/gsl_sf_legendre.h) | | |
-| `gsl_sf_legendre_Q0` | `double x` | `double` | Q₀(x) = ½ log((1+x)/(1−x)) | [specfunc/gsl_sf_legendre.h:89](reference/gsl/specfunc/gsl_sf_legendre.h) | | |
-| `gsl_sf_legendre_Q1` | `double x` | `double` | Q₁(x) = x·Q₀(x)−1 | [specfunc/gsl_sf_legendre.h:97](reference/gsl/specfunc/gsl_sf_legendre.h) | | |
+| `gsl_sf_legendre_P1` | `double x` | `double` | P₁(x) = x | [specfunc/gsl_sf_legendre.h:79](reference/gsl/specfunc/gsl_sf_legendre.h) | S | |
+| `gsl_sf_legendre_P2` | `double x` | `double` | P₂(x) = (3x²−1)/2 | [specfunc/gsl_sf_legendre.h:80](reference/gsl/specfunc/gsl_sf_legendre.h) | S | |
+| `gsl_sf_legendre_P3` | `double x` | `double` | P₃(x) = (5x³−3x)/2 | [specfunc/gsl_sf_legendre.h:81](reference/gsl/specfunc/gsl_sf_legendre.h) | S | |
+| `gsl_sf_legendre_Q0` | `double x` | `double` | Q₀(x) = ½ log((1+x)/(1−x)) | [specfunc/gsl_sf_legendre.h:89](reference/gsl/specfunc/gsl_sf_legendre.h) | S | |
+| `gsl_sf_legendre_Q1` | `double x` | `double` | Q₁(x) = x·Q₀(x)−1 | [specfunc/gsl_sf_legendre.h:97](reference/gsl/specfunc/gsl_sf_legendre.h) | S | |
 
 ### 3b. Single Integer Input
 
