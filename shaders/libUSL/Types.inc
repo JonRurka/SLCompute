@@ -32,6 +32,30 @@
 
 #define FLOAT(val) float(val)
 
+#elif USL_CUDA == 1
+
+#define fvec2 float2
+#define fvec3 float3
+#define fvec4 float4
+
+#define ivec2 int2
+#define ivec3 int3
+#define ivec4 int4
+
+#define uvec2 uint2
+#define uvec3 uint3
+#define uvec4 uint4
+
+// CUDA has no built-in matrix types; row-major struct wrappers
+struct fmat4x4_t { float4 rows[4]; };
+struct fmat3x3_t { float3 rows[3]; };
+#define fmat4x4 fmat4x4_t
+#define fmat3x3 fmat3x3_t
+
+#define INT(val)   (int)(val)
+#define UINT(val)  (unsigned int)(val)
+#define FLOAT(val) (float)(val)
+
 #else // OpenCL or DirectComp
 
 #define fvec2 float2
@@ -84,6 +108,28 @@
 #define UVEC4(x, y, z, w) uvec4(x, y, z, w)
 
 
+
+#elif USL_CUDA == 1
+
+#define FVEC2(x, y) make_float2(x, y)
+
+#define IVEC2(x, y) make_int2(x, y)
+
+#define UVEC2(x, y) make_uint2(x, y)
+
+
+#define FVEC3(x, y, z) make_float3(x, y, z)
+
+#define IVEC3(x, y, z) make_int3(x, y, z)
+
+#define UVEC3(x, y, z) make_uint3(x, y, z)
+
+
+#define FVEC4(x, y, z, w) make_float4(x, y, z, w)
+
+#define IVEC4(x, y, z, w) make_int4(x, y, z, w)
+
+#define UVEC4(x, y, z, w) make_uint4(x, y, z, w)
 
 #elif USL_OPENCL == 1
 
@@ -138,8 +184,21 @@
 
 #define CONST_ARRAY static const
 
+#elif USL_CUDA == 1
+
+#define CONST_ARRAY __device__ const
+
+#elif USL_OPENCL == 1
+
+#define CONST_ARRAY __constant
+
 #endif
-// TODO: OpenCL
+
+#if USL_CUDA == 1
+#define DEVICE_FUNC __device__ __host__
+#else
+#define DEVICE_FUNC
+#endif
 
 
 #endif // _TYPES_INC_

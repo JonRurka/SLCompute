@@ -29,7 +29,7 @@ slc_result slc_cheb_eval_daw(bool compute_err, slc_type x)
     slc_type val = x * d - dd + SLC_TYPE(0.5) * SLC_TYPE(-0.6351734375145949201065127736293e-02); /* j=0  */
     if (compute_err) e += FABS(val);
     slc_type err = compute_err ? SLC_TYPE(SLC_DBL_EPSILON) * e + FABS(SLC_TYPE(-0.6351734375145949201065127736293e-02)) : SLC_TYPE(0.0);
-    return slc_result(val, err);
+    return SLC_RESULT(val, err);
 }
 
 /* -------------------------------------------------------------------------
@@ -75,7 +75,7 @@ slc_result slc_cheb_eval_daw2(bool compute_err, slc_type x)
     slc_type val = x * d - dd + SLC_TYPE(0.5) * SLC_TYPE(-0.56886544105215527114160533733674e-01); /* j=0  */
     if (compute_err) e += FABS(val);
     slc_type err = compute_err ? SLC_TYPE(SLC_DBL_EPSILON) * e + FABS(SLC_TYPE(-0.56886544105215527114160533733674e-01)) : SLC_TYPE(0.0);
-    return slc_result(val, err);
+    return SLC_RESULT(val, err);
 }
 
 /* -------------------------------------------------------------------------
@@ -123,7 +123,7 @@ slc_result slc_cheb_eval_dawa(bool compute_err, slc_type x)
     slc_type val = x * d - dd + SLC_TYPE(0.5) * SLC_TYPE( 0.1690485637765703755422637438849e-01); /* j=0  */
     if (compute_err) e += FABS(val);
     slc_type err = compute_err ? SLC_TYPE(SLC_DBL_EPSILON) * e + FABS(SLC_TYPE( 0.1690485637765703755422637438849e-01)) : SLC_TYPE(0.0);
-    return slc_result(val, err);
+    return SLC_RESULT(val, err);
 }
 
 /* -------------------------------------------------------------------------
@@ -171,7 +171,7 @@ slc_result slc_sf_dawson_r(bool compute_err, slc_type x)
         err = SLC_TYPE(0.0);
     }
 
-    return slc_result(val, err);
+    return SLC_RESULT(val, err);
 }
 slc_type slc_sf_dawson(slc_type x) { return slc_sf_dawson_r(false, x).x; }
 

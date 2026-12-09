@@ -141,7 +141,7 @@ slc_result slc_sf_transport_2_r(bool compute_err, slc_type x) {
     slc_type val, err;
 
     if (x < SLC_TYPE(0.0)) {
-        return slc_result(SLC_TYPE(SLC_NAN), SLC_TYPE(0.0));
+        return SLC_RESULT(SLC_TYPE(SLC_NAN), SLC_TYPE(0.0));
     } else if (x < SLC_TYPE(3.0) * SLC_TYPE(SLC_SQRT_DBL_EPSILON)) {
         val = x;
         err = compute_err ? SLC_TYPE(SLC_DBL_EPSILON) * FABS(x) + x * x * SLC_TYPE(0.5)
@@ -192,7 +192,7 @@ slc_result slc_sf_transport_2_r(bool compute_err, slc_type x) {
         }
     }
 
-    return slc_result(val, err);
+    return SLC_RESULT(val, err);
 }
 
 slc_type slc_sf_transport_2(slc_type x) {
@@ -208,7 +208,7 @@ slc_result slc_sf_transport_3_r(bool compute_err, slc_type x) {
     slc_type val, err;
 
     if (x < SLC_TYPE(0.0)) {
-        return slc_result(SLC_TYPE(SLC_NAN), SLC_TYPE(0.0));
+        return SLC_RESULT(SLC_TYPE(SLC_NAN), SLC_TYPE(0.0));
     } else if (x < SLC_TYPE(3.0) * SLC_TYPE(SLC_SQRT_DBL_EPSILON)) {
         val = SLC_TYPE(0.5) * x * x;
         err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_DBL_EPSILON) * FABS(val)
@@ -260,7 +260,7 @@ slc_result slc_sf_transport_3_r(bool compute_err, slc_type x) {
         }
     }
 
-    return slc_result(val, err);
+    return SLC_RESULT(val, err);
 }
 
 slc_type slc_sf_transport_3(slc_type x) {
@@ -276,7 +276,7 @@ slc_result slc_sf_transport_4_r(bool compute_err, slc_type x) {
     slc_type val, err;
 
     if (x < SLC_TYPE(0.0)) {
-        return slc_result(SLC_TYPE(SLC_NAN), SLC_TYPE(0.0));
+        return SLC_RESULT(SLC_TYPE(SLC_NAN), SLC_TYPE(0.0));
     } else if (x < SLC_TYPE(3.0) * SLC_TYPE(SLC_SQRT_DBL_EPSILON)) {
         val = x * x * x / SLC_TYPE(3.0);
         err = compute_err ? SLC_TYPE(3.0) * SLC_TYPE(SLC_DBL_EPSILON) * FABS(val)
@@ -328,7 +328,7 @@ slc_result slc_sf_transport_4_r(bool compute_err, slc_type x) {
         }
     }
 
-    return slc_result(val, err);
+    return SLC_RESULT(val, err);
 }
 
 slc_type slc_sf_transport_4(slc_type x) {
@@ -344,7 +344,7 @@ slc_result slc_sf_transport_5_r(bool compute_err, slc_type x) {
     slc_type val, err;
 
     if (x < SLC_TYPE(0.0)) {
-        return slc_result(SLC_TYPE(SLC_NAN), SLC_TYPE(0.0));
+        return SLC_RESULT(SLC_TYPE(SLC_NAN), SLC_TYPE(0.0));
     } else if (x < SLC_TYPE(3.0) * SLC_TYPE(SLC_SQRT_DBL_EPSILON)) {
         slc_type x2 = x * x;
         val = x2 * x2 / SLC_TYPE(4.0);
@@ -397,7 +397,7 @@ slc_result slc_sf_transport_5_r(bool compute_err, slc_type x) {
         }
     }
 
-    return slc_result(val, err);
+    return SLC_RESULT(val, err);
 }
 
 slc_type slc_sf_transport_5(slc_type x) {

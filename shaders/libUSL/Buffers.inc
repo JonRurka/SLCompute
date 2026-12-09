@@ -247,6 +247,88 @@ __buffer_name__[__index__] = __value__
 #define get_buffer_object(__buffer_name__, __index__) \
 __buffer_name__[__index__]
 
+//  ############### CUDA ###############
+#elif USL_CUDA == 1
+
+// buffers for vector types
+#define read_buffer(__type__, __binding_num__, __name__) \
+__device__ const __type__* __name__;
+
+#define readwrite_buffer(__type__, __binding_num__, __name__) \
+__device__ __type__* __name__;
+
+// buffers for primitive scalar types
+#define read_buffer_float(__binding_num__, __name__) \
+read_buffer(float, __binding_num__, __name__)
+
+#define readwrite_buffer_float(__binding_num__, __name__) \
+readwrite_buffer(float, __binding_num__, __name__)
+
+#define read_buffer_int(__binding_num__, __name__) \
+read_buffer(int, __binding_num__, __name__)
+
+#define readwrite_buffer_int(__binding_num__, __name__) \
+readwrite_buffer(int, __binding_num__, __name__)
+
+#define read_buffer_uint(__binding_num__, __name__) \
+read_buffer(unsigned int, __binding_num__, __name__)
+
+#define readwrite_buffer_uint(__binding_num__, __name__) \
+readwrite_buffer(unsigned int, __binding_num__, __name__)
+
+// buffers for user defined structs
+#define read_buffer_struct(__type__, __binding_num__, __name__) \
+__device__ const struct __type__* __name__;
+
+#define readwrite_buffer_struct(__type__, __binding_num__, __name__) \
+__device__ struct __type__* __name__;
+
+// textures
+#define read_texture_2D()
+
+#define readwrite_texture_2D()
+
+#define read_texture_3D()
+
+#define readwrite_texture_3D()
+
+// accessors
+
+// INTERNAL USE ONLY
+#define set_buffer_value(__buffer_name__, __index__, __value__) \
+__buffer_name__[__index__] = __value__
+
+// INTERNAL USE ONLY
+#define get_buffer_value(__buffer_name__, __index__) \
+__buffer_name__[__index__]
+
+
+#define set_buffer_scalar(__buffer_name__, __index__, __value__) \
+set_buffer_value(__buffer_name__, __index__, __value__)
+
+#define get_buffer_scalar(__buffer_name__, __index__) \
+get_buffer_value(__buffer_name__, __index__)
+
+
+#define set_buffer_vector(__buffer_name__, __index__, __value__) \
+set_buffer_value(__buffer_name__, __index__, __value__)
+
+#define get_buffer_vector(__buffer_name__, __index__) \
+get_buffer_value(__buffer_name__, __index__)
+
+
+#define set_buffer_named_element(__buffer_name__, __index__, __element_name__, __element_ind__, __value__) \
+__buffer_name__[__index__].__element_name__ = __value__
+
+#define get_buffer_named_element(__buffer_name__, __index__, __element_name__, __element_ind__) \
+__buffer_name__[__index__].__element_name__
+
+#define set_buffer_object(__buffer_name__, __index__, __value__) \
+__buffer_name__[__index__] = __value__
+
+#define get_buffer_object(__buffer_name__, __index__) \
+__buffer_name__[__index__]
+
 #endif
 
 

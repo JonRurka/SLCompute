@@ -158,12 +158,24 @@ Each function exists in two forms: `double gsl_sf_X(params)` (simple, direct ret
 | `gsl_sf_erf_Q` | `double x` | `double` | Q(x) = P(X>x), X∼N(0,1) — normal tail | [specfunc/gsl_sf_erf.h:75](reference/gsl/specfunc/gsl_sf_erf.h) | S | |
 | `gsl_sf_hazard` | `double x` | `double` | h(x) = Z(x)/Q(x) — inverse Mills ratio | [specfunc/gsl_sf_erf.h:86](reference/gsl/specfunc/gsl_sf_erf.h) | S | |
 | `gsl_sf_dawson` | `double x` | `double` | Daw(x) = e^(−x²)∫₀ˣ e^(t²) dt | [specfunc/gsl_sf_dawson.h:47](reference/gsl/specfunc/gsl_sf_dawson.h) | S | |
-| `gsl_sf_clausen` | `double x` | `double` | Cl₂(x) = −∫₀ˣ log\|2 sin(t/2)\| dt | [specfunc/gsl_sf_clausen.h:47](reference/gsl/specfunc/gsl_sf_clausen.h) | | |
-| `gsl_sf_dilog` | `double x` | `double` | Li₂(x) = −∫₀ˣ log(1−s)/s ds | [specfunc/gsl_sf_dilog.h:53](reference/gsl/specfunc/gsl_sf_dilog.h) | | |
-| `gsl_sf_lambert_W0` | `double x` | `double` | W₀(x): principal branch of W·eᵂ=x, x≥−1/e | [specfunc/gsl_sf_lambert.h:50](reference/gsl/specfunc/gsl_sf_lambert.h) | | |
-| `gsl_sf_lambert_Wm1` | `double x` | `double` | W₋₁(x): secondary branch, −1/e≤x<0 | [specfunc/gsl_sf_lambert.h:64](reference/gsl/specfunc/gsl_sf_lambert.h) | | |
-| `gsl_sf_synchrotron_1` | `double x` | `double` | x·∫ₓ∞ K_{5/3}(t) dt | [specfunc/gsl_sf_synchrotron.h:46](reference/gsl/specfunc/gsl_sf_synchrotron.h) | | |
-| `gsl_sf_synchrotron_2` | `double x` | `double` | x·K_{2/3}(x) | [specfunc/gsl_sf_synchrotron.h:55](reference/gsl/specfunc/gsl_sf_synchrotron.h) | | |
+| `gsl_sf_expint_E1` | `double x` | `double` | E₁(x) = ∫ₓ∞ e^(−t)/t dt, x≠0 | [specfunc/gsl_sf_expint.h:47](reference/gsl/specfunc/gsl_sf_expint.h) | | |
+| `gsl_sf_expint_E2` | `double x` | `double` | E₂(x) = ∫₁∞ e^(−xt)/t² dt, x≠0 | [specfunc/gsl_sf_expint.h:56](reference/gsl/specfunc/gsl_sf_expint.h) | | |
+| `gsl_sf_expint_E1_scaled` | `double x` | `double` | eˣ·E₁(x), x≠0 | [specfunc/gsl_sf_expint.h:74](reference/gsl/specfunc/gsl_sf_expint.h) | | |
+| `gsl_sf_expint_E2_scaled` | `double x` | `double` | eˣ·E₂(x), x≠0 | [specfunc/gsl_sf_expint.h:83](reference/gsl/specfunc/gsl_sf_expint.h) | | |
+| `gsl_sf_expint_Ei` | `double x` | `double` | Ei(x) = PV∫₋∞ˣ eᵗ/t dt, x≠0 | [specfunc/gsl_sf_expint.h:101](reference/gsl/specfunc/gsl_sf_expint.h) | | |
+| `gsl_sf_expint_Ei_scaled` | `double x` | `double` | e^(−x)·Ei(x), x≠0 | [specfunc/gsl_sf_expint.h:110](reference/gsl/specfunc/gsl_sf_expint.h) | | |
+| `gsl_sf_Shi` | `double x` | `double` | Shi(x) = ∫₀ˣ sinh(t)/t dt | [specfunc/gsl_sf_expint.h:118](reference/gsl/specfunc/gsl_sf_expint.h) | | |
+| `gsl_sf_Chi` | `double x` | `double` | Chi(x) = γ_E + log(x) + ∫₀ˣ (cosh(t)−1)/t dt, x≠0 | [specfunc/gsl_sf_expint.h:127](reference/gsl/specfunc/gsl_sf_expint.h) | | |
+| `gsl_sf_expint_3` | `double x` | `double` | Ei₃(x) = ∫₀ˣ e^(−t³) dt, x≥0 | [specfunc/gsl_sf_expint.h:136](reference/gsl/specfunc/gsl_sf_expint.h) | | |
+| `gsl_sf_Si` | `double x` | `double` | Si(x) = ∫₀ˣ sin(t)/t dt | [specfunc/gsl_sf_expint.h:144](reference/gsl/specfunc/gsl_sf_expint.h) | | |
+| `gsl_sf_Ci` | `double x` | `double` | Ci(x) = −∫ₓ∞ cos(t)/t dt, x>0 | [specfunc/gsl_sf_expint.h:153](reference/gsl/specfunc/gsl_sf_expint.h) | | |
+| `gsl_sf_atanint` | `double x` | `double` | AtanInt(x) = ∫₀ˣ arctan(t)/t dt | [specfunc/gsl_sf_expint.h:162](reference/gsl/specfunc/gsl_sf_expint.h) | | |
+| `gsl_sf_clausen` | `double x` | `double` | Cl₂(x) = −∫₀ˣ log\|2 sin(t/2)\| dt | [specfunc/gsl_sf_clausen.h:47](reference/gsl/specfunc/gsl_sf_clausen.h) | S | |
+| `gsl_sf_dilog` | `double x` | `double` | Li₂(x) = −∫₀ˣ log(1−s)/s ds | [specfunc/gsl_sf_dilog.h:53](reference/gsl/specfunc/gsl_sf_dilog.h) | S | |
+| `gsl_sf_lambert_W0` | `double x` | `double` | W₀(x): principal branch of W·eᵂ=x, x≥−1/e | [specfunc/gsl_sf_lambert.h:50](reference/gsl/specfunc/gsl_sf_lambert.h) | S | |
+| `gsl_sf_lambert_Wm1` | `double x` | `double` | W₋₁(x): secondary branch, −1/e≤x<0 | [specfunc/gsl_sf_lambert.h:64](reference/gsl/specfunc/gsl_sf_lambert.h) | S | |
+| `gsl_sf_synchrotron_1` | `double x` | `double` | x·∫ₓ∞ K_{5/3}(t) dt | [specfunc/gsl_sf_synchrotron.h:46](reference/gsl/specfunc/gsl_sf_synchrotron.h) | S | |
+| `gsl_sf_synchrotron_2` | `double x` | `double` | x·K_{2/3}(x) | [specfunc/gsl_sf_synchrotron.h:55](reference/gsl/specfunc/gsl_sf_synchrotron.h) | S | |
 | `gsl_sf_transport_2` | `double x` | `double` | J₂(x) = ∫₀ˣ t²eᵗ/(eᵗ−1)² dt | [specfunc/gsl_sf_transport.h:49](reference/gsl/specfunc/gsl_sf_transport.h) | S | |
 | `gsl_sf_transport_3` | `double x` | `double` | J₃(x) | [specfunc/gsl_sf_transport.h:57](reference/gsl/specfunc/gsl_sf_transport.h) | S | |
 | `gsl_sf_transport_4` | `double x` | `double` | J₄(x) | [specfunc/gsl_sf_transport.h:65](reference/gsl/specfunc/gsl_sf_transport.h) | S | |
@@ -217,19 +229,19 @@ Each function exists in two forms: `double gsl_sf_X(params)` (simple, direct ret
 
 | Function | Parameters | Returns | Description | Source | Impl | GPU Equiv |
 |----------|------------|---------|-------------|--------|------|-----------|
-| `gsl_sf_fact` | `unsigned int n` | `double` | n! | [specfunc/gsl_sf_gamma.h:120](reference/gsl/specfunc/gsl_sf_gamma.h) | | |
-| `gsl_sf_doublefact` | `unsigned int n` | `double` | n!! | [specfunc/gsl_sf_gamma.h:128](reference/gsl/specfunc/gsl_sf_gamma.h) | | |
-| `gsl_sf_lnfact` | `unsigned int n` | `double` | log(n!) | [specfunc/gsl_sf_gamma.h:137](reference/gsl/specfunc/gsl_sf_gamma.h) | | |
-| `gsl_sf_lndoublefact` | `unsigned int n` | `double` | log(n!!) | [specfunc/gsl_sf_gamma.h:145](reference/gsl/specfunc/gsl_sf_gamma.h) | | |
-| `gsl_sf_zeta_int` | `int n` | `double` | ζ(n) for integer n | [specfunc/gsl_sf_zeta.h:47](reference/gsl/specfunc/gsl_sf_zeta.h) | | |
-| `gsl_sf_zetam1_int` | `int n` | `double` | ζ(n)−1 | [specfunc/gsl_sf_zeta.h:79](reference/gsl/specfunc/gsl_sf_zeta.h) | | |
-| `gsl_sf_eta_int` | `int n` | `double` | η(n) Dirichlet eta for integer n | [specfunc/gsl_sf_zeta.h:98](reference/gsl/specfunc/gsl_sf_zeta.h) | | |
-| `gsl_sf_psi_int` | `int n` | `double` | ψ(n) digamma for integer n | [specfunc/gsl_sf_psi.h:52](reference/gsl/specfunc/gsl_sf_psi.h) | | |
-| `gsl_sf_psi_1_int` | `int n` | `double` | ψ₁(n) trigamma for integer n | [specfunc/gsl_sf_psi.h:90](reference/gsl/specfunc/gsl_sf_psi.h) | | |
-| `gsl_sf_bessel_zero_J0` | `unsigned int s` | `double` | s-th zero of J₀ | [specfunc/gsl_sf_bessel.h:528](reference/gsl/specfunc/gsl_sf_bessel.h) | | |
-| `gsl_sf_bessel_zero_J1` | `unsigned int s` | `double` | s-th zero of J₁ | [specfunc/gsl_sf_bessel.h:536](reference/gsl/specfunc/gsl_sf_bessel.h) | | |
-| `gsl_sf_hermite` | `int n, double x` | `double` | H_n(x) physicists' Hermite polynomial | [specfunc/gsl_sf_hermite.h:46](reference/gsl/specfunc/gsl_sf_hermite.h) | | |
-| `gsl_sf_hermite_prob` | `int n, double x` | `double` | He_n(x) probabilists' Hermite polynomial | [specfunc/gsl_sf_hermite.h:42](reference/gsl/specfunc/gsl_sf_hermite.h) | | |
+| `gsl_sf_fact` | `unsigned int n` | `double` | n! | [specfunc/gsl_sf_gamma.h:120](reference/gsl/specfunc/gsl_sf_gamma.h) | S | |
+| `gsl_sf_doublefact` | `unsigned int n` | `double` | n!! | [specfunc/gsl_sf_gamma.h:128](reference/gsl/specfunc/gsl_sf_gamma.h) | S | |
+| `gsl_sf_lnfact` | `unsigned int n` | `double` | log(n!) | [specfunc/gsl_sf_gamma.h:137](reference/gsl/specfunc/gsl_sf_gamma.h) | S | |
+| `gsl_sf_lndoublefact` | `unsigned int n` | `double` | log(n!!) | [specfunc/gsl_sf_gamma.h:145](reference/gsl/specfunc/gsl_sf_gamma.h) | S | |
+| `gsl_sf_zeta_int` | `int n` | `double` | ζ(n) for integer n | [specfunc/gsl_sf_zeta.h:47](reference/gsl/specfunc/gsl_sf_zeta.h) | S | |
+| `gsl_sf_zetam1_int` | `int n` | `double` | ζ(n)−1 | [specfunc/gsl_sf_zeta.h:79](reference/gsl/specfunc/gsl_sf_zeta.h) | S | |
+| `gsl_sf_eta_int` | `int n` | `double` | η(n) Dirichlet eta for integer n | [specfunc/gsl_sf_zeta.h:98](reference/gsl/specfunc/gsl_sf_zeta.h) | S | |
+| `gsl_sf_psi_int` | `int n` | `double` | ψ(n) digamma for integer n | [specfunc/gsl_sf_psi.h:52](reference/gsl/specfunc/gsl_sf_psi.h) | S | |
+| `gsl_sf_psi_1_int` | `int n` | `double` | ψ₁(n) trigamma for integer n | [specfunc/gsl_sf_psi.h:90](reference/gsl/specfunc/gsl_sf_psi.h) | S | |
+| `gsl_sf_bessel_zero_J0` | `unsigned int s` | `double` | s-th zero of J₀ | [specfunc/gsl_sf_bessel.h:528](reference/gsl/specfunc/gsl_sf_bessel.h) | S | |
+| `gsl_sf_bessel_zero_J1` | `unsigned int s` | `double` | s-th zero of J₁ | [specfunc/gsl_sf_bessel.h:536](reference/gsl/specfunc/gsl_sf_bessel.h) | S | |
+| `gsl_sf_hermite` | `int n, double x` | `double` | H_n(x) physicists' Hermite polynomial | [specfunc/gsl_sf_hermite.h:46](reference/gsl/specfunc/gsl_sf_hermite.h) | S | |
+| `gsl_sf_hermite_prob` | `int n, double x` | `double` | He_n(x) probabilists' Hermite polynomial | [specfunc/gsl_sf_hermite.h:42](reference/gsl/specfunc/gsl_sf_hermite.h) | S | |
 
 ### 3c. Two Real Inputs
 
@@ -238,6 +250,8 @@ Each function exists in two forms: `double gsl_sf_X(params)` (simple, direct ret
 | `gsl_sf_multiply` | `double x, double y` | `double` | x·y with error estimate | [specfunc/gsl_sf_elementary.h:47](reference/gsl/specfunc/gsl_sf_elementary.h) | | |
 | `gsl_sf_pow_int` | `double x, int n` | `double` | xⁿ via repeated squaring, O(log n) | [specfunc/gsl_sf_pow_int.h:44](reference/gsl/specfunc/gsl_sf_pow_int.h) | | C |
 | `gsl_sf_exprel_n` | `int n, double x` | `double` | n!(eˣ − Σxᵏ/k!)/xⁿ | [specfunc/gsl_sf_exp.h:103](reference/gsl/specfunc/gsl_sf_exp.h) | | |
+| `gsl_sf_expint_En` | `int n, double x` | `double` | Eₙ(x) = ∫₁∞ e^(−xt)/tⁿ dt, x≠0 | [specfunc/gsl_sf_expint.h:65](reference/gsl/specfunc/gsl_sf_expint.h) | | |
+| `gsl_sf_expint_En_scaled` | `int n, double x` | `double` | eˣ·Eₙ(x), x≠0 | [specfunc/gsl_sf_expint.h:91](reference/gsl/specfunc/gsl_sf_expint.h) | | |
 | `gsl_sf_exp_mult` | `double x, double y` | `double` | y·eˣ with overflow handling | [specfunc/gsl_sf_exp.h:61](reference/gsl/specfunc/gsl_sf_exp.h) | | |
 | `gsl_sf_hzeta` | `double s, double q` | `double` | ζ(s,q) = Σ(k+q)^(−s), k=0..∞ Hurwitz zeta | [specfunc/gsl_sf_zeta.h:89](reference/gsl/specfunc/gsl_sf_zeta.h) | | |
 | `gsl_sf_fermi_dirac_int` | `int j, double x` | `double` | Fⱼ(x) for general integer order j | [specfunc/gsl_sf_fermi_dirac.h:89](reference/gsl/specfunc/gsl_sf_fermi_dirac.h) | | |

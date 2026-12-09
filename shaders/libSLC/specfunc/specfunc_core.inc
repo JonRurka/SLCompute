@@ -44,6 +44,35 @@ slc_type slc_sf_hazard    (bool gpu, slc_type x);              /* H(x) = Z(x)/Q(
 slc_result slc_sf_dawson_r (bool compute_err, slc_type x); /* Daw(x) with error estimate */
 slc_type   slc_sf_dawson   (slc_type x);                   /* Daw(x) = e^(−x²) ∫₀ˣ e^(t²) dt */
 
+/* Exponential integrals (gsl_sf_expint) */
+
+slc_result slc_sf_expint_E1_r (bool compute_err, slc_type x); /* E₁(x) with error estimate */
+slc_type   slc_sf_expint_E1   (slc_type x);                   /* E₁(x) = ∫ₓ∞ e^(−t)/t dt, x≠0 */
+
+/* Clausen integral (gsl_sf_clausen) */
+
+slc_result slc_sf_clausen_r (bool compute_err, slc_type x); /* Cl₂(x) with error estimate */
+slc_type   slc_sf_clausen   (slc_type x);                   /* Cl₂(x) = −∫₀ˣ log|2 sin(t/2)| dt */
+
+/* Dilogarithm (gsl_sf_dilog) */
+
+slc_result slc_sf_dilog_r (bool compute_err, slc_type x); /* Li₂(x) with error estimate */
+slc_type   slc_sf_dilog   (slc_type x);                   /* Li₂(x) = −∫₀ˣ log(1−s)/s ds */
+
+/* Lambert W functions (gsl_sf_lambert) */
+
+slc_result slc_sf_lambert_W0_r  (bool compute_err, slc_type x); /* W₀(x) with error estimate */
+slc_type   slc_sf_lambert_W0    (slc_type x);                   /* W₀(x): principal branch of W·eᵂ=x, x ≥ −1/e */
+slc_result slc_sf_lambert_Wm1_r (bool compute_err, slc_type x); /* W₋₁(x) with error estimate */
+slc_type   slc_sf_lambert_Wm1   (slc_type x);                   /* W₋₁(x): secondary real branch, −1/e ≤ x < 0 */
+
+/* Synchrotron functions (gsl_sf_synchrotron) */
+
+slc_result slc_sf_synchrotron_1_r (bool compute_err, slc_type x); /* x·∫ₓ∞ K_{5/3}(t) dt with error estimate */
+slc_type   slc_sf_synchrotron_1   (slc_type x);                   /* x·∫ₓ∞ K_{5/3}(t) dt, first synchrotron function */
+slc_result slc_sf_synchrotron_2_r (bool compute_err, slc_type x); /* x·K_{2/3}(x) with error estimate */
+slc_type   slc_sf_synchrotron_2   (slc_type x);                   /* x·K_{2/3}(x), second synchrotron function */
+
 /* Bessel functions (gsl_sf_bessel) */
 
 slc_type slc_sf_bessel_J0        (slc_type x);                /* J₀(x) regular cylindrical Bessel */
@@ -62,6 +91,13 @@ slc_type slc_sf_bessel_j0        (slc_type x);                /* j₀(x) = sin(x
 slc_type slc_sf_bessel_j1        (slc_type x);                /* j₁(x) = sin(x)/x² - cos(x)/x */
 slc_type slc_sf_bessel_y0        (slc_type x);                /* y₀(x) irregular spherical Bessel */
 slc_type slc_sf_bessel_y1        (slc_type x);                /* y₁(x) */
+
+/* Bessel function zeros (gsl_sf_bessel) — section 3b */
+
+slc_result slc_sf_bessel_zero_J0_r (bool compute_err, slc_uint_type s); /* s-th zero of J₀ with error estimate */
+slc_type   slc_sf_bessel_zero_J0   (slc_uint_type s);                   /* s-th positive zero of J₀(x) */
+slc_result slc_sf_bessel_zero_J1_r (bool compute_err, slc_uint_type s); /* s-th zero of J₁ with error estimate */
+slc_type   slc_sf_bessel_zero_J1   (slc_uint_type s);                   /* s-th positive zero of J₁(x) */
 
 /* Transport functions (gsl_sf_transport) */
 
@@ -117,10 +153,37 @@ slc_type   slc_sf_gammastar   (bool gpu, slc_type x);                   /* Γ*(x
 slc_result slc_sf_gammainv_r  (bool compute_err, bool gpu, slc_type x); /* 1/Γ(x) with error estimate */
 slc_type   slc_sf_gammainv    (bool gpu, slc_type x);                   /* 1/Γ(x), finite at poles */
 
-/* Log-factorial (gsl_sf_gamma) */
+/* Factorial / log-factorial (gsl_sf_gamma) — section 3b */
 
-slc_result slc_sf_lnfact_r (bool compute_err, int n); /* log(n!) with error estimate */
-slc_type   slc_sf_lnfact   (int n);                   /* log(n!) */
+slc_result slc_sf_fact_r         (bool compute_err, slc_uint_type n); /* n! with error estimate */
+slc_type   slc_sf_fact           (slc_uint_type n);                   /* n! */
+slc_result slc_sf_doublefact_r   (bool compute_err, slc_uint_type n); /* n!! with error estimate */
+slc_type   slc_sf_doublefact     (slc_uint_type n);                   /* n!! */
+slc_result slc_sf_lnfact_r       (bool compute_err, slc_uint_type n); /* log(n!) with error estimate */
+slc_type   slc_sf_lnfact         (slc_uint_type n);                   /* log(n!) */
+slc_result slc_sf_lndoublefact_r (bool compute_err, slc_uint_type n); /* log(n!!) with error estimate */
+slc_type   slc_sf_lndoublefact   (slc_uint_type n);                   /* log(n!!) */
+
+/* Gamma — two-input (gsl_sf_gamma) — section 3c */
+
+slc_vec2_result slc_sf_lngamma_sgn_r (bool compute_err, slc_type x); /* .val.x = ln|Γ(x)|, .val.y = sign(Γ(x)), .err.x = err on lngamma */
+slc_vec2_type   slc_sf_lngamma_sgn   (slc_type x);                  /* .x = ln|Γ(x)|, .y = sign(Γ(x)) */
+slc_result slc_sf_lnbeta_r      (bool compute_err, slc_type a, slc_type b); /* log B(a,b) */
+slc_type   slc_sf_lnbeta        (slc_type a, slc_type b);
+slc_result slc_sf_beta_r        (bool compute_err, slc_type a, slc_type b); /* B(a,b) = Γ(a)Γ(b)/Γ(a+b) */
+slc_type   slc_sf_beta          (slc_type a, slc_type b);
+slc_result slc_sf_lnpoch_r      (bool compute_err, slc_type a, slc_type x); /* log|(a)_x| */
+slc_type   slc_sf_lnpoch        (slc_type a, slc_type x);
+slc_result slc_sf_poch_r        (bool compute_err, slc_type a, slc_type x); /* (a)_x = Γ(a+x)/Γ(a) Pochhammer */
+slc_type   slc_sf_poch          (slc_type a, slc_type x);
+slc_result slc_sf_pochrel_r     (bool compute_err, slc_type a, slc_type x); /* ((a)_x − 1)/x */
+slc_type   slc_sf_pochrel       (slc_type a, slc_type x);
+slc_result slc_sf_gamma_inc_r   (bool compute_err, slc_type a, slc_type x); /* Γ(a,x) upper incomplete gamma */
+slc_type   slc_sf_gamma_inc     (slc_type a, slc_type x);
+slc_result slc_sf_gamma_inc_Q_r (bool compute_err, slc_type a, slc_type x); /* Q(a,x) = Γ(a,x)/Γ(a) regularized upper */
+slc_type   slc_sf_gamma_inc_Q   (slc_type a, slc_type x);
+slc_result slc_sf_gamma_inc_P_r (bool compute_err, slc_type a, slc_type x); /* P(a,x) = 1−Q(a,x) regularized lower */
+slc_type   slc_sf_gamma_inc_P   (slc_type a, slc_type x);
 
 /* Psi / Polygamma functions (gsl_sf_psi) */
 
@@ -130,12 +193,12 @@ slc_result slc_sf_psi_1_r     (bool compute_err, slc_type x);        /* ψ₁(x)
 slc_type   slc_sf_psi_1       (slc_type x);                          /* ψ₁(x) = d²logΓ(x)/dx² */
 slc_result slc_sf_psi_1piy_r  (bool compute_err, slc_type y);        /* Re[ψ(1+iy)] for real y */
 slc_type   slc_sf_psi_1piy    (slc_type y);                          /* ψ(1+iy) real part */
-slc_result slc_sf_psi_int_r   (bool compute_err, int n);             /* ψ(n) digamma at integer n, n > 0 */
-slc_type   slc_sf_psi_int     (int n);                               /* ψ(n) = Γ'(n)/Γ(n) */
-slc_result slc_sf_psi_1_int_r (bool compute_err, int n);             /* ψ₁(n) trigamma at integer n, n > 0 */
-slc_type   slc_sf_psi_1_int   (int n);                               /* ψ₁(n) = d/dx ψ(x)|_{x=n} */
-slc_result slc_sf_psi_n_r     (bool compute_err, int n, slc_type x); /* ψₙ(x) polygamma, n ≥ 0, x > 0 */
-slc_type   slc_sf_psi_n       (int n, slc_type x);                   /* ψₙ(x) = dⁿ/dxⁿ ψ(x) */
+slc_result slc_sf_psi_int_r   (bool compute_err, slc_int_type n);             /* ψ(n) digamma at integer n, n > 0 */
+slc_type   slc_sf_psi_int     (slc_int_type n);                               /* ψ(n) = Γ'(n)/Γ(n) */
+slc_result slc_sf_psi_1_int_r (bool compute_err, slc_int_type n);             /* ψ₁(n) trigamma at integer n, n > 0 */
+slc_type   slc_sf_psi_1_int   (slc_int_type n);                               /* ψ₁(n) = d/dx ψ(x)|_{x=n} */
+slc_result slc_sf_psi_n_r     (bool compute_err, slc_int_type n, slc_type x); /* ψₙ(x) polygamma, n ≥ 0, x > 0 */
+slc_type   slc_sf_psi_n       (slc_int_type n, slc_type x);                   /* ψₙ(x) = dⁿ/dxⁿ ψ(x) */
 
 /* Legendre polynomials (gsl_sf_legendre) — section 3a */
 
@@ -158,8 +221,19 @@ slc_result slc_sf_zetam1_r (bool compute_err, slc_type s); /* ζ(s)−1 with err
 slc_type   slc_sf_zetam1   (slc_type s);                   /* ζ(s)−1, accurate near s=1 */
 slc_result slc_sf_eta_r    (bool compute_err, slc_type s); /* η(s) with error estimate */
 slc_type   slc_sf_eta      (slc_type s);                   /* η(s) = (1−2^(1−s))·ζ(s) Dirichlet eta */
-slc_result slc_sf_eta_int_r (bool compute_err, int n); /* η(n) with error estimate */
-slc_type   slc_sf_eta_int   (int n);                   /* η(n) = (1−2^(1−n))·ζ(n), Dirichlet eta at integer n */
+slc_result slc_sf_eta_int_r    (bool compute_err, slc_int_type n); /* η(n) with error estimate */
+slc_type   slc_sf_eta_int      (slc_int_type n);                   /* η(n) = (1−2^(1−n))·ζ(n), Dirichlet eta at integer n */
+slc_result slc_sf_zeta_int_r   (bool compute_err, slc_int_type n); /* ζ(n) with error estimate */
+slc_type   slc_sf_zeta_int     (slc_int_type n);                   /* ζ(n) for integer n */
+slc_result slc_sf_zetam1_int_r (bool compute_err, slc_int_type n); /* ζ(n)−1 with error estimate */
+slc_type   slc_sf_zetam1_int   (slc_int_type n);                   /* ζ(n)−1 for integer n */
+
+/* Hermite polynomials (gsl_sf_hermite) — section 3b */
+
+slc_result slc_sf_hermite_r      (bool compute_err, slc_int_type n, slc_type x); /* Hₙ(x) with error estimate */
+slc_type   slc_sf_hermite        (slc_int_type n, slc_type x);                   /* Hₙ(x) physicists' Hermite polynomial */
+slc_result slc_sf_hermite_prob_r (bool compute_err, slc_int_type n, slc_type x); /* Heₙ(x) with error estimate */
+slc_type   slc_sf_hermite_prob   (slc_int_type n, slc_type x);                   /* Heₙ(x) probabilists' Hermite polynomial */
 
 
 
@@ -190,6 +264,7 @@ slc_type   slc_sf_eta_int   (int n);                   /* η(n) = (1−2^(1−n)
 #include "elljac.inc"
 #include "erf.inc"
 #include "exp.inc"
+#include "expint.inc"
 #include "fermi_dirac.inc"
 #include "gamma.inc"
 #include "gegenbauer.inc"

@@ -26,6 +26,20 @@
 // Dawson integral (gsl_sf_dawson)
 #define FUNC_ID_SF_DAWSON                   73
 
+// Clausen integral (gsl_sf_clausen)
+#define FUNC_ID_SF_CLAUSEN                  74
+
+// Dilogarithm (gsl_sf_dilog)
+#define FUNC_ID_SF_DILOG                    75
+
+// Lambert W functions (gsl_sf_lambert)
+#define FUNC_ID_SF_LAMBERT_W0               76
+#define FUNC_ID_SF_LAMBERT_WM1              77
+
+// Synchrotron functions (gsl_sf_synchrotron)
+#define FUNC_ID_SF_SYNCHROTRON_1            78
+#define FUNC_ID_SF_SYNCHROTRON_2            79
+
 // Exponential special functions (gsl_sf_exp)
 #define FUNC_ID_SF_EXP                      8
 #define FUNC_ID_SF_EXPM1                    9
@@ -63,6 +77,8 @@
 #define FUNC_ID_SF_BESSEL_j1                35
 #define FUNC_ID_SF_BESSEL_y0                36
 #define FUNC_ID_SF_BESSEL_y1                37
+#define FUNC_ID_SF_BESSEL_ZERO_J0           88
+#define FUNC_ID_SF_BESSEL_ZERO_J1           89
 
 // Transport functions (gsl_sf_transport)
 #define FUNC_ID_SF_TRANSPORT_2              38
@@ -83,17 +99,29 @@
 #define FUNC_ID_SF_GAMMA                    57
 #define FUNC_ID_SF_GAMMASTAR                58
 #define FUNC_ID_SF_GAMMAINV                 59
+#define FUNC_ID_SF_FACT                     80
+#define FUNC_ID_SF_DOUBLEFACT               81
+#define FUNC_ID_SF_LNFACT                   82
+#define FUNC_ID_SF_LNDOUBLEFACT             83
 
 // Psi / Polygamma functions (gsl_sf_psi)
 #define FUNC_ID_SF_PSI                      60
 #define FUNC_ID_SF_PSI_1                    61
 #define FUNC_ID_SF_PSI_1PIY                 62
+#define FUNC_ID_SF_PSI_INT                  86
+#define FUNC_ID_SF_PSI_1_INT                87
 
 // Eta / Zeta functions (gsl_sf_zeta)
 #define FUNC_ID_SF_ZETA                     63
 #define FUNC_ID_SF_ZETAM1                   64
 #define FUNC_ID_SF_ETA                      65
 #define FUNC_ID_SF_ETA_INT                  49
+#define FUNC_ID_SF_ZETA_INT                 84
+#define FUNC_ID_SF_ZETAM1_INT               85
+
+// Hermite polynomials (gsl_sf_hermite)
+#define FUNC_ID_SF_HERMITE                  90
+#define FUNC_ID_SF_HERMITE_PROB             91
 
 // Legendre polynomials (gsl_sf_legendre)
 #define FUNC_ID_SF_LEGENDRE_P1              66
@@ -123,6 +151,13 @@
             )                       \
         );
 
+#define FLT_EXECUTE_UINT1(func, idx)\
+    write_res_float(idx,             \
+        func(                        \
+            UINT(Get_Float(1, idx))  \
+            )                        \
+        );
+
 #define FLT_EXECUTE_GPU_FLT1(func, idx)\
     write_res_float(idx,        \
         func(                   \
@@ -145,6 +180,14 @@
             )                   \
         );
 
+#define FLT_EXECUTE_INT1_FLT1(func, idx)\
+    write_res_float(idx,              \
+        func(                         \
+            INT(Get_Float(1, idx)),   \
+            Get_Float(2, idx)         \
+            )                         \
+        );
+
 
 
 
@@ -165,6 +208,20 @@ IMPLEMENT(FLT_EXECUTE_GPU_FLT1, slc_sf_cos_pi)
 
 // Dawson integral
 IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_dawson)
+
+// Clausen integral
+IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_clausen)
+
+// Dilogarithm
+IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_dilog)
+
+// Lambert W functions
+IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_lambert_W0)
+IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_lambert_Wm1)
+
+// Synchrotron functions
+IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_synchrotron_1)
+IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_synchrotron_2)
 
 // Exponential special functions
 IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_exp)
@@ -203,6 +260,8 @@ IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_bessel_j0)
 IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_bessel_j1)
 IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_bessel_y0)
 IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_bessel_y1)
+IMPLEMENT(FLT_EXECUTE_UINT1, slc_sf_bessel_zero_J0)
+IMPLEMENT(FLT_EXECUTE_UINT1, slc_sf_bessel_zero_J1)
 
 // Transport functions
 IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_transport_2)
@@ -223,17 +282,29 @@ IMPLEMENT(FLT_EXECUTE_GPU_FLT1, slc_sf_lngamma)
 IMPLEMENT(FLT_EXECUTE_GPU_FLT1, slc_sf_gamma)
 IMPLEMENT(FLT_EXECUTE_GPU_FLT1, slc_sf_gammastar)
 IMPLEMENT(FLT_EXECUTE_GPU_FLT1, slc_sf_gammainv)
+IMPLEMENT(FLT_EXECUTE_UINT1,    slc_sf_fact)
+IMPLEMENT(FLT_EXECUTE_UINT1,    slc_sf_doublefact)
+IMPLEMENT(FLT_EXECUTE_UINT1,    slc_sf_lnfact)
+IMPLEMENT(FLT_EXECUTE_UINT1,    slc_sf_lndoublefact)
 
 // Psi / Polygamma functions
 IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_psi)
 IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_psi_1)
 IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_psi_1piy)
+IMPLEMENT(FLT_EXECUTE_INT1, slc_sf_psi_int)
+IMPLEMENT(FLT_EXECUTE_INT1, slc_sf_psi_1_int)
 
 // Eta / Zeta functions
 IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_zeta)
 IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_zetam1)
 IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_eta)
 IMPLEMENT(FLT_EXECUTE_INT1, slc_sf_eta_int)
+IMPLEMENT(FLT_EXECUTE_INT1, slc_sf_zeta_int)
+IMPLEMENT(FLT_EXECUTE_INT1, slc_sf_zetam1_int)
+
+// Hermite polynomials
+IMPLEMENT(FLT_EXECUTE_INT1_FLT1, slc_sf_hermite)
+IMPLEMENT(FLT_EXECUTE_INT1_FLT1, slc_sf_hermite_prob)
 
 // Legendre polynomials
 IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_legendre_P1)
@@ -274,6 +345,20 @@ void Execute(uint x) {
 		// Dawson integral
 		case FUNC_ID_SF_DAWSON:                 slc_sf_dawson_main(x);                 break;
 
+		// Clausen integral
+		case FUNC_ID_SF_CLAUSEN:                slc_sf_clausen_main(x);                break;
+
+		// Dilogarithm
+		case FUNC_ID_SF_DILOG:                  slc_sf_dilog_main(x);                  break;
+
+		// Lambert W functions
+		case FUNC_ID_SF_LAMBERT_W0:             slc_sf_lambert_W0_main(x);             break;
+		case FUNC_ID_SF_LAMBERT_WM1:            slc_sf_lambert_Wm1_main(x);            break;
+
+		// Synchrotron functions
+		case FUNC_ID_SF_SYNCHROTRON_1:          slc_sf_synchrotron_1_main(x);          break;
+		case FUNC_ID_SF_SYNCHROTRON_2:          slc_sf_synchrotron_2_main(x);          break;
+
 		// Exponential special functions
 		case FUNC_ID_SF_EXP:                    slc_sf_exp_main(x);                    break;
 		case FUNC_ID_SF_EXPM1:                  slc_sf_expm1_main(x);                  break;
@@ -311,6 +396,8 @@ void Execute(uint x) {
 		case FUNC_ID_SF_BESSEL_j1:              slc_sf_bessel_j1_main(x);              break;
 		case FUNC_ID_SF_BESSEL_y0:              slc_sf_bessel_y0_main(x);              break;
 		case FUNC_ID_SF_BESSEL_y1:              slc_sf_bessel_y1_main(x);              break;
+		case FUNC_ID_SF_BESSEL_ZERO_J0:         slc_sf_bessel_zero_J0_main(x);         break;
+		case FUNC_ID_SF_BESSEL_ZERO_J1:         slc_sf_bessel_zero_J1_main(x);         break;
 
 		// Transport functions
 		case FUNC_ID_SF_TRANSPORT_2:            slc_sf_transport_2_main(x);            break;
@@ -331,17 +418,29 @@ void Execute(uint x) {
 		case FUNC_ID_SF_GAMMA:                  slc_sf_gamma_main(x);                  break;
 		case FUNC_ID_SF_GAMMASTAR:              slc_sf_gammastar_main(x);              break;
 		case FUNC_ID_SF_GAMMAINV:               slc_sf_gammainv_main(x);               break;
+		case FUNC_ID_SF_FACT:                   slc_sf_fact_main(x);                   break;
+		case FUNC_ID_SF_DOUBLEFACT:             slc_sf_doublefact_main(x);             break;
+		case FUNC_ID_SF_LNFACT:                 slc_sf_lnfact_main(x);                 break;
+		case FUNC_ID_SF_LNDOUBLEFACT:           slc_sf_lndoublefact_main(x);           break;
 
 		// Psi / Polygamma functions
 		case FUNC_ID_SF_PSI:                    slc_sf_psi_main(x);                    break;
 		case FUNC_ID_SF_PSI_1:                  slc_sf_psi_1_main(x);                  break;
 		case FUNC_ID_SF_PSI_1PIY:               slc_sf_psi_1piy_main(x);               break;
+		case FUNC_ID_SF_PSI_INT:                slc_sf_psi_int_main(x);                break;
+		case FUNC_ID_SF_PSI_1_INT:              slc_sf_psi_1_int_main(x);              break;
 
 		// Eta / Zeta functions
 		case FUNC_ID_SF_ZETA:                   slc_sf_zeta_main(x);                   break;
 		case FUNC_ID_SF_ZETAM1:                 slc_sf_zetam1_main(x);                 break;
 		case FUNC_ID_SF_ETA:                    slc_sf_eta_main(x);                    break;
 		case FUNC_ID_SF_ETA_INT:                slc_sf_eta_int_main(x);                break;
+		case FUNC_ID_SF_ZETA_INT:               slc_sf_zeta_int_main(x);               break;
+		case FUNC_ID_SF_ZETAM1_INT:             slc_sf_zetam1_int_main(x);             break;
+
+		// Hermite polynomials
+		case FUNC_ID_SF_HERMITE:                slc_sf_hermite_main(x);                break;
+		case FUNC_ID_SF_HERMITE_PROB:           slc_sf_hermite_prob_main(x);           break;
 
 		// Legendre polynomials
 		case FUNC_ID_SF_LEGENDRE_P1:            slc_sf_legendre_P1_main(x);            break;

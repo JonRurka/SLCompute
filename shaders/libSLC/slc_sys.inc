@@ -4,7 +4,11 @@
 #include "slc_lib_type.inc"
 
 #ifndef FABS
+#if defined(OPENCL) || defined(CUDA)
+#define FABS(val) fabs(val)
+#else
 #define FABS(val) abs(val)
+#endif
 #endif
 
 #ifndef MAX
@@ -27,6 +31,16 @@
 #define ATAN(x) atan(x)
 #endif
 
+#ifdef OPENCL
+#define ATAN2(y, x) atan2(y, x)
+#define ATAN(x) atan(x)
+#endif
+
+#ifdef CUDA
+#define ATAN2(y, x) atan2(y, x)
+#define ATAN(x) atan(x)
+#endif
+
 
 
 struct frexp_res
@@ -34,7 +48,7 @@ struct frexp_res
 	slc_type result;
 	int exp;
 };
-STRUCT frexp_res frexp_res_new(slc_type x, int exp)
+DEVICE_FUNC STRUCT frexp_res frexp_res_new(slc_type x, int exp)
 {
 	STRUCT frexp_res res;
 	res.result = x;
@@ -43,14 +57,14 @@ STRUCT frexp_res frexp_res_new(slc_type x, int exp)
 }
 
 
-slc_type slc_pow_2(const slc_type x) { return x*x;   }
-slc_type slc_pow_3(const slc_type x) { return x*x*x; }
-slc_type slc_pow_4(const slc_type x) { slc_type x2 = x*x;   return x2*x2;    }
-slc_type slc_pow_5(const slc_type x) { slc_type x2 = x*x;   return x2*x2*x;  }
-slc_type slc_pow_6(const slc_type x) { slc_type x2 = x*x;   return x2*x2*x2; }
-slc_type slc_pow_7(const slc_type x) { slc_type x3 = x*x*x; return x3*x3*x;  }
-slc_type slc_pow_8(const slc_type x) { slc_type x2 = x*x;   slc_type x4 = x2*x2; return x4*x4; }
-slc_type slc_pow_9(const slc_type x) { slc_type x3 = x*x*x; return x3*x3*x3; }
+DEVICE_FUNC slc_type slc_pow_2(const slc_type x) { return x*x;   }
+DEVICE_FUNC slc_type slc_pow_3(const slc_type x) { return x*x*x; }
+DEVICE_FUNC slc_type slc_pow_4(const slc_type x) { slc_type x2 = x*x;   return x2*x2;    }
+DEVICE_FUNC slc_type slc_pow_5(const slc_type x) { slc_type x2 = x*x;   return x2*x2*x;  }
+DEVICE_FUNC slc_type slc_pow_6(const slc_type x) { slc_type x2 = x*x;   return x2*x2*x2; }
+DEVICE_FUNC slc_type slc_pow_7(const slc_type x) { slc_type x3 = x*x*x; return x3*x3*x;  }
+DEVICE_FUNC slc_type slc_pow_8(const slc_type x) { slc_type x2 = x*x;   slc_type x4 = x2*x2; return x4*x4; }
+DEVICE_FUNC slc_type slc_pow_9(const slc_type x) { slc_type x3 = x*x*x; return x3*x3*x3; }
 
 slc_type slc_log1p (const slc_type x);
 slc_type slc_expm1 (const slc_type x);
@@ -76,7 +90,7 @@ int slc_fcmp (const slc_type x1, const slc_type x2, const slc_type epsilon);
 
 
 
-slc_type slc_log1p(const slc_type x)
+DEVICE_FUNC slc_type slc_log1p(const slc_type x)
 {
     slc_type y, z;
     y = 1.0 + x;
@@ -84,7 +98,7 @@ slc_type slc_log1p(const slc_type x)
     return log(y) - (z - x) / y; /* cancels errors with IEEE arithmetic */
 }
 
-slc_type slc_expm1 (const slc_type x)
+DEVICE_FUNC slc_type slc_expm1 (const slc_type x)
 {
 	/* FIXME: this should be improved */
 
@@ -112,7 +126,7 @@ slc_type slc_expm1 (const slc_type x)
 	}
 }
 
-slc_type slc_hypot (const slc_type x, const slc_type y)
+DEVICE_FUNC slc_type slc_hypot (const slc_type x, const slc_type y)
 {
 	slc_type xabs = FABS(x);
 	slc_type yabs = FABS(y);
@@ -146,7 +160,7 @@ slc_type slc_hypot (const slc_type x, const slc_type y)
 	}
 }
 
-slc_type slc_hypot3(const slc_type x, const slc_type y, const slc_type z)
+DEVICE_FUNC slc_type slc_hypot3(const slc_type x, const slc_type y, const slc_type z)
 {
   slc_type xabs = FABS(x);
   slc_type yabs = FABS(y);
@@ -166,9 +180,9 @@ slc_type slc_hypot3(const slc_type x, const slc_type y, const slc_type z)
 	}
 }
 
-slc_type slc_acosh (const slc_type x)
+DEVICE_FUNC slc_type slc_acosh (const slc_type x)
 {
-	#ifdef GLSL
+	#if defined(GLSL) || defined(OPENCL) || defined(CUDA)
 	return acosh(x);
 	#else
 		
@@ -196,9 +210,9 @@ slc_type slc_acosh (const slc_type x)
 	#endif
 }
 
-slc_type slc_asinh (const slc_type x)
+DEVICE_FUNC slc_type slc_asinh (const slc_type x)
 {
-	#ifdef GLSL
+	#if defined(GLSL) || defined(OPENCL) || defined(CUDA)
 	return asinh(x);
 	#else
 	slc_type a = FABS (x);
@@ -224,7 +238,7 @@ slc_type slc_asinh (const slc_type x)
 	#endif
 }
 
-slc_type slc_atanh (const slc_type x)
+DEVICE_FUNC slc_type slc_atanh (const slc_type x)
 {
 	slc_type a = FABS (x);
 	slc_type s = (x < 0.0) ? -1.0 : 1.0;
@@ -251,7 +265,7 @@ slc_type slc_atanh (const slc_type x)
 	}
 }
 
-bool slc_isnan (const slc_type x)
+DEVICE_FUNC bool slc_isnan (const slc_type x)
 {
 	//int status = (x != x);
 	//return status;
@@ -260,15 +274,15 @@ bool slc_isnan (const slc_type x)
 	//return (asuint(x) & 0x7fffffff) > 0x7f800000;
 }
 
-bool slc_isinf (const slc_type x)
+DEVICE_FUNC bool slc_isinf (const slc_type x)
 {
 	return isinf(x);
 }
 
-bool slc_finite (const slc_type x)
+DEVICE_FUNC bool slc_finite (const slc_type x)
 {
-	#ifdef HLSL
-	return isfinite (x);
+	#if defined(HLSL) || defined(OPENCL) || defined(CUDA)
+	return isfinite(x);
 	#else
 	const slc_type y = x - x;
 	bool status = (y == y);
@@ -276,17 +290,17 @@ bool slc_finite (const slc_type x)
 	#endif
 }
 
-slc_type slc_nan (void)
+DEVICE_FUNC slc_type slc_nan (void)
 {
 	return 0.0 / 0.0;
 }
 
-slc_type slc_posinf (void)
+DEVICE_FUNC slc_type slc_posinf (void)
 {
   return +1.0 / 0.0;
 }
 
-slc_type slc_neginf (void)
+DEVICE_FUNC slc_type slc_neginf (void)
 {
   return -1.0 / 0.0;
 }
@@ -295,7 +309,7 @@ slc_type slc_neginf (void)
 #define slc_coerce(x) SLC_TYPE(x)
 #endif
 
-slc_type slc_ldexp (const slc_type x, const int e)
+DEVICE_FUNC slc_type slc_ldexp (const slc_type x, const int e)
 {
 	int ex;
 
@@ -326,7 +340,7 @@ slc_type slc_ldexp (const slc_type x, const int e)
 	}
 }
 
-STRUCT frexp_res slc_frexp (const slc_type x, int e)
+DEVICE_FUNC STRUCT frexp_res slc_frexp (const slc_type x, int e)
 {
 	if (x == 0.0)
 	{
@@ -382,7 +396,7 @@ STRUCT frexp_res slc_frexp (const slc_type x, int e)
 	}
 }
 
-int slc_fcmp (const slc_type x1, const slc_type x2, const slc_type epsilon)
+DEVICE_FUNC int slc_fcmp (const slc_type x1, const slc_type x2, const slc_type epsilon)
 {
 	int exponent;
 	slc_type delta, difference;
@@ -415,7 +429,7 @@ int slc_fcmp (const slc_type x1, const slc_type x2, const slc_type epsilon)
 	}
 }
 
-slc_type slc_pow_uint(slc_type x, uint n)
+DEVICE_FUNC slc_type slc_pow_uint(slc_type x, uint n)
 {
 	slc_type value = 1.0;
 
@@ -431,7 +445,7 @@ slc_type slc_pow_uint(slc_type x, uint n)
 	return value;
 }
 
-slc_type slc_pow_int(slc_type x, int n)
+DEVICE_FUNC slc_type slc_pow_int(slc_type x, int n)
 {
 	uint un;
 
@@ -458,7 +472,7 @@ slc_type slc_pow_int(slc_type x, int n)
 #endif
 
 
-#ifndef GLSL
+#if !defined(GLSL) && !defined(OPENCL) && !defined(CUDA)
 
 #ifndef acosh
 #define acosh slc_acosh
@@ -486,7 +500,7 @@ slc_type slc_pow_int(slc_type x, int n)
 //#define isinf slc_isinf
 #endif
 
-#ifndef HLSL
+#if !defined(HLSL) && !defined(OPENCL) && !defined(CUDA)
 #ifndef isfinite
 #define isfinite slc_finite
 #endif

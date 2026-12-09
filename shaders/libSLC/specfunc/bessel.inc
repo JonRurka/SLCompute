@@ -969,4 +969,61 @@ slc_type slc_sf_bessel_y1(slc_type x) {
     return -(cos(x) / x + sin(x)) / x;
 }
 
+/* Bessel function zeros — section 3b */
+
+slc_result slc_sf_bessel_zero_J0_r(bool compute_err, slc_uint_type s)
+{
+    if (s == UINT(0)) {
+        return SLC_RESULT(SLC_TYPE(0.0), SLC_TYPE(0.0));
+    }
+    /* Lether (1996) Pade rational approximation R33 */
+    const slc_type P0 = SLC_TYPE(1567450796.0/12539606369.0);
+    const slc_type P1 = SLC_TYPE(8903660.0/2365861.0);
+    const slc_type P2 = SLC_TYPE(10747040.0/536751.0);
+    const slc_type P3 = SLC_TYPE(17590991.0/1696654.0);
+    const slc_type Q0 = SLC_TYPE(1.0);
+    const slc_type Q1 = SLC_TYPE(29354255.0/954518.0);
+    const slc_type Q2 = SLC_TYPE(76900001.0/431847.0);
+    const slc_type Q3 = SLC_TYPE(67237052.0/442411.0);
+    slc_type beta   = (slc_type(s) - SLC_TYPE(0.25)) * SLC_TYPE(M_PI);
+    slc_type bi2    = SLC_TYPE(1.0) / (beta * beta);
+    slc_type R33num = P0 + bi2 * (P1 + bi2 * (P2 + P3 * bi2));
+    slc_type R33den = Q0 + bi2 * (Q1 + bi2 * (Q2 + Q3 * bi2));
+    slc_type val    = beta + R33num / (R33den * beta);
+#ifdef SLC_DOUBLE
+    slc_type err = compute_err ? FABS(SLC_TYPE(3.0e-15) * val) : SLC_TYPE(0.0);
+#else
+    slc_type err = compute_err ? SLC_TYPE(SLC_FLT_EPSILON) * FABS(val) : SLC_TYPE(0.0);
+#endif
+    return SLC_RESULT(val, err);
+}
+slc_type slc_sf_bessel_zero_J0(slc_uint_type s) { return slc_sf_bessel_zero_J0_r(false, s).x; }
+slc_result slc_sf_bessel_zero_J1_r(bool compute_err, slc_uint_type s)
+{
+    if (s == UINT(0)) {
+        return SLC_RESULT(SLC_TYPE(0.0), SLC_TYPE(0.0));
+    }
+    /* Branders et al. (1981) rational approximation */
+    const slc_type a0 = SLC_TYPE(-0.362804405737084);
+    const slc_type a1 = SLC_TYPE( 0.120341279038597);
+    const slc_type a2 = SLC_TYPE( 0.439454547101171e-01);
+    const slc_type a3 = SLC_TYPE( 0.159340088474713e-02);
+    const slc_type b0 = SLC_TYPE( 1.0);
+    const slc_type b1 = SLC_TYPE(-0.325641790801361);
+    const slc_type b2 = SLC_TYPE(-0.117453445968927);
+    const slc_type b3 = SLC_TYPE(-0.424906902601794e-02);
+    slc_type beta  = (slc_type(s) + SLC_TYPE(0.25)) * SLC_TYPE(M_PI);
+    slc_type bi2   = SLC_TYPE(1.0) / (beta * beta);
+    slc_type Rnum  = a3 + bi2 * (a2 + bi2 * (a1 + bi2 * a0));
+    slc_type Rden  = b3 + bi2 * (b2 + bi2 * (b1 + bi2 * b0));
+    slc_type val   = beta * (SLC_TYPE(1.0) + (Rnum / Rden) * bi2);
+#ifdef SLC_DOUBLE
+    slc_type err = compute_err ? FABS(SLC_TYPE(2.0e-14) * val) : SLC_TYPE(0.0);
+#else
+    slc_type err = compute_err ? SLC_TYPE(SLC_FLT_EPSILON) * FABS(val) : SLC_TYPE(0.0);
+#endif
+    return SLC_RESULT(val, err);
+}
+slc_type slc_sf_bessel_zero_J1(slc_uint_type s) { return slc_sf_bessel_zero_J1_r(false, s).x; }
+
 #endif

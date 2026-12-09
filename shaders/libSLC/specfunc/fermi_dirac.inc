@@ -678,7 +678,7 @@ slc_type slc_cheb_fd_3half_d(slc_type x) {
 
 slc_result slc_fd_neg(slc_type j, slc_type x) {
     if (x < SLC_TYPE(SLC_LOG_DBL_MIN)) {
-        return slc_result(SLC_TYPE(0.0), SLC_TYPE(0.0));
+        return SLC_RESULT(SLC_TYPE(0.0), SLC_TYPE(0.0));
     } else if (x < SLC_TYPE(-1.0) && x < -FABS(j + SLC_TYPE(1.0))) {
         /* Simple series — converges fast when x << -(j+1) */
         slc_type ex   = exp(x);
@@ -690,7 +690,7 @@ slc_result slc_fd_neg(slc_type j, slc_type x) {
             sum  += term;
             if (FABS(term / sum) < SLC_TYPE(SLC_DBL_EPSILON)) break;
         }
-        return slc_result(sum, SLC_TYPE(2.0) * SLC_TYPE(SLC_DBL_EPSILON) * FABS(sum));
+        return SLC_RESULT(sum, SLC_TYPE(2.0) * SLC_TYPE(SLC_DBL_EPSILON) * FABS(sum));
     } else {
         /* Levin-u accelerated series (Goano / Fessler et al. 1983).
          * fd_whiz inlined: maintains qnum[0..jterm] and qden[0..jterm]
@@ -735,7 +735,7 @@ slc_result slc_fd_neg(slc_type j, slc_type x) {
             enx *= ex;
         }
         slc_type err = FABS(f - f_prev) + SLC_TYPE(2.0) * SLC_TYPE(SLC_DBL_EPSILON) * FABS(f);
-        return slc_result(f, err);
+        return SLC_RESULT(f, err);
     }
 }
 
@@ -786,7 +786,7 @@ slc_result slc_fd_asymp(slc_type j, slc_type x) {
                  + FABS(cos_term) * fneg.y
                  + SLC_TYPE(4.0) * SLC_TYPE(SLC_DBL_EPSILON) * FABS(val);
 
-    return slc_result(val, err);
+    return SLC_RESULT(val, err);
 }
 
 
@@ -808,7 +808,7 @@ slc_result slc_sf_fermi_dirac_m1_r(bool compute_err, slc_type x) {
         val = SLC_TYPE(1.0) / (SLC_TYPE(1.0) + ex);
         err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_DBL_EPSILON) * (x + SLC_TYPE(1.0)) * ex : SLC_TYPE(0.0);
     }
-    return slc_result(val, err);
+    return SLC_RESULT(val, err);
 }
 
 slc_type slc_sf_fermi_dirac_m1(slc_type x) {
@@ -833,7 +833,7 @@ slc_result slc_sf_fermi_dirac_0_r(bool compute_err, slc_type x) {
         val = x + ex * (SLC_TYPE(1.0) - SLC_TYPE(0.5) * ex + ex * ex / SLC_TYPE(3.0) - ex * ex * ex / SLC_TYPE(4.0));
         err = compute_err ? (x + ex) * SLC_TYPE(SLC_DBL_EPSILON) : SLC_TYPE(0.0);
     }
-    return slc_result(val, err);
+    return SLC_RESULT(val, err);
 }
 
 slc_type slc_sf_fermi_dirac_0(slc_type x) {
@@ -886,7 +886,7 @@ slc_result slc_sf_fermi_dirac_1_r(bool compute_err, slc_type x) {
         val = SLC_TYPE(SLC_NAN);
         err = SLC_TYPE(0.0);
     }
-    return slc_result(val, err);
+    return SLC_RESULT(val, err);
 }
 
 slc_type slc_sf_fermi_dirac_1(slc_type x) {
@@ -939,7 +939,7 @@ slc_result slc_sf_fermi_dirac_2_r(bool compute_err, slc_type x) {
         val = SLC_TYPE(SLC_NAN);
         err = SLC_TYPE(0.0);
     }
-    return slc_result(val, err);
+    return SLC_RESULT(val, err);
 }
 
 slc_type slc_sf_fermi_dirac_2(slc_type x) {
@@ -984,7 +984,7 @@ slc_result slc_sf_fermi_dirac_mhalf_r(bool compute_err, slc_type x) {
     } else {
         return slc_fd_asymp(SLC_TYPE(-0.5), x);
     }
-    return slc_result(val, err);
+    return SLC_RESULT(val, err);
 }
 
 slc_type slc_sf_fermi_dirac_mhalf(slc_type x) {
@@ -1029,7 +1029,7 @@ slc_result slc_sf_fermi_dirac_half_r(bool compute_err, slc_type x) {
     } else {
         return slc_fd_asymp(SLC_TYPE(0.5), x);
     }
-    return slc_result(val, err);
+    return SLC_RESULT(val, err);
 }
 
 slc_type slc_sf_fermi_dirac_half(slc_type x) {
@@ -1074,7 +1074,7 @@ slc_result slc_sf_fermi_dirac_3half_r(bool compute_err, slc_type x) {
     } else {
         return slc_fd_asymp(SLC_TYPE(1.5), x);
     }
-    return slc_result(val, err);
+    return SLC_RESULT(val, err);
 }
 
 slc_type slc_sf_fermi_dirac_3half(slc_type x) {
