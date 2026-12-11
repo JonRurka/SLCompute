@@ -27,7 +27,7 @@
  *   |x| >= M_LN2 : exp(x)-1 directly (cancellation not significant here)
  * ------------------------------------------------------------------------- */
 
-slc_type slc_sf_expm1_gsl(slc_type x) {
+DEVICE_FUNC slc_type slc_sf_expm1_gsl(slc_type x) {
     if (FABS(x) < SLC_TYPE(M_LN2)) {
         return x * (SLC_TYPE(1.0) + x * (            // 1/1!
                     SLC_TYPE(1.0/2.0) + x * (        // 1/2!
@@ -53,7 +53,7 @@ slc_type slc_sf_expm1_gsl(slc_type x) {
  * small |x| where exp(x)-1 cancels; guarded at |x| < SLC_EPSILON.
  * ------------------------------------------------------------------------- */
 
-slc_type slc_sf_exprel_gpu(slc_type x) {
+DEVICE_FUNC slc_type slc_sf_exprel_gpu(slc_type x) {
     if (FABS(x) < SLC_TYPE(SLC_EPSILON)) return SLC_TYPE(1.0);
     return (exp(x) - SLC_TYPE(1.0)) / x;
 }
@@ -66,7 +66,7 @@ slc_type slc_sf_exprel_gpu(slc_type x) {
  * handles the small-|x| Taylor expansion accurately.  x=0 → limit 1.
  * ------------------------------------------------------------------------- */
 
-slc_type slc_sf_exprel_gsl(slc_type x) {
+DEVICE_FUNC slc_type slc_sf_exprel_gsl(slc_type x) {
     if (FABS(x) < SLC_TYPE(SLC_EPSILON)) return SLC_TYPE(1.0);
     return slc_sf_expm1_gsl(x) / x;
 }
@@ -78,7 +78,7 @@ slc_type slc_sf_exprel_gsl(slc_type x) {
  * small |x| where exp(x)-1-x cancels; guarded at |x| < SLC_EPSILON.
  * ------------------------------------------------------------------------- */
 
-slc_type slc_sf_exprel_2_gpu(slc_type x) {
+DEVICE_FUNC slc_type slc_sf_exprel_2_gpu(slc_type x) {
     if (FABS(x) < SLC_TYPE(SLC_EPSILON)) return SLC_TYPE(1.0);
     return SLC_TYPE(2.0) * (exp(x) - SLC_TYPE(1.0) - x) / (x * x);
 }
@@ -93,7 +93,7 @@ slc_type slc_sf_exprel_2_gpu(slc_type x) {
  *   |x| >= M_LN2 : 2*(expm1_gsl(x) - x) / x^2 (cancellation not severe)
  * ------------------------------------------------------------------------- */
 
-slc_type slc_sf_exprel_2_gsl(slc_type x) {
+DEVICE_FUNC slc_type slc_sf_exprel_2_gsl(slc_type x) {
     if (FABS(x) < SLC_TYPE(M_LN2)) {
         return SLC_TYPE(1.0) + x * (                  // 2/2!
                SLC_TYPE(1.0/3.0) + x * (              // 2/3!
@@ -117,11 +117,11 @@ slc_type slc_sf_exprel_2_gsl(slc_type x) {
  * gpu=false and <FUNC>_USE_GPU_IMPL=false: use GSL algorithm port.
  * ========================================================================= */
 
-slc_type slc_sf_exp(slc_type x) {
+DEVICE_FUNC slc_type slc_sf_exp(slc_type x) {
     return exp(x);
 }
 
-slc_type slc_sf_expm1(bool gpu, slc_type x) {
+DEVICE_FUNC slc_type slc_sf_expm1(bool gpu, slc_type x) {
     if (SLC_SF_EXPM1_USE_GPU_IMPL || gpu) {
 #if USL_OPENCL
         return expm1(x);
@@ -132,12 +132,12 @@ slc_type slc_sf_expm1(bool gpu, slc_type x) {
     return slc_sf_expm1_gsl(x);
 }
 
-slc_type slc_sf_exprel(bool gpu, slc_type x) {
+DEVICE_FUNC slc_type slc_sf_exprel(bool gpu, slc_type x) {
     if (SLC_SF_EXPREL_USE_GPU_IMPL || gpu) return slc_sf_exprel_gpu(x);
     return slc_sf_exprel_gsl(x);
 }
 
-slc_type slc_sf_exprel_2(bool gpu, slc_type x) {
+DEVICE_FUNC slc_type slc_sf_exprel_2(bool gpu, slc_type x) {
     if (SLC_SF_EXPREL_2_USE_GPU_IMPL || gpu) return slc_sf_exprel_2_gpu(x);
     return slc_sf_exprel_2_gsl(x);
 }

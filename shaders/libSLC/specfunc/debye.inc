@@ -9,7 +9,7 @@
  * Source: debye.c adeb{1..6}_data.
  * ------------------------------------------------------------------------- */
 
-slc_type slc_cheb_eval_debye1(slc_type x) {
+DEVICE_FUNC slc_type slc_cheb_eval_debye1(slc_type x) {
     slc_type d = SLC_TYPE(0.0), dd = SLC_TYPE(0.0), tmp;
     slc_type y2 = SLC_TYPE(2.0) * x;
     tmp = d; d = y2*d - dd + SLC_TYPE(-0.9e-18);                     dd = tmp; /* j=16 */
@@ -31,7 +31,7 @@ slc_type slc_cheb_eval_debye1(slc_type x) {
     return x * d - dd + SLC_TYPE(0.5) * SLC_TYPE(2.4006597190381410194); /* j=0 */
 }
 
-slc_type slc_cheb_eval_debye2(slc_type x) {
+DEVICE_FUNC slc_type slc_cheb_eval_debye2(slc_type x) {
     slc_type d = SLC_TYPE(0.0), dd = SLC_TYPE(0.0), tmp;
     slc_type y2 = SLC_TYPE(2.0) * x;
     tmp = d; d = y2*d - dd + SLC_TYPE( 0.1e-18);                     dd = tmp; /* j=17 */
@@ -54,7 +54,7 @@ slc_type slc_cheb_eval_debye2(slc_type x) {
     return x * d - dd + SLC_TYPE(0.5) * SLC_TYPE(2.5943810232570770282); /* j=0 */
 }
 
-slc_type slc_cheb_eval_debye3(slc_type x) {
+DEVICE_FUNC slc_type slc_cheb_eval_debye3(slc_type x) {
     slc_type d = SLC_TYPE(0.0), dd = SLC_TYPE(0.0), tmp;
     slc_type y2 = SLC_TYPE(2.0) * x;
     tmp = d; d = y2*d - dd + SLC_TYPE(-0.24e-17);                    dd = tmp; /* j=16 */
@@ -76,7 +76,7 @@ slc_type slc_cheb_eval_debye3(slc_type x) {
     return x * d - dd + SLC_TYPE(0.5) * SLC_TYPE(2.707737068327440945); /* j=0 */
 }
 
-slc_type slc_cheb_eval_debye4(slc_type x) {
+DEVICE_FUNC slc_type slc_cheb_eval_debye4(slc_type x) {
     slc_type d = SLC_TYPE(0.0), dd = SLC_TYPE(0.0), tmp;
     slc_type y2 = SLC_TYPE(2.0) * x;
     tmp = d; d = y2*d - dd + SLC_TYPE(-0.32e-17);                    dd = tmp; /* j=16 */
@@ -98,7 +98,7 @@ slc_type slc_cheb_eval_debye4(slc_type x) {
     return x * d - dd + SLC_TYPE(0.5) * SLC_TYPE(2.781869415020523460); /* j=0 */
 }
 
-slc_type slc_cheb_eval_debye5(slc_type x) {
+DEVICE_FUNC slc_type slc_cheb_eval_debye5(slc_type x) {
     slc_type d = SLC_TYPE(0.0), dd = SLC_TYPE(0.0), tmp;
     slc_type y2 = SLC_TYPE(2.0) * x;
     tmp = d; d = y2*d - dd + SLC_TYPE(-0.39e-17);                    dd = tmp; /* j=16 */
@@ -120,7 +120,7 @@ slc_type slc_cheb_eval_debye5(slc_type x) {
     return x * d - dd + SLC_TYPE(0.5) * SLC_TYPE(2.8340269546834530149); /* j=0 */
 }
 
-slc_type slc_cheb_eval_debye6(slc_type x) {
+DEVICE_FUNC slc_type slc_cheb_eval_debye6(slc_type x) {
     slc_type d = SLC_TYPE(0.0), dd = SLC_TYPE(0.0), tmp;
     slc_type y2 = SLC_TYPE(2.0) * x;
     tmp = d; d = y2*d - dd + SLC_TYPE(-0.44e-17);                    dd = tmp; /* j=16 */
@@ -147,7 +147,7 @@ slc_type slc_cheb_eval_debye6(slc_type x) {
  * Debye integral functions  D(n,x) = (n/x^n) * integral_0^x t^n/(e^t-1) dt
  * ------------------------------------------------------------------------- */
 
-slc_result slc_sf_debye_1_r(bool compute_err, slc_type x) {
+DEVICE_FUNC slc_result slc_sf_debye_1_r(bool compute_err, slc_type x) {
     const slc_type val_inf  = SLC_TYPE(1.64493406684822644);
     const slc_type xcut     = -SLC_TYPE(SLC_LOG_DBL_MIN);
     const slc_type exp_thr  = -(SLC_TYPE(M_LN2) + SLC_TYPE(SLC_LOG_DBL_EPSILON));
@@ -187,11 +187,11 @@ slc_result slc_sf_debye_1_r(bool compute_err, slc_type x) {
     return SLC_RESULT(val, err);
 }
 
-slc_type slc_sf_debye_1(slc_type x) {
+DEVICE_FUNC slc_type slc_sf_debye_1(slc_type x) {
     return slc_sf_debye_1_r(false, x).x;
 }
 
-slc_result slc_sf_debye_2_r(bool compute_err, slc_type x) {
+DEVICE_FUNC slc_result slc_sf_debye_2_r(bool compute_err, slc_type x) {
     const slc_type val_inf  = SLC_TYPE(4.80822761263837714);
     const slc_type xcut     = -SLC_TYPE(SLC_LOG_DBL_MIN);
     const slc_type exp_thr  = -(SLC_TYPE(M_LN2) + SLC_TYPE(SLC_LOG_DBL_EPSILON));
@@ -234,11 +234,11 @@ slc_result slc_sf_debye_2_r(bool compute_err, slc_type x) {
     return SLC_RESULT(val, err);
 }
 
-slc_type slc_sf_debye_2(slc_type x) {
+DEVICE_FUNC slc_type slc_sf_debye_2(slc_type x) {
     return slc_sf_debye_2_r(false, x).x;
 }
 
-slc_result slc_sf_debye_3_r(bool compute_err, slc_type x) {
+DEVICE_FUNC slc_result slc_sf_debye_3_r(bool compute_err, slc_type x) {
     const slc_type val_inf  = SLC_TYPE(19.4818182068004875);
     const slc_type xcut     = -SLC_TYPE(SLC_LOG_DBL_MIN);
     const slc_type exp_thr  = -(SLC_TYPE(M_LN2) + SLC_TYPE(SLC_LOG_DBL_EPSILON));
@@ -282,11 +282,11 @@ slc_result slc_sf_debye_3_r(bool compute_err, slc_type x) {
     return SLC_RESULT(val, err);
 }
 
-slc_type slc_sf_debye_3(slc_type x) {
+DEVICE_FUNC slc_type slc_sf_debye_3(slc_type x) {
     return slc_sf_debye_3_r(false, x).x;
 }
 
-slc_result slc_sf_debye_4_r(bool compute_err, slc_type x) {
+DEVICE_FUNC slc_result slc_sf_debye_4_r(bool compute_err, slc_type x) {
     const slc_type val_inf  = SLC_TYPE(99.5450644937635129);
     const slc_type xcut     = -SLC_TYPE(SLC_LOG_DBL_MIN);
     const slc_type exp_thr  = -(SLC_TYPE(M_LN2) + SLC_TYPE(SLC_LOG_DBL_EPSILON));
@@ -332,11 +332,11 @@ slc_result slc_sf_debye_4_r(bool compute_err, slc_type x) {
     return SLC_RESULT(val, err);
 }
 
-slc_type slc_sf_debye_4(slc_type x) {
+DEVICE_FUNC slc_type slc_sf_debye_4(slc_type x) {
     return slc_sf_debye_4_r(false, x).x;
 }
 
-slc_result slc_sf_debye_5_r(bool compute_err, slc_type x) {
+DEVICE_FUNC slc_result slc_sf_debye_5_r(bool compute_err, slc_type x) {
     const slc_type val_inf  = SLC_TYPE(610.405837190669483828710757875);
     const slc_type xcut     = -SLC_TYPE(SLC_LOG_DBL_MIN);
     const slc_type exp_thr  = -(SLC_TYPE(M_LN2) + SLC_TYPE(SLC_LOG_DBL_EPSILON));
@@ -385,11 +385,11 @@ slc_result slc_sf_debye_5_r(bool compute_err, slc_type x) {
     return SLC_RESULT(val, err);
 }
 
-slc_type slc_sf_debye_5(slc_type x) {
+DEVICE_FUNC slc_type slc_sf_debye_5(slc_type x) {
     return slc_sf_debye_5_r(false, x).x;
 }
 
-slc_result slc_sf_debye_6_r(bool compute_err, slc_type x) {
+DEVICE_FUNC slc_result slc_sf_debye_6_r(bool compute_err, slc_type x) {
     const slc_type val_inf  = SLC_TYPE(4356.06887828990661194792541535);
     const slc_type xcut     = -SLC_TYPE(SLC_LOG_DBL_MIN);
     const slc_type exp_thr  = -(SLC_TYPE(M_LN2) + SLC_TYPE(SLC_LOG_DBL_EPSILON));
@@ -438,7 +438,7 @@ slc_result slc_sf_debye_6_r(bool compute_err, slc_type x) {
     return SLC_RESULT(val, err);
 }
 
-slc_type slc_sf_debye_6(slc_type x) {
+DEVICE_FUNC slc_type slc_sf_debye_6(slc_type x) {
     return slc_sf_debye_6_r(false, x).x;
 }
 

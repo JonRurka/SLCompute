@@ -41,7 +41,7 @@
  *   result = x*d_1 - d_2 + 0.5*c[0]
  * ------------------------------------------------------------------------- */
 
-slc_type slc_cheb_eval_sin_cs(slc_type x) {
+DEVICE_FUNC slc_type slc_cheb_eval_sin_cs(slc_type x) {
     slc_type d = SLC_TYPE(0.0), dd = SLC_TYPE(0.0), tmp;
     slc_type y2 = SLC_TYPE(2.0) * x;
     tmp = d; d = y2*d - dd + SLC_TYPE(-1.1821555255364833468288e-19); dd = tmp; /* j=11 */
@@ -58,7 +58,7 @@ slc_type slc_cheb_eval_sin_cs(slc_type x) {
     return x * d - dd + SLC_TYPE(0.5) * SLC_TYPE(-0.3295190160663511504173);    /* j=0  */
 }
 
-slc_type slc_cheb_eval_cos_cs(slc_type x) {
+DEVICE_FUNC slc_type slc_cheb_eval_cos_cs(slc_type x) {
     slc_type d = SLC_TYPE(0.0), dd = SLC_TYPE(0.0), tmp;
     slc_type y2 = SLC_TYPE(2.0) * x;
     tmp = d; d = y2*d - dd + SLC_TYPE(-3.7363121133079412079201377318e-18); dd = tmp; /* j=10 */
@@ -79,7 +79,7 @@ slc_type slc_cheb_eval_cos_cs(slc_type x) {
  * slc_sf_sin -- GPU built-in version
  * ------------------------------------------------------------------------- */
 
-slc_type slc_sf_sin_gpu(slc_type x) {
+DEVICE_FUNC slc_type slc_sf_sin_gpu(slc_type x) {
     return sin(x);
 }
 
@@ -92,7 +92,7 @@ slc_type slc_sf_sin_gpu(slc_type x) {
  * Small-|x| path uses Taylor series x*(1 - x^2/6).
  * ------------------------------------------------------------------------- */
 
-slc_type slc_sf_sin_gsl(slc_type x) {
+DEVICE_FUNC slc_type slc_sf_sin_gsl(slc_type x) {
     slc_type P1  = SLC_TYPE(7.85398125648498535156e-1);
     slc_type P2  = SLC_TYPE(3.77489470793079817668e-8);
     slc_type P3  = SLC_TYPE(2.69515142907905952645e-15);
@@ -137,7 +137,7 @@ slc_type slc_sf_sin_gsl(slc_type x) {
  * slc_sf_cos -- GPU built-in version
  * ------------------------------------------------------------------------- */
 
-slc_type slc_sf_cos_gpu(slc_type x) {
+DEVICE_FUNC slc_type slc_sf_cos_gpu(slc_type x) {
     return cos(x);
 }
 
@@ -152,7 +152,7 @@ slc_type slc_sf_cos_gpu(slc_type x) {
  * Small-|x| path: Taylor series 1 - x^2/2.
  * ------------------------------------------------------------------------- */
 
-slc_type slc_sf_cos_gsl(slc_type x) {
+DEVICE_FUNC slc_type slc_sf_cos_gsl(slc_type x) {
     slc_type P1  = SLC_TYPE(7.85398125648498535156e-1);
     slc_type P2  = SLC_TYPE(3.77489470793079817668e-8);
     slc_type P3  = SLC_TYPE(2.69515142907905952645e-15);
@@ -204,7 +204,7 @@ slc_type slc_sf_cos_gsl(slc_type x) {
  * order=16, 17 coefficients
  * ------------------------------------------------------------------------- */
 
-slc_type slc_cheb_eval_sinc_cs(slc_type x) {
+DEVICE_FUNC slc_type slc_cheb_eval_sinc_cs(slc_type x) {
     slc_type d = SLC_TYPE(0.0), dd = SLC_TYPE(0.0), tmp;
     slc_type y2 = SLC_TYPE(2.0) * x;
     tmp = d; d = y2*d - dd + SLC_TYPE( 0.000000000000000009925);  dd = tmp; /* j=16 */
@@ -231,7 +231,7 @@ slc_type slc_cheb_eval_sinc_cs(slc_type x) {
  * slc_sf_sinc -- GPU built-in version
  * ------------------------------------------------------------------------- */
 
-slc_type slc_sf_sinc_gpu(slc_type x) {
+DEVICE_FUNC slc_type slc_sf_sinc_gpu(slc_type x) {
     slc_type pix = SLC_TYPE(M_PI) * x;
     if (FABS(x) < SLC_TYPE(1.0e-9)) return SLC_TYPE(1.0);
     return sin(pix) / pix;
@@ -248,7 +248,7 @@ slc_type slc_sf_sinc_gpu(slc_type x) {
  * sinc is even so |x| is used throughout; x=0 handled by Chebyshev branch.
  * ------------------------------------------------------------------------- */
 
-slc_type slc_sf_sinc_gsl(slc_type x) {
+DEVICE_FUNC slc_type slc_sf_sinc_gsl(slc_type x) {
     slc_type ax  = FABS(x);
 
     if (ax < SLC_TYPE(0.8)) {
@@ -267,7 +267,7 @@ slc_type slc_sf_sinc_gsl(slc_type x) {
  * slc_sf_lnsinh -- GPU built-in version
  * ------------------------------------------------------------------------- */
 
-slc_type slc_sf_lnsinh_gpu(slc_type x) {
+DEVICE_FUNC slc_type slc_sf_lnsinh_gpu(slc_type x) {
     return log(sinh(x));
 }
 
@@ -282,7 +282,7 @@ slc_type slc_sf_lnsinh_gpu(slc_type x) {
  *   x >= threshold: x - ln(2)  (exp(-2x) negligible)
  * ------------------------------------------------------------------------- */
 
-slc_type slc_sf_lnsinh_gsl(slc_type x) {
+DEVICE_FUNC slc_type slc_sf_lnsinh_gsl(slc_type x) {
     if (x <= SLC_TYPE(0.0)) return SLC_TYPE(SLC_NAN);
 
     if (FABS(x) < SLC_TYPE(1.0)) {
@@ -309,7 +309,7 @@ slc_type slc_sf_lnsinh_gsl(slc_type x) {
  * slc_sf_lncosh -- GPU built-in version
  * ------------------------------------------------------------------------- */
 
-slc_type slc_sf_lncosh_gpu(slc_type x) {
+DEVICE_FUNC slc_type slc_sf_lncosh_gpu(slc_type x) {
     return log(cosh(x));
 }
 
@@ -324,7 +324,7 @@ slc_type slc_sf_lncosh_gpu(slc_type x) {
  * Defined for all real x (cosh is even, always > 0).
  * ------------------------------------------------------------------------- */
 
-slc_type slc_sf_lncosh_gsl(slc_type x) {
+DEVICE_FUNC slc_type slc_sf_lncosh_gsl(slc_type x) {
     slc_type ax = FABS(x);
 
     if (ax < SLC_TYPE(1.0)) {
@@ -352,7 +352,7 @@ slc_type slc_sf_lncosh_gsl(slc_type x) {
  * atan2(sin,cos) maps any angle to (-PI, PI] in one hardware instruction.
  * ------------------------------------------------------------------------- */
 
-slc_type slc_sf_angle_restrict_symm_gpu(slc_type theta) {
+DEVICE_FUNC slc_type slc_sf_angle_restrict_symm_gpu(slc_type theta) {
     return ATAN2(sin(theta), cos(theta));
 }
 
@@ -368,7 +368,7 @@ slc_type slc_sf_angle_restrict_symm_gpu(slc_type theta) {
  * Returns SLC_NAN when |theta| > 0.0625/SLC_EPSILON (precision fully lost).
  * ------------------------------------------------------------------------- */
 
-slc_type slc_sf_angle_restrict_symm_gsl(slc_type theta) {
+DEVICE_FUNC slc_type slc_sf_angle_restrict_symm_gsl(slc_type theta) {
     slc_type P1    = SLC_TYPE(4.0 * 7.8539812564849853515625e-01);
     slc_type P2    = SLC_TYPE(4.0 * 3.7748947079307981766760e-08);
     slc_type P3    = SLC_TYPE(4.0 * 2.6951514290790594840552e-15);
@@ -392,7 +392,7 @@ slc_type slc_sf_angle_restrict_symm_gsl(slc_type theta) {
  * GLSL mod(a,b) = a - b*floor(a/b) always returns [0, b) for b > 0.
  * ------------------------------------------------------------------------- */
 
-slc_type slc_sf_angle_restrict_pos_gpu(slc_type theta) {
+DEVICE_FUNC slc_type slc_sf_angle_restrict_pos_gpu(slc_type theta) {
     return FMOD(theta, SLC_TYPE(2.0) * SLC_TYPE(M_PI));
 }
 
@@ -408,7 +408,7 @@ slc_type slc_sf_angle_restrict_pos_gpu(slc_type theta) {
  * Returns SLC_NAN when |theta| > 0.0625/SLC_EPSILON (precision fully lost).
  * ------------------------------------------------------------------------- */
 
-slc_type slc_sf_angle_restrict_pos_gsl(slc_type theta) {
+DEVICE_FUNC slc_type slc_sf_angle_restrict_pos_gsl(slc_type theta) {
     slc_type P1    = SLC_TYPE(4.0 * 7.85398125648498535156e-01);
     slc_type P2    = SLC_TYPE(4.0 * 3.77489470793079817668e-08);
     slc_type P3    = SLC_TYPE(4.0 * 2.69515142907905952645e-15);
@@ -433,37 +433,37 @@ slc_type slc_sf_angle_restrict_pos_gsl(slc_type theta) {
  * gpu=false and <FUNC>_USE_GPU_IMPL=false: use GSL algorithm port.
  * ========================================================================= */
 
-slc_type slc_sf_sin(bool gpu, slc_type x) {
+DEVICE_FUNC slc_type slc_sf_sin(bool gpu, slc_type x) {
     if (SLC_SF_SIN_USE_GPU_IMPL || gpu) return slc_sf_sin_gpu(x);
     return slc_sf_sin_gsl(x);
 }
 
-slc_type slc_sf_cos(bool gpu, slc_type x) {
+DEVICE_FUNC slc_type slc_sf_cos(bool gpu, slc_type x) {
     if (SLC_SF_COS_USE_GPU_IMPL || gpu) return slc_sf_cos_gpu(x);
     return slc_sf_cos_gsl(x);
 }
 
-slc_type slc_sf_sinc(bool gpu, slc_type x) {
+DEVICE_FUNC slc_type slc_sf_sinc(bool gpu, slc_type x) {
     if (SLC_SF_SINC_USE_GPU_IMPL || gpu) return slc_sf_sinc_gpu(x);
     return slc_sf_sinc_gsl(x);
 }
 
-slc_type slc_sf_lnsinh(bool gpu, slc_type x) {
+DEVICE_FUNC slc_type slc_sf_lnsinh(bool gpu, slc_type x) {
     if (SLC_SF_LNSINH_USE_GPU_IMPL || gpu) return slc_sf_lnsinh_gpu(x);
     return slc_sf_lnsinh_gsl(x);
 }
 
-slc_type slc_sf_lncosh(bool gpu, slc_type x) {
+DEVICE_FUNC slc_type slc_sf_lncosh(bool gpu, slc_type x) {
     if (SLC_SF_LNCOSH_USE_GPU_IMPL || gpu) return slc_sf_lncosh_gpu(x);
     return slc_sf_lncosh_gsl(x);
 }
 
-slc_type slc_sf_angle_restrict_symm(bool gpu, slc_type theta) {
+DEVICE_FUNC slc_type slc_sf_angle_restrict_symm(bool gpu, slc_type theta) {
     if (SLC_SF_ANGLE_RESTRICT_SYMM_USE_GPU_IMPL || gpu) return slc_sf_angle_restrict_symm_gpu(theta);
     return slc_sf_angle_restrict_symm_gsl(theta);
 }
 
-slc_type slc_sf_angle_restrict_pos(bool gpu, slc_type theta) {
+DEVICE_FUNC slc_type slc_sf_angle_restrict_pos(bool gpu, slc_type theta) {
     if (SLC_SF_ANGLE_RESTRICT_POS_USE_GPU_IMPL || gpu) return slc_sf_angle_restrict_pos_gpu(theta);
     return slc_sf_angle_restrict_pos_gsl(theta);
 }

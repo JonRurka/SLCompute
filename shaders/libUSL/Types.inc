@@ -56,7 +56,31 @@ struct fmat3x3_t { float3 rows[3]; };
 #define UINT(val)  (unsigned int)(val)
 #define FLOAT(val) (float)(val)
 
-#else // OpenCL or DirectComp
+#elif USL_OPENCL == 1
+
+#define fvec2 float2
+#define fvec3 float3
+#define fvec4 float4
+
+#define ivec2 int2
+#define ivec3 int3
+#define ivec4 int4
+
+#define uvec2 uint2
+#define uvec3 uint3
+#define uvec4 uint4
+
+// OpenCL C has no built-in matrix types; row-major struct wrappers
+typedef struct { float4 rows[4]; } fmat4x4_t;
+typedef struct { float3 rows[3]; } fmat3x3_t;
+#define fmat4x4 fmat4x4_t
+#define fmat3x3 fmat3x3_t
+
+#define INT(val)   (int)(val)
+#define UINT(val)  (uint)(val)
+#define FLOAT(val) (float)(val)
+
+#else // DirectX / HLSL
 
 #define fvec2 float2
 #define fvec3 float3
@@ -73,14 +97,11 @@ struct fmat3x3_t { float3 rows[3]; };
 #define fmat4x4 float4x4
 #define fmat3x3 float3x3
 
-#define INT(val) (int)(val)
-
-#define UINT(val) (uint)(val)
-
+#define INT(val)   (int)(val)
+#define UINT(val)  (uint)(val)
 #define FLOAT(val) (float)(val)
 
-
-#endif // OpenCL or DirectComp
+#endif // platform
 
 
 #if USL_DIRECTX_UNITY3D == 1 || USL_VULKAN == 1

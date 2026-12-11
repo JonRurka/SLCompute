@@ -21,12 +21,12 @@
 read_buffer_float(IN_BUFFER_BIND, IN_BUFFER)
 readwrite_buffer_float(OUT_BUFFER_BIND, OUT_BUFFER)
 
-slc_type read(uint index)
+DEVICE_FUNC slc_type read(uint index)
 {
 	return get_buffer_scalar(IN_BUFFER, index);
 }
 
-void write(uint index, slc_type val)
+DEVICE_FUNC void write(uint index, slc_type val)
 {
 	set_buffer_scalar(OUT_BUFFER, index, val);
 }

@@ -11,7 +11,7 @@
 #define FMOD(x, y) (x - y * floor(x/y))
 
 
-#if USL_OPENCL == 1
+#if USL_OPENCL == 1 || USL_CUDA == 1
 #define FABS(val) fabs(val)
 #else
 #define FABS(val) abs(val)
@@ -112,7 +112,11 @@ __device__ __forceinline__ double clamp(double v, double lo, double hi) { return
 #define ASUINT(d, lowbits, highbits) \
     do { uint2 _tmp = as_uint2(d); lowbits = _tmp.s0; highbits = _tmp.s1; } while(0)
 #define ASDOUBLE(lowbits, highbits) as_double((uint2)(lowbits, highbits))
-#else
+#elif USL_VULKAN == 1
+#define ASUINT(d, lowbits, highbits) \
+    do { uvec2 _tmp = unpackDouble2x32(d); lowbits = _tmp.x; highbits = _tmp.y; } while(0)
+#define ASDOUBLE(lowbits, highbits) packDouble2x32(uvec2(lowbits, highbits))
+#else // HLSL / DirectX
 #define ASUINT(d, lowbits, highbits) asuint(d, lowbits, highbits)
 #define ASDOUBLE(lowbits, highbits) asdouble(lowbits, highbits)
 #endif

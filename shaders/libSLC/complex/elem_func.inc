@@ -3,7 +3,7 @@
 
 /* Elementary Complex Functions */
 
-STRUCT slc_complex slc_complex_sqrt (STRUCT slc_complex a)  /* r=sqrt(z) */
+DEVICE_FUNC STRUCT slc_complex slc_complex_sqrt (STRUCT slc_complex a)  /* r=sqrt(z) */
 {
 	slc_complex z;
 	
@@ -47,7 +47,7 @@ STRUCT slc_complex slc_complex_sqrt (STRUCT slc_complex a)  /* r=sqrt(z) */
 	return z;
 }
 
-STRUCT slc_complex slc_complex_sqrt_real (slc_type x)  /* r=sqrt(x) (x<0 ok) */
+DEVICE_FUNC STRUCT slc_complex slc_complex_sqrt_real (slc_type x)  /* r=sqrt(x) (x<0 ok) */
 {
 	slc_complex z;
 
@@ -63,7 +63,7 @@ STRUCT slc_complex slc_complex_sqrt_real (slc_type x)  /* r=sqrt(x) (x<0 ok) */
 	return z;
 }
 
-STRUCT slc_complex slc_complex_pow (STRUCT slc_complex a, STRUCT slc_complex b)  /* r=a^b */
+DEVICE_FUNC STRUCT slc_complex slc_complex_pow (STRUCT slc_complex a, STRUCT slc_complex b)  /* r=a^b */
 {
 	slc_complex z;
 
@@ -102,7 +102,7 @@ STRUCT slc_complex slc_complex_pow (STRUCT slc_complex a, STRUCT slc_complex b) 
 	return z;
 }
 
-STRUCT slc_complex slc_complex_pow_real (STRUCT slc_complex a, slc_type b)  /* r=a^b */
+DEVICE_FUNC STRUCT slc_complex slc_complex_pow_real (STRUCT slc_complex a, slc_type b)  /* r=a^b */
 {
 	slc_complex z;
 
@@ -129,7 +129,7 @@ STRUCT slc_complex slc_complex_pow_real (STRUCT slc_complex a, slc_type b)  /* r
 	return z;
 }
 
-STRUCT slc_complex slc_complex_exp (STRUCT slc_complex a)    /* r=exp(a) */
+DEVICE_FUNC STRUCT slc_complex slc_complex_exp (STRUCT slc_complex a)    /* r=exp(a) */
 {
 	slc_type rho = exp (SLC_REAL (a));
 	slc_type theta = SLC_IMAG (a);
@@ -139,7 +139,7 @@ STRUCT slc_complex slc_complex_exp (STRUCT slc_complex a)    /* r=exp(a) */
 	return z;
 }
 
-STRUCT slc_complex slc_complex_log (STRUCT slc_complex a)    /* r=log(a) (base e) */
+DEVICE_FUNC STRUCT slc_complex slc_complex_log (STRUCT slc_complex a)    /* r=log(a) (base e) */
 {
 	slc_type logr = slc_complex_logabs (a);
 	slc_type theta = slc_complex_arg (a);
@@ -149,12 +149,12 @@ STRUCT slc_complex slc_complex_log (STRUCT slc_complex a)    /* r=log(a) (base e
 	return z;
 }
 
-STRUCT slc_complex slc_complex_log10 (STRUCT slc_complex a)  /* r=log10(a) (base 10) */
+DEVICE_FUNC STRUCT slc_complex slc_complex_log10 (STRUCT slc_complex a)  /* r=log10(a) (base 10) */
 {
 	return slc_complex_mul_real (slc_complex_log (a), 1.0 / log (10.0));
 }
 
-STRUCT slc_complex slc_complex_log_b (STRUCT slc_complex a, STRUCT slc_complex b)   /* r=log_b(a) (base=b) */
+DEVICE_FUNC STRUCT slc_complex slc_complex_log_b (STRUCT slc_complex a, STRUCT slc_complex b)   /* r=log_b(a) (base=b) */
 {
 	return slc_complex_div (slc_complex_log (a), slc_complex_log (b));
 }

@@ -12,11 +12,19 @@
 #endif
 
 #ifndef MAX
+#ifdef CUDA
+#define MAX(a,b) (fmax(a, b))
+#else
 #define MAX(a,b) (max(a, b))
+#endif
 #endif
 
 #ifndef MIN
+#ifdef CUDA
+#define MIN(a,b) (fmin(a, b))
+#else
 #define MIN(a,b) (min(a, b))
+#endif
 #endif
 
 #define ROUNT_TO_INT(x) (SLC_CAST(int, round(x)))
@@ -66,27 +74,27 @@ DEVICE_FUNC slc_type slc_pow_7(const slc_type x) { slc_type x3 = x*x*x; return x
 DEVICE_FUNC slc_type slc_pow_8(const slc_type x) { slc_type x2 = x*x;   slc_type x4 = x2*x2; return x4*x4; }
 DEVICE_FUNC slc_type slc_pow_9(const slc_type x) { slc_type x3 = x*x*x; return x3*x3*x3; }
 
-slc_type slc_log1p (const slc_type x);
-slc_type slc_expm1 (const slc_type x);
-slc_type slc_hypot (const slc_type x, const slc_type y);
-slc_type slc_hypot3 (const slc_type x, const slc_type y, const slc_type z);
-slc_type slc_acosh (const slc_type x);
-slc_type slc_asinh (const slc_type x);
-slc_type slc_atanh (const slc_type x);
+DEVICE_FUNC slc_type slc_log1p (const slc_type x);
+DEVICE_FUNC slc_type slc_expm1 (const slc_type x);
+DEVICE_FUNC slc_type slc_hypot (const slc_type x, const slc_type y);
+DEVICE_FUNC slc_type slc_hypot3 (const slc_type x, const slc_type y, const slc_type z);
+DEVICE_FUNC slc_type slc_acosh (const slc_type x);
+DEVICE_FUNC slc_type slc_asinh (const slc_type x);
+DEVICE_FUNC slc_type slc_atanh (const slc_type x);
 
-bool slc_isnan (const slc_type x);
-bool slc_isinf (const slc_type x);
-bool slc_finite (const slc_type x);
+DEVICE_FUNC bool slc_isnan (const slc_type x);
+DEVICE_FUNC bool slc_isinf (const slc_type x);
+DEVICE_FUNC bool slc_finite (const slc_type x);
 
-slc_type slc_nan (void);
-slc_type slc_posinf (void);
-slc_type slc_neginf (void);
-slc_type slc_fdiv (const slc_type x, const slc_type y);
+DEVICE_FUNC slc_type slc_nan (void);
+DEVICE_FUNC slc_type slc_posinf (void);
+DEVICE_FUNC slc_type slc_neginf (void);
+DEVICE_FUNC slc_type slc_fdiv (const slc_type x, const slc_type y);
 
-slc_type slc_ldexp(const slc_type x, const int e);
-STRUCT frexp_res slc_frexp (const slc_type x, int e);
+DEVICE_FUNC slc_type slc_ldexp(const slc_type x, const int e);
+DEVICE_FUNC STRUCT frexp_res slc_frexp (const slc_type x, int e);
 
-int slc_fcmp (const slc_type x1, const slc_type x2, const slc_type epsilon);
+DEVICE_FUNC int slc_fcmp (const slc_type x1, const slc_type x2, const slc_type epsilon);
 
 
 
@@ -510,8 +518,10 @@ DEVICE_FUNC slc_type slc_pow_int(slc_type x, int n)
 #define finite slc_finite
 #endif
 
+#if !defined(OPENCL)
 #ifndef isnan
 #define isnan slc_isnan
+#endif
 #endif
 
 #endif //__SLC_SYS_H__

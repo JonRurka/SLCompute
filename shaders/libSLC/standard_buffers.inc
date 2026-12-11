@@ -165,7 +165,7 @@ void write_res_float(uint idx, float val){
 #define read_float(buf, idx) read(buf, idx)
 #endif
 
-slc_type Get_Float_dynamic(uint p, uint idx){
+DEVICE_FUNC slc_type Get_Float_dynamic(uint p, uint idx){
     slc_type res;
     switch(p){
         case 1:
@@ -183,7 +183,7 @@ slc_type Get_Float_dynamic(uint p, uint idx){
     }
     return res;
 }
-slc_type Get_Float_static(uint p, uint idx){
+DEVICE_FUNC slc_type Get_Float_static(uint p, uint idx){
     slc_type res;
     switch(PARAM_STATIC_POOL_ID(p)){
         case 0:
@@ -195,7 +195,7 @@ slc_type Get_Float_static(uint p, uint idx){
     }
     return res;
 }
-slc_type Get_Float(uint p, uint idx){
+DEVICE_FUNC slc_type Get_Float(uint p, uint idx){
     slc_type res;
     switch(PARAM_POOL_TYPE(p)){
         case POOL_TYPE_DYNAMIC:
@@ -282,7 +282,7 @@ void write_res_complex(uint idx, STRUCT slc_complex val){
     SLC_SET_COMPLEX(out_cpx, read(buf, (offset) + (idx) * COMPLEX_TYPE_STRIDE + 0), read(buf, (offset) + (idx) * COMPLEX_TYPE_STRIDE + 1))
 #endif
 
-STRUCT slc_complex Get_Complex_dynamic(uint p, uint idx){
+DEVICE_FUNC STRUCT slc_complex Get_Complex_dynamic(uint p, uint idx){
     STRUCT slc_complex res;
     switch(p){
         case 1:
@@ -300,7 +300,7 @@ STRUCT slc_complex Get_Complex_dynamic(uint p, uint idx){
     }
     return res;
 }
-STRUCT slc_complex Get_Complex_static(uint p, uint idx){
+DEVICE_FUNC STRUCT slc_complex Get_Complex_static(uint p, uint idx){
     STRUCT slc_complex res;
     switch(PARAM_STATIC_POOL_ID(p)){
         case 0:
@@ -312,7 +312,7 @@ STRUCT slc_complex Get_Complex_static(uint p, uint idx){
     }
     return res;
 }
-STRUCT slc_complex Get_Complex(uint p, uint idx){
+DEVICE_FUNC STRUCT slc_complex Get_Complex(uint p, uint idx){
     STRUCT slc_complex res;
     switch(PARAM_POOL_TYPE(p)){
         case POOL_TYPE_DYNAMIC:
@@ -327,6 +327,60 @@ STRUCT slc_complex Get_Complex(uint p, uint idx){
 #endif // INCLUDE_COMPLEX_ACCESSORS
 
 // #### END Complex Accessors ####
+
+
+// #### Vec2 Accessors ####
+
+#ifndef write_fvec2
+#define write_fvec2(buf, idx, val_expr) \
+do{                                     \
+    slc_vec2_type v = val_expr;         \
+    write(buf, (idx) * 2 + 0, v.x);    \
+    write(buf, (idx) * 2 + 1, v.y);    \
+} while (false);
+#endif
+
+#ifndef write_fvec2_offset
+#define write_fvec2_offset(buf, offset, idx, val_expr) \
+do{                                                     \
+    slc_vec2_type v = val_expr;                         \
+    write(buf, (offset) + (idx) * 2 + 0, v.x);         \
+    write(buf, (offset) + (idx) * 2 + 1, v.y);         \
+} while (false);
+#endif
+
+void write_res_fvec2_dynamic(uint idx, slc_vec2_type val){
+    write_fvec2(RES_BUFFER, idx, val);
+}
+void write_res_fvec2_static(uint idx, slc_vec2_type val){
+    switch(PARAM_STATIC_POOL_ID(0)){
+        case 0:
+            write_fvec2_offset(POOL_BUFFER_1, PARAM_STATIC_POOL_OFFSET(0), idx, val);
+            break;
+        case 1:
+            write_fvec2_offset(POOL_BUFFER_2, PARAM_STATIC_POOL_OFFSET(0), idx, val);
+            break;
+    }
+}
+void write_res_fvec2(uint idx, slc_vec2_type val){
+    switch(PARAM_POOL_TYPE(0)){
+        case POOL_TYPE_DYNAMIC:
+            write_res_fvec2_dynamic(idx, val);
+            break;
+        case POOL_TYPE_STATIC:
+            write_res_fvec2_static(idx, val);
+            break;
+        default: {
+            slc_vec2_type t_res;
+            t_res.x = SLC_TYPE(255.0);
+            t_res.y = SLC_TYPE(255.0);
+            write_res_fvec2_dynamic(idx, t_res);
+            break;
+        }
+    }
+}
+
+// #### END Vec2 Accessors ####
 
 
 #endif // _SLC_STANDARD_BUFFERS_INC_

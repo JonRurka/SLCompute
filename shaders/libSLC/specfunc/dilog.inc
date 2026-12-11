@@ -14,7 +14,7 @@
  * Recurrence: term_k = term_{k-1} · x · ((k−1)/k)²
  * Called only for x ∈ (0, 0.25]; converges to machine precision before k=53.
  * ------------------------------------------------------------------------- */
-slc_result slc_dilog_series_1(bool compute_err, slc_type x)
+DEVICE_FUNC slc_result slc_dilog_series_1(bool compute_err, slc_type x)
 {
     slc_type sum  = x;
     slc_type term = x;
@@ -39,7 +39,7 @@ slc_result slc_dilog_series_1(bool compute_err, slc_type x)
  * Accelerated inner series used by slc_dilog_series_2; called for r < 1.
  * Fixed bound of 50 iterations; converges well before that for r ≤ 0.5.
  * ------------------------------------------------------------------------- */
-slc_result slc_dilog_series_2_inner(bool compute_err, slc_type r)
+DEVICE_FUNC slc_result slc_dilog_series_2_inner(bool compute_err, slc_type r)
 {
     slc_type rk  = r;
     slc_type sum = SLC_TYPE(0.5) * r;    /* k=1 term: r^1 / (1²·2) */
@@ -62,7 +62,7 @@ slc_result slc_dilog_series_2_inner(bool compute_err, slc_type r)
  * Near-zero branch (x ≤ 0.01) replaces log(1−x)/x with an 8-term Horner
  * to avoid cancellation.
  * ------------------------------------------------------------------------- */
-slc_result slc_dilog_series_2(bool compute_err, slc_type x)
+DEVICE_FUNC slc_result slc_dilog_series_2(bool compute_err, slc_type x)
 {
     slc_result cr = slc_dilog_series_2_inner(compute_err, x);
 
@@ -99,7 +99,7 @@ slc_result slc_dilog_series_2(bool compute_err, slc_type x)
  *   x ∈ (0,0.25]   → slc_dilog_series_1(x)
  *   x == 0       → 0
  * ------------------------------------------------------------------------- */
-slc_result slc_dilog_xge0(bool compute_err, slc_type x)
+DEVICE_FUNC slc_result slc_dilog_xge0(bool compute_err, slc_type x)
 {
     if (x > SLC_TYPE(2.0)) {
         slc_result ser = slc_dilog_series_2(compute_err, SLC_TYPE(1.0) / x);
@@ -178,7 +178,7 @@ slc_result slc_dilog_xge0(bool compute_err, slc_type x)
  * x ≥ 0: direct call to slc_dilog_xge0
  * x < 0: reflection identity Li₂(x) = −Li₂(−x) + ½Li₂(x²)
  * ------------------------------------------------------------------------- */
-slc_result slc_sf_dilog_r(bool compute_err, slc_type x)
+DEVICE_FUNC slc_result slc_sf_dilog_r(bool compute_err, slc_type x)
 {
     if (x >= SLC_TYPE(0.0)) {
         return slc_dilog_xge0(compute_err, x);
@@ -192,6 +192,6 @@ slc_result slc_sf_dilog_r(bool compute_err, slc_type x)
         return SLC_RESULT(val, err);
     }
 }
-slc_type slc_sf_dilog(slc_type x) { return slc_sf_dilog_r(false, x).x; }
+DEVICE_FUNC slc_type slc_sf_dilog(slc_type x) { return slc_sf_dilog_r(false, x).x; }
 
 #endif

@@ -6,7 +6,7 @@
  * Clenshaw recurrence: y2=2x, d=dd=0, j=order downto 1: d=y2*d-dd+c[j], dd=prev_d
  * result = x*d - dd + 0.5*c[0]
  * ------------------------------------------------------------------------- */
-slc_result slc_cheb_eval_daw(bool compute_err, slc_type x)
+DEVICE_FUNC slc_result slc_cheb_eval_daw(bool compute_err, slc_type x)
 {
     slc_type d = SLC_TYPE(0.0), dd = SLC_TYPE(0.0), tmp;
     slc_type e = SLC_TYPE(0.0);
@@ -35,7 +35,7 @@ slc_result slc_cheb_eval_daw(bool compute_err, slc_type x)
 /* -------------------------------------------------------------------------
  * daw2_cs: 33-term Chebyshev on t = 0.125y²−1, y ∈ [1, 4)
  * ------------------------------------------------------------------------- */
-slc_result slc_cheb_eval_daw2(bool compute_err, slc_type x)
+DEVICE_FUNC slc_result slc_cheb_eval_daw2(bool compute_err, slc_type x)
 {
     slc_type d = SLC_TYPE(0.0), dd = SLC_TYPE(0.0), tmp;
     slc_type e = SLC_TYPE(0.0);
@@ -81,7 +81,7 @@ slc_result slc_cheb_eval_daw2(bool compute_err, slc_type x)
 /* -------------------------------------------------------------------------
  * dawa_cs: 35-term Chebyshev on t = 32/y²−1, y ∈ [4, xbig)
  * ------------------------------------------------------------------------- */
-slc_result slc_cheb_eval_dawa(bool compute_err, slc_type x)
+DEVICE_FUNC slc_result slc_cheb_eval_dawa(bool compute_err, slc_type x)
 {
     slc_type d = SLC_TYPE(0.0), dd = SLC_TYPE(0.0), tmp;
     slc_type e = SLC_TYPE(0.0);
@@ -139,7 +139,7 @@ slc_result slc_cheb_eval_dawa(bool compute_err, slc_type x)
  *   y < xmax  (0.1·DBL_MAX)          → asymptotic: Daw(x) ≈ 0.5/x
  *   y ≥ xmax                          → underflow → 0
  * ------------------------------------------------------------------------- */
-slc_result slc_sf_dawson_r(bool compute_err, slc_type x)
+DEVICE_FUNC slc_result slc_sf_dawson_r(bool compute_err, slc_type x)
 {
     slc_type xsml = SLC_TYPE(1.225)  * SLC_TYPE(SLC_SQRT_DBL_EPSILON);
     slc_type xbig = SLC_TYPE(1.0)    / (SLC_TYPE(1.41421356237309504880) * SLC_TYPE(SLC_SQRT_DBL_EPSILON));
@@ -173,6 +173,6 @@ slc_result slc_sf_dawson_r(bool compute_err, slc_type x)
 
     return SLC_RESULT(val, err);
 }
-slc_type slc_sf_dawson(slc_type x) { return slc_sf_dawson_r(false, x).x; }
+DEVICE_FUNC slc_type slc_sf_dawson(slc_type x) { return slc_sf_dawson_r(false, x).x; }
 
 #endif

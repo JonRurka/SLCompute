@@ -11,7 +11,7 @@
  * 13-term Chebyshev on t = x²/8 − 1, x ∈ (0, 4]; interval [−1, 1] → y = t.
  * Used in the mid-range branch of slc_sf_synchrotron_1_r.
  * ------------------------------------------------------------------------- */
-slc_result slc_cheb_eval_synchrotron1(bool compute_err, slc_type t)
+DEVICE_FUNC slc_result slc_cheb_eval_synchrotron1(bool compute_err, slc_type t)
 {
     slc_type d = SLC_TYPE(0.0), dd = SLC_TYPE(0.0), tmp;
     slc_type e = SLC_TYPE(0.0);
@@ -41,7 +41,7 @@ slc_result slc_cheb_eval_synchrotron1(bool compute_err, slc_type t)
  * Used in the mid-range branch of slc_sf_synchrotron_1_r (paired with
  * slc_cheb_eval_synchrotron1) and in slc_sf_synchrotron_2_r.
  * ------------------------------------------------------------------------- */
-slc_result slc_cheb_eval_synchrotron2(bool compute_err, slc_type t)
+DEVICE_FUNC slc_result slc_cheb_eval_synchrotron2(bool compute_err, slc_type t)
 {
     slc_type d = SLC_TYPE(0.0), dd = SLC_TYPE(0.0), tmp;
     slc_type e = SLC_TYPE(0.0);
@@ -69,7 +69,7 @@ slc_result slc_cheb_eval_synchrotron2(bool compute_err, slc_type t)
  * 23-term Chebyshev on t = (12−x)/(x+4), x > 4; interval [−1, 1] → y = t.
  * Used in the large-x asymptotic branch of slc_sf_synchrotron_1_r.
  * ------------------------------------------------------------------------- */
-slc_result slc_cheb_eval_synchrotron1a(bool compute_err, slc_type t)
+DEVICE_FUNC slc_result slc_cheb_eval_synchrotron1a(bool compute_err, slc_type t)
 {
     slc_type d = SLC_TYPE(0.0), dd = SLC_TYPE(0.0), tmp;
     slc_type e = SLC_TYPE(0.0);
@@ -102,7 +102,7 @@ slc_result slc_cheb_eval_synchrotron1a(bool compute_err, slc_type t)
     return SLC_RESULT(val, err);
 }
 
-slc_result slc_sf_synchrotron_1_r(bool compute_err, slc_type x)
+DEVICE_FUNC slc_result slc_sf_synchrotron_1_r(bool compute_err, slc_type x)
 {
     if (x < SLC_TYPE(0.0)) {
         /* domain error */
@@ -147,7 +147,7 @@ slc_result slc_sf_synchrotron_1_r(bool compute_err, slc_type x)
         return SLC_RESULT(SLC_TYPE(0.0), SLC_TYPE(0.0));
     }
 }
-slc_type slc_sf_synchrotron_1(slc_type x) { return slc_sf_synchrotron_1_r(false, x).x; }
+DEVICE_FUNC slc_type slc_sf_synchrotron_1(slc_type x) { return slc_sf_synchrotron_1_r(false, x).x; }
 
 /* -------------------------------------------------------------------------
  * slc_cheb_eval_synchrotron21 -- GSL port (synchrotron.c : synchrotron21_cs)
@@ -155,7 +155,7 @@ slc_type slc_sf_synchrotron_1(slc_type x) { return slc_sf_synchrotron_1_r(false,
  * 13-term Chebyshev on t = x²/8 − 1, x ∈ (0, 4]; interval [−1, 1] → y = t.
  * Used in the mid-range branch of slc_sf_synchrotron_2_r.
  * ------------------------------------------------------------------------- */
-slc_result slc_cheb_eval_synchrotron21(bool compute_err, slc_type t)
+DEVICE_FUNC slc_result slc_cheb_eval_synchrotron21(bool compute_err, slc_type t)
 {
     slc_type d = SLC_TYPE(0.0), dd = SLC_TYPE(0.0), tmp;
     slc_type e = SLC_TYPE(0.0);
@@ -185,7 +185,7 @@ slc_result slc_cheb_eval_synchrotron21(bool compute_err, slc_type t)
  * Used in the mid-range branch of slc_sf_synchrotron_2_r (paired with
  * slc_cheb_eval_synchrotron21).
  * ------------------------------------------------------------------------- */
-slc_result slc_cheb_eval_synchrotron22(bool compute_err, slc_type t)
+DEVICE_FUNC slc_result slc_cheb_eval_synchrotron22(bool compute_err, slc_type t)
 {
     slc_type d = SLC_TYPE(0.0), dd = SLC_TYPE(0.0), tmp;
     slc_type e = SLC_TYPE(0.0);
@@ -214,7 +214,7 @@ slc_result slc_cheb_eval_synchrotron22(bool compute_err, slc_type t)
  * 17-term Chebyshev on t = (10−x)/(x+2), x > 4; interval [−1, 1] → y = t.
  * Used in the large-x asymptotic branch of slc_sf_synchrotron_2_r.
  * ------------------------------------------------------------------------- */
-slc_result slc_cheb_eval_synchrotron2a(bool compute_err, slc_type t)
+DEVICE_FUNC slc_result slc_cheb_eval_synchrotron2a(bool compute_err, slc_type t)
 {
     slc_type d = SLC_TYPE(0.0), dd = SLC_TYPE(0.0), tmp;
     slc_type e = SLC_TYPE(0.0);
@@ -241,7 +241,7 @@ slc_result slc_cheb_eval_synchrotron2a(bool compute_err, slc_type t)
     return SLC_RESULT(val, err);
 }
 
-slc_result slc_sf_synchrotron_2_r(bool compute_err, slc_type x)
+DEVICE_FUNC slc_result slc_sf_synchrotron_2_r(bool compute_err, slc_type x)
 {
     if (x < SLC_TYPE(0.0)) {
         /* domain error */
@@ -285,6 +285,6 @@ slc_result slc_sf_synchrotron_2_r(bool compute_err, slc_type x)
         return SLC_RESULT(SLC_TYPE(0.0), SLC_TYPE(0.0));
     }
 }
-slc_type slc_sf_synchrotron_2(slc_type x) { return slc_sf_synchrotron_2_r(false, x).x; }
+DEVICE_FUNC slc_type slc_sf_synchrotron_2(slc_type x) { return slc_sf_synchrotron_2_r(false, x).x; }
 
 #endif

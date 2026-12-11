@@ -1,10 +1,10 @@
 #ifndef _SLC_SPECFUNC_LEGENDRE_INC_
 #define _SLC_SPECFUNC_LEGENDRE_INC_
 
-slc_result slc_sf_legendre_P1_r (bool compute_err, slc_type x) { return SLC_RESULT(x, SLC_TYPE(0.0)); }
-slc_type   slc_sf_legendre_P1   (slc_type x)                   { return x; }
+DEVICE_FUNC slc_result slc_sf_legendre_P1_r (bool compute_err, slc_type x) { return SLC_RESULT(x, SLC_TYPE(0.0)); }
+DEVICE_FUNC slc_type   slc_sf_legendre_P1   (slc_type x)                   { return x; }
 
-slc_result slc_sf_legendre_P2_r(bool compute_err, slc_type x)
+DEVICE_FUNC slc_result slc_sf_legendre_P2_r(bool compute_err, slc_type x)
 {
     slc_type val = SLC_TYPE(0.5) * (SLC_TYPE(3.0)*x*x - SLC_TYPE(1.0));
     slc_type err = compute_err
@@ -13,9 +13,9 @@ slc_result slc_sf_legendre_P2_r(bool compute_err, slc_type x)
     return SLC_RESULT(val, err);
 }
 
-slc_type slc_sf_legendre_P2(slc_type x) { return slc_sf_legendre_P2_r(false, x).x; }
+DEVICE_FUNC slc_type slc_sf_legendre_P2(slc_type x) { return slc_sf_legendre_P2_r(false, x).x; }
 
-slc_result slc_sf_legendre_P3_r(bool compute_err, slc_type x)
+DEVICE_FUNC slc_result slc_sf_legendre_P3_r(bool compute_err, slc_type x)
 {
     slc_type val = SLC_TYPE(0.5) * x * (SLC_TYPE(5.0)*x*x - SLC_TYPE(3.0));
     slc_type err = compute_err
@@ -23,7 +23,7 @@ slc_result slc_sf_legendre_P3_r(bool compute_err, slc_type x)
                    : SLC_TYPE(0.0);
     return SLC_RESULT(val, err);
 }
-slc_type slc_sf_legendre_P3(slc_type x) { return slc_sf_legendre_P3_r(false, x).x; }
+DEVICE_FUNC slc_type slc_sf_legendre_P3(slc_type x) { return slc_sf_legendre_P3_r(false, x).x; }
 
 /* -------------------------------------------------------------------------
  * Q₀(x) = ½ log((1+x)/(1−x))  for |x| < 1,  ½ log((x+1)/(x−1)) for x > 1
@@ -36,7 +36,7 @@ slc_type slc_sf_legendre_P3(slc_type x) { return slc_sf_legendre_P3_r(false, x).
  *   1 < x < 10                                  → ½ log((x+1)/(x−1))
  *   x ≥ 10                                      → (1/x) Horner in y=1/x²
  * ------------------------------------------------------------------------- */
-slc_result slc_sf_legendre_Q0_r(bool compute_err, slc_type x)
+DEVICE_FUNC slc_result slc_sf_legendre_Q0_r(bool compute_err, slc_type x)
 {
     if (x <= SLC_TYPE(-1.0) || x == SLC_TYPE(1.0))
         return SLC_RESULT(SLC_TYPE(SLC_NAN), SLC_TYPE(0.0));
@@ -60,7 +60,7 @@ slc_result slc_sf_legendre_Q0_r(bool compute_err, slc_type x)
     }
     return SLC_RESULT(val, err);
 }
-slc_type slc_sf_legendre_Q0(slc_type x) { return slc_sf_legendre_Q0_r(false, x).x; }
+DEVICE_FUNC slc_type slc_sf_legendre_Q0(slc_type x) { return slc_sf_legendre_Q0_r(false, x).x; }
 
 /* -------------------------------------------------------------------------
  * Q₁(x) = x·Q₀(x) − 1
@@ -73,7 +73,7 @@ slc_type slc_sf_legendre_Q0(slc_type x) { return slc_sf_legendre_Q0_r(false, x).
  *   1 < x < 6                                   → ½x log((x+1)/(x−1)) − 1
  *   x ≥ 6                                       → (1/(3x²)) Horner in y=1/x²
  * ------------------------------------------------------------------------- */
-slc_result slc_sf_legendre_Q1_r(bool compute_err, slc_type x)
+DEVICE_FUNC slc_result slc_sf_legendre_Q1_r(bool compute_err, slc_type x)
 {
     if (x <= SLC_TYPE(-1.0) || x == SLC_TYPE(1.0))
         return SLC_RESULT(SLC_TYPE(SLC_NAN), SLC_TYPE(0.0));
@@ -97,6 +97,6 @@ slc_result slc_sf_legendre_Q1_r(bool compute_err, slc_type x)
     }
     return SLC_RESULT(val, err);
 }
-slc_type slc_sf_legendre_Q1(slc_type x) { return slc_sf_legendre_Q1_r(false, x).x; }
+DEVICE_FUNC slc_type slc_sf_legendre_Q1(slc_type x) { return slc_sf_legendre_Q1_r(false, x).x; }
 
 #endif

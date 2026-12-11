@@ -3,7 +3,7 @@
 
 /* Properties of complex numbers */
 
-slc_type slc_complex_arg (STRUCT slc_complex z) /* return arg(z), -pi< arg(z) <=+pi */
+DEVICE_FUNC slc_type slc_complex_arg (STRUCT slc_complex z) /* return arg(z), -pi< arg(z) <=+pi */
 {
 	slc_type x = SLC_REAL (z);
 	slc_type y = SLC_IMAG (z);
@@ -16,12 +16,12 @@ slc_type slc_complex_arg (STRUCT slc_complex z) /* return arg(z), -pi< arg(z) <=
 	return ATAN2 (y, x);
 }
 
-slc_type slc_complex_abs (STRUCT slc_complex z)   /* return |z|   */
+DEVICE_FUNC slc_type slc_complex_abs (STRUCT slc_complex z)   /* return |z|   */
 {
 	return hypot (SLC_REAL (z), SLC_IMAG (z));
 }
 
-slc_type slc_complex_abs2 (STRUCT slc_complex z)  /* return |z|^2 */
+DEVICE_FUNC slc_type slc_complex_abs2 (STRUCT slc_complex z)  /* return |z|^2 */
 {
 	slc_type x = SLC_REAL (z);
 	slc_type y = SLC_IMAG (z);
@@ -29,7 +29,7 @@ slc_type slc_complex_abs2 (STRUCT slc_complex z)  /* return |z|^2 */
 	return (x * x + y * y);
 }
 
-slc_type slc_complex_logabs (STRUCT slc_complex z) /* return log|z| */
+DEVICE_FUNC slc_type slc_complex_logabs (STRUCT slc_complex z) /* return log|z| */
 {
 	slc_type xabs = FABS (SLC_REAL (z));
 	slc_type yabs = FABS (SLC_IMAG (z));

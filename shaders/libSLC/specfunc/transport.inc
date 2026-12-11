@@ -9,7 +9,7 @@
  * Source: transport.c transport_sumexp().
  * ------------------------------------------------------------------------- */
 
-slc_type slc_transport_sumexp(int numexp, int order, slc_type t, slc_type x) {
+DEVICE_FUNC slc_type slc_transport_sumexp(int numexp, int order, slc_type t, slc_type x) {
     slc_type rk     = SLC_TYPE(numexp);
     slc_type sumexp = SLC_TYPE(0.0);
     for (int k = 1; k <= numexp; k++) {
@@ -35,7 +35,7 @@ slc_type slc_transport_sumexp(int numexp, int order, slc_type t, slc_type x) {
  * Source: transport.c transport{2,3,4,5}_data.
  * ------------------------------------------------------------------------- */
 
-slc_type slc_cheb_eval_transport2(slc_type x) {
+DEVICE_FUNC slc_type slc_cheb_eval_transport2(slc_type x) {
     slc_type d = SLC_TYPE(0.0), dd = SLC_TYPE(0.0), tmp;
     slc_type y2 = SLC_TYPE(2.0) * x;
     tmp = d; d = y2*d - dd + SLC_TYPE(-0.19e-17);                 dd = tmp; /* j=17 */
@@ -58,7 +58,7 @@ slc_type slc_cheb_eval_transport2(slc_type x) {
     return x * d - dd + SLC_TYPE(0.5) * SLC_TYPE(1.671760446434538503); /* j=0 */
 }
 
-slc_type slc_cheb_eval_transport3(slc_type x) {
+DEVICE_FUNC slc_type slc_cheb_eval_transport3(slc_type x) {
     slc_type d = SLC_TYPE(0.0), dd = SLC_TYPE(0.0), tmp;
     slc_type y2 = SLC_TYPE(2.0) * x;
     tmp = d; d = y2*d - dd + SLC_TYPE(-0.19e-17);                    dd = tmp; /* j=17 */
@@ -81,7 +81,7 @@ slc_type slc_cheb_eval_transport3(slc_type x) {
     return x * d - dd + SLC_TYPE(0.5) * SLC_TYPE(0.762012543243872007); /* j=0 */
 }
 
-slc_type slc_cheb_eval_transport4(slc_type x) {
+DEVICE_FUNC slc_type slc_cheb_eval_transport4(slc_type x) {
     slc_type d = SLC_TYPE(0.0), dd = SLC_TYPE(0.0), tmp;
     slc_type y2 = SLC_TYPE(2.0) * x;
     tmp = d; d = y2*d - dd + SLC_TYPE(-0.18e-17);                    dd = tmp; /* j=17 */
@@ -104,7 +104,7 @@ slc_type slc_cheb_eval_transport4(slc_type x) {
     return x * d - dd + SLC_TYPE(0.5) * SLC_TYPE(0.4807570994615110579); /* j=0 */
 }
 
-slc_type slc_cheb_eval_transport5(slc_type x) {
+DEVICE_FUNC slc_type slc_cheb_eval_transport5(slc_type x) {
     slc_type d = SLC_TYPE(0.0), dd = SLC_TYPE(0.0), tmp;
     slc_type y2 = SLC_TYPE(2.0) * x;
     tmp = d; d = y2*d - dd + SLC_TYPE(-0.18e-17);                    dd = tmp; /* j=17 */
@@ -132,7 +132,7 @@ slc_type slc_cheb_eval_transport5(slc_type x) {
  * Transport integral functions  J(n,x) = integral_0^x t^n e^t/(e^t-1)^2 dt
  * ------------------------------------------------------------------------- */
 
-slc_result slc_sf_transport_2_r(bool compute_err, slc_type x) {
+DEVICE_FUNC slc_result slc_sf_transport_2_r(bool compute_err, slc_type x) {
     const slc_type val_inf         = SLC_TYPE(3.289868133696452873);
     const slc_type neg_log_dbl_eps = SLC_TYPE(36.04365038);
     const slc_type log_dbl_eps     = SLC_TYPE(-36.04365038);
@@ -195,11 +195,11 @@ slc_result slc_sf_transport_2_r(bool compute_err, slc_type x) {
     return SLC_RESULT(val, err);
 }
 
-slc_type slc_sf_transport_2(slc_type x) {
+DEVICE_FUNC slc_type slc_sf_transport_2(slc_type x) {
     return slc_sf_transport_2_r(false, x).x;
 }
 
-slc_result slc_sf_transport_3_r(bool compute_err, slc_type x) {
+DEVICE_FUNC slc_result slc_sf_transport_3_r(bool compute_err, slc_type x) {
     const slc_type val_inf         = SLC_TYPE(7.212341418957121941);
     const slc_type neg_log_dbl_eps = SLC_TYPE(36.04365038);
     const slc_type log_dbl_eps     = SLC_TYPE(-36.04365038);
@@ -263,11 +263,11 @@ slc_result slc_sf_transport_3_r(bool compute_err, slc_type x) {
     return SLC_RESULT(val, err);
 }
 
-slc_type slc_sf_transport_3(slc_type x) {
+DEVICE_FUNC slc_type slc_sf_transport_3(slc_type x) {
     return slc_sf_transport_3_r(false, x).x;
 }
 
-slc_result slc_sf_transport_4_r(bool compute_err, slc_type x) {
+DEVICE_FUNC slc_result slc_sf_transport_4_r(bool compute_err, slc_type x) {
     const slc_type val_inf         = SLC_TYPE(25.97575760906731660);
     const slc_type neg_log_dbl_eps = SLC_TYPE(36.04365038);
     const slc_type log_dbl_eps     = SLC_TYPE(-36.04365038);
@@ -331,11 +331,11 @@ slc_result slc_sf_transport_4_r(bool compute_err, slc_type x) {
     return SLC_RESULT(val, err);
 }
 
-slc_type slc_sf_transport_4(slc_type x) {
+DEVICE_FUNC slc_type slc_sf_transport_4(slc_type x) {
     return slc_sf_transport_4_r(false, x).x;
 }
 
-slc_result slc_sf_transport_5_r(bool compute_err, slc_type x) {
+DEVICE_FUNC slc_result slc_sf_transport_5_r(bool compute_err, slc_type x) {
     const slc_type val_inf         = SLC_TYPE(124.4313306172043912);
     const slc_type neg_log_dbl_eps = SLC_TYPE(36.04365038);
     const slc_type log_dbl_eps     = SLC_TYPE(-36.04365038);
@@ -400,7 +400,7 @@ slc_result slc_sf_transport_5_r(bool compute_err, slc_type x) {
     return SLC_RESULT(val, err);
 }
 
-slc_type slc_sf_transport_5(slc_type x) {
+DEVICE_FUNC slc_type slc_sf_transport_5(slc_type x) {
     return slc_sf_transport_5_r(false, x).x;
 }
 

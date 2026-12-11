@@ -85,7 +85,7 @@ __buffer_name__[__index__]
 
 // buffers for vector types
 #define read_buffer(__type__, __binding_num__, __name__) \
-__global __type__* __name__;
+__global const __type__* __name__;
 
 #define readwrite_buffer(__type__, __binding_num__, __name__)\
 __global __type__* __name__;

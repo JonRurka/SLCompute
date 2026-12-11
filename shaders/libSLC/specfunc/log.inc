@@ -17,7 +17,7 @@
  * which loses precision for small |x| (cancellation in 1+x).
  * ------------------------------------------------------------------------- */
 
-slc_type slc_sf_log_1plusx_gpu(slc_type x) {
+DEVICE_FUNC slc_type slc_sf_log_1plusx_gpu(slc_type x) {
     if (x <= SLC_TYPE(-1.0)) return SLC_TYPE(SLC_NAN);
 #if USL_OPENCL
     return log1p(x);
@@ -35,7 +35,7 @@ slc_type slc_sf_log_1plusx_gpu(slc_type x) {
  * is not significant for larger |x|).  Domain: x > -1.
  * ------------------------------------------------------------------------- */
 
-slc_type slc_sf_log_1plusx_gsl(slc_type x) {
+DEVICE_FUNC slc_type slc_sf_log_1plusx_gsl(slc_type x) {
     if (x <= SLC_TYPE(-1.0)) return SLC_TYPE(SLC_NAN);
     if (FABS(x) < SLC_TYPE(0.01)) {
         return x * (SLC_TYPE(1.0) + x * (          // 1/1
@@ -60,7 +60,7 @@ slc_type slc_sf_log_1plusx_gsl(slc_type x) {
  * OpenCL uses log1p(x) which is marginally more accurate.
  * ------------------------------------------------------------------------- */
 
-slc_type slc_sf_log_1plusx_mx_gpu(slc_type x) {
+DEVICE_FUNC slc_type slc_sf_log_1plusx_mx_gpu(slc_type x) {
     if (x <= SLC_TYPE(-1.0)) return SLC_TYPE(SLC_NAN);
 #if USL_OPENCL
     return log1p(x) - x;
@@ -78,7 +78,7 @@ slc_type slc_sf_log_1plusx_mx_gpu(slc_type x) {
  * 9-coefficient Horner for |x| < 0.01; direct log(1+x)-x otherwise.
  * ------------------------------------------------------------------------- */
 
-slc_type slc_sf_log_1plusx_mx_gsl(slc_type x) {
+DEVICE_FUNC slc_type slc_sf_log_1plusx_mx_gsl(slc_type x) {
     if (x <= SLC_TYPE(-1.0)) return SLC_TYPE(SLC_NAN);
     if (FABS(x) < SLC_TYPE(0.01)) {
         return x * x * (SLC_TYPE(-1.0/2.0) + x * (      // -1/2
@@ -99,22 +99,22 @@ slc_type slc_sf_log_1plusx_mx_gsl(slc_type x) {
  * Implementation selectors
  * ========================================================================= */
 
-slc_type slc_sf_log(slc_type x) {
+DEVICE_FUNC slc_type slc_sf_log(slc_type x) {
     if (x <= SLC_TYPE(0.0)) return SLC_TYPE(SLC_NAN);
     return log(x);
 }
 
-slc_type slc_sf_log_abs(slc_type x) {
+DEVICE_FUNC slc_type slc_sf_log_abs(slc_type x) {
     if (x == SLC_TYPE(0.0)) return SLC_TYPE(SLC_NAN);
     return log(FABS(x));
 }
 
-slc_type slc_sf_log_1plusx(bool gpu, slc_type x) {
+DEVICE_FUNC slc_type slc_sf_log_1plusx(bool gpu, slc_type x) {
     if (SLC_SF_LOG_1PLUSX_USE_GPU_IMPL || gpu) return slc_sf_log_1plusx_gpu(x);
     return slc_sf_log_1plusx_gsl(x);
 }
 
-slc_type slc_sf_log_1plusx_mx(bool gpu, slc_type x) {
+DEVICE_FUNC slc_type slc_sf_log_1plusx_mx(bool gpu, slc_type x) {
     if (SLC_SF_LOG_1PLUSX_MX_USE_GPU_IMPL || gpu) return slc_sf_log_1plusx_mx_gpu(x);
     return slc_sf_log_1plusx_mx_gsl(x);
 }

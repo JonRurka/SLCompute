@@ -12,7 +12,7 @@
 /* rounds a float to the nearest integer — used by hermite_func scaling path */
 #define RND(x) INT(round(x))
 
-slc_result slc_sf_hermite_r(bool compute_err, slc_int_type n, slc_type x)
+DEVICE_FUNC slc_result slc_sf_hermite_r(bool compute_err, slc_int_type n, slc_type x)
 {
 #ifdef SLC_DOUBLE
     slc_type max_val = SLC_TYPE(SLC_DBL_MAX);
@@ -79,9 +79,9 @@ slc_result slc_sf_hermite_r(bool compute_err, slc_int_type n, slc_type x)
         return SLC_RESULT(p_n, err);
     }
 }
-slc_type slc_sf_hermite(slc_int_type n, slc_type x) { return slc_sf_hermite_r(false, n, x).x; }
+DEVICE_FUNC slc_type slc_sf_hermite(slc_int_type n, slc_type x) { return slc_sf_hermite_r(false, n, x).x; }
 
-slc_result slc_sf_hermite_prob_r(bool compute_err, slc_int_type n, slc_type x)
+DEVICE_FUNC slc_result slc_sf_hermite_prob_r(bool compute_err, slc_int_type n, slc_type x)
 {
 #ifdef SLC_DOUBLE
     slc_type max_val = SLC_TYPE(SLC_DBL_MAX);
@@ -140,7 +140,7 @@ slc_result slc_sf_hermite_prob_r(bool compute_err, slc_int_type n, slc_type x)
         return SLC_RESULT(p_n, err);
     }
 }
-slc_type slc_sf_hermite_prob(slc_int_type n, slc_type x) { return slc_sf_hermite_prob_r(false, n, x).x; }
+DEVICE_FUNC slc_type slc_sf_hermite_prob(slc_int_type n, slc_type x) { return slc_sf_hermite_prob_r(false, n, x).x; }
 
 #undef RND
 

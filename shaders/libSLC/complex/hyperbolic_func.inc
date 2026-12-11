@@ -3,7 +3,7 @@
 
 /* Complex Hyperbolic Functions */
 
-STRUCT slc_complex slc_complex_sinh (STRUCT slc_complex a)  /* r=sinh(a) */
+DEVICE_FUNC STRUCT slc_complex slc_complex_sinh (STRUCT slc_complex a)  /* r=sinh(a) */
 {
 	slc_type R = SLC_REAL (a);
 	slc_type I = SLC_IMAG (a);
@@ -13,7 +13,7 @@ STRUCT slc_complex slc_complex_sinh (STRUCT slc_complex a)  /* r=sinh(a) */
 	return z;
 }
 
-STRUCT slc_complex slc_complex_cosh (STRUCT slc_complex a)  /* r=coshh(a) */
+DEVICE_FUNC STRUCT slc_complex slc_complex_cosh (STRUCT slc_complex a)  /* r=coshh(a) */
 {
 	slc_type R = SLC_REAL (a);
 	slc_type I = SLC_IMAG (a);
@@ -23,19 +23,19 @@ STRUCT slc_complex slc_complex_cosh (STRUCT slc_complex a)  /* r=coshh(a) */
 	return z;
 }
 
-STRUCT slc_complex slc_complex_sech (STRUCT slc_complex a)  /* r=sech(a) */
+DEVICE_FUNC STRUCT slc_complex slc_complex_sech (STRUCT slc_complex a)  /* r=sech(a) */
 {
 	slc_complex z = slc_complex_cosh (a);
 	return slc_complex_inverse (z);
 }
 
-STRUCT slc_complex slc_complex_csch (STRUCT slc_complex a)  /* r=csch(a) */
+DEVICE_FUNC STRUCT slc_complex slc_complex_csch (STRUCT slc_complex a)  /* r=csch(a) */
 {
 	slc_complex z = slc_complex_sinh (a);
 	return slc_complex_inverse (z);
 }
 
-STRUCT slc_complex slc_complex_tanh (STRUCT slc_complex a)  /* r=tanh(a) */
+DEVICE_FUNC STRUCT slc_complex slc_complex_tanh (STRUCT slc_complex a)  /* r=tanh(a) */
 {
 	slc_type R = SLC_REAL (a);
 	slc_type I = SLC_IMAG (a);
@@ -59,7 +59,7 @@ STRUCT slc_complex slc_complex_tanh (STRUCT slc_complex a)  /* r=tanh(a) */
 	return z;
 }
 
-STRUCT slc_complex slc_complex_coth (STRUCT slc_complex a)  /* r=coth(a) */
+DEVICE_FUNC STRUCT slc_complex slc_complex_coth (STRUCT slc_complex a)  /* r=coth(a) */
 {
 	slc_complex z = slc_complex_tanh (a);
 	return slc_complex_inverse (z);

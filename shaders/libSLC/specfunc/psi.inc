@@ -2,7 +2,7 @@
 #define _SLC_SPECFUNC_PSI_INC_
 
 /* Chebyshev eval of psi(x) on (-2, 2); t = 2v-1 where v is the fractional shift into [0,1] */
-slc_result slc_psi_cheb(bool compute_err, slc_type t)
+DEVICE_FUNC slc_result slc_psi_cheb(bool compute_err, slc_type t)
 {
     const slc_type c[23] = slc_type[23](
         SLC_TYPE(-0.038057080835217922),
@@ -48,7 +48,7 @@ slc_result slc_psi_cheb(bool compute_err, slc_type t)
 }
 
 /* Chebyshev eval of asymptotic correction for psi(x), |x| >= 2; t = 8/x² - 1 */
-slc_result slc_psi_cheb_a(bool compute_err, slc_type t)
+DEVICE_FUNC slc_result slc_psi_cheb_a(bool compute_err, slc_type t)
 {
     const slc_type c[16] = slc_type[16](
         SLC_TYPE(-0.0204749044678185),
@@ -86,7 +86,7 @@ slc_result slc_psi_cheb_a(bool compute_err, slc_type t)
     return SLC_RESULT(val, err);
 }
 
-slc_result slc_sf_psi_r(bool compute_err, slc_type x)
+DEVICE_FUNC slc_result slc_sf_psi_r(bool compute_err, slc_type x)
 {
     slc_type y = FABS(x);
 
@@ -157,10 +157,10 @@ slc_result slc_sf_psi_r(bool compute_err, slc_type x)
     }
 }
 
-slc_type slc_sf_psi(slc_type x) { return slc_sf_psi_r(false, x).x; }
+DEVICE_FUNC slc_type slc_sf_psi(slc_type x) { return slc_sf_psi_r(false, x).x; }
 
 /* trigamma recurrence + Bernoulli asymptotic for x > 0 */
-slc_result slc_psi1_xg0(bool compute_err, slc_type x)
+DEVICE_FUNC slc_result slc_psi1_xg0(bool compute_err, slc_type x)
 {
     slc_type sum = SLC_TYPE(0.0);
     slc_type v   = x;
@@ -186,7 +186,7 @@ slc_result slc_psi1_xg0(bool compute_err, slc_type x)
     return SLC_RESULT(val, err);
 }
 
-slc_result slc_sf_psi_1_r(bool compute_err, slc_type x)
+DEVICE_FUNC slc_result slc_sf_psi_1_r(bool compute_err, slc_type x)
 {
     if (x == SLC_TYPE(0.0) || (x < SLC_TYPE(0.0) && x == floor(x))) {
         return SLC_RESULT(SLC_TYPE(0.0), SLC_TYPE(0.0));
@@ -224,10 +224,10 @@ slc_result slc_sf_psi_1_r(bool compute_err, slc_type x)
     }
 }
 
-slc_type slc_sf_psi_1(slc_type x) { return slc_sf_psi_1_r(false, x).x; }
+DEVICE_FUNC slc_type slc_sf_psi_1(slc_type x) { return slc_sf_psi_1_r(false, x).x; }
 
 /* Chebyshev eval of r1py: Re(ψ(1+iy)) + M_EULER − y²/(1+y²) − y²/(2(4+y²)), 1 < y < 10; x=(2y−11)/9 */
-slc_result slc_psi1piy_cheb(bool compute_err, slc_type t)
+DEVICE_FUNC slc_result slc_psi1piy_cheb(bool compute_err, slc_type t)
 {
     const slc_type c[30] = slc_type[30](
         SLC_TYPE( 1.59888328244976954803168395603),
@@ -279,7 +279,7 @@ slc_result slc_psi1piy_cheb(bool compute_err, slc_type t)
     return SLC_RESULT(val, err);
 }
 
-slc_result slc_sf_psi_1piy_r(bool compute_err, slc_type y)
+DEVICE_FUNC slc_result slc_sf_psi_1piy_r(bool compute_err, slc_type y)
 {
     slc_type ay = FABS(y);
 
@@ -346,12 +346,12 @@ slc_result slc_sf_psi_1piy_r(bool compute_err, slc_type y)
     }
 }
 
-slc_type slc_sf_psi_1piy(slc_type y) { return slc_sf_psi_1piy_r(false, y).x; }
+DEVICE_FUNC slc_type slc_sf_psi_1piy(slc_type y) { return slc_sf_psi_1piy_r(false, y).x; }
 
 
 
 
-slc_result slc_sf_psi_int_r(bool compute_err, slc_int_type n)
+DEVICE_FUNC slc_result slc_sf_psi_int_r(bool compute_err, slc_int_type n)
 {
 #ifdef SLC_DOUBLE
     slc_type eps = SLC_TYPE(SLC_DBL_EPSILON);
@@ -480,9 +480,9 @@ slc_result slc_sf_psi_int_r(bool compute_err, slc_int_type n)
         return SLC_RESULT(val, err);
     }
 }
-slc_type slc_sf_psi_int(slc_int_type n) { return slc_sf_psi_int_r(false, n).x; }
+DEVICE_FUNC slc_type slc_sf_psi_int(slc_int_type n) { return slc_sf_psi_int_r(false, n).x; }
 
-slc_result slc_sf_psi_1_int_r(bool compute_err, slc_int_type n)
+DEVICE_FUNC slc_result slc_sf_psi_1_int_r(bool compute_err, slc_int_type n)
 {
 #ifdef SLC_DOUBLE
     slc_type eps = SLC_TYPE(SLC_DBL_EPSILON);
@@ -608,9 +608,9 @@ slc_result slc_sf_psi_1_int_r(bool compute_err, slc_int_type n)
         return SLC_RESULT(val, err);
     }
 }
-slc_type slc_sf_psi_1_int(slc_int_type n) { return slc_sf_psi_1_int_r(false, n).x; }
+DEVICE_FUNC slc_type slc_sf_psi_1_int(slc_int_type n) { return slc_sf_psi_1_int_r(false, n).x; }
 
-slc_result slc_sf_psi_n_r     (bool compute_err, slc_int_type n, slc_type x) { return SLC_RESULT(SLC_TYPE(0.0), SLC_TYPE(0.0)); }
-slc_type   slc_sf_psi_n       (slc_int_type n, slc_type x)                   { return slc_sf_psi_n_r(false, n, x).x; }
+DEVICE_FUNC slc_result slc_sf_psi_n_r     (bool compute_err, slc_int_type n, slc_type x) { return SLC_RESULT(SLC_TYPE(0.0), SLC_TYPE(0.0)); }
+DEVICE_FUNC slc_type   slc_sf_psi_n       (slc_int_type n, slc_type x)                   { return slc_sf_psi_n_r(false, n, x).x; }
 
 #endif

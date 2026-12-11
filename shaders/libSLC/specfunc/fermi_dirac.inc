@@ -13,7 +13,7 @@
  * ------------------------------------------------------------------------- */
 
 /* F₁(x);  x in [-1,1], t=x */
-slc_type slc_cheb_fd_1_a(slc_type x) {
+DEVICE_FUNC slc_type slc_cheb_fd_1_a(slc_type x) {
     slc_type d = SLC_TYPE(0.0), dd = SLC_TYPE(0.0), tmp;
     slc_type y2 = SLC_TYPE(2.0) * x;
     tmp = d; d = y2*d - dd + SLC_TYPE(-3.e-19);                      dd = tmp; /* j=21 */
@@ -41,7 +41,7 @@ slc_type slc_cheb_fd_1_a(slc_type x) {
 }
 
 /* F₁(3/2(t+1)+1);  t in [-1,1], x in [1,4] */
-slc_type slc_cheb_fd_1_b(slc_type x) {
+DEVICE_FUNC slc_type slc_cheb_fd_1_b(slc_type x) {
     slc_type d = SLC_TYPE(0.0), dd = SLC_TYPE(0.0), tmp;
     slc_type y2 = SLC_TYPE(2.0) * x;
     tmp = d; d = y2*d - dd + SLC_TYPE(-1.6e-17);                     dd = tmp; /* j=21 */
@@ -69,7 +69,7 @@ slc_type slc_cheb_fd_1_b(slc_type x) {
 }
 
 /* F₁(3(t+1)+4);  t in [-1,1], x in [4,10] */
-slc_type slc_cheb_fd_1_c(slc_type x) {
+DEVICE_FUNC slc_type slc_cheb_fd_1_c(slc_type x) {
     slc_type d = SLC_TYPE(0.0), dd = SLC_TYPE(0.0), tmp;
     slc_type y2 = SLC_TYPE(2.0) * x;
     tmp = d; d = y2*d - dd + SLC_TYPE(-3.e-17);                      dd = tmp; /* j=22 */
@@ -98,7 +98,7 @@ slc_type slc_cheb_fd_1_c(slc_type x) {
 }
 
 /* F₁(x)/x²;  t=x/10-2 in [-1,1], x in [10,30] */
-slc_type slc_cheb_fd_1_d(slc_type x) {
+DEVICE_FUNC slc_type slc_cheb_fd_1_d(slc_type x) {
     slc_type d = SLC_TYPE(0.0), dd = SLC_TYPE(0.0), tmp;
     slc_type y2 = SLC_TYPE(2.0) * x;
     tmp = d; d = y2*d - dd + SLC_TYPE(-5.9e-18);                     dd = tmp; /* j=29 */
@@ -134,7 +134,7 @@ slc_type slc_cheb_fd_1_d(slc_type x) {
 }
 
 /* F₁(x)/x²;  t=60/x-1 in [-1,1], x in [30,1/√ε] */
-slc_type slc_cheb_fd_1_e(slc_type x) {
+DEVICE_FUNC slc_type slc_cheb_fd_1_e(slc_type x) {
     slc_type d = SLC_TYPE(0.0), dd = SLC_TYPE(0.0), tmp;
     slc_type y2 = SLC_TYPE(2.0) * x;
     tmp = d; d = y2*d - dd + SLC_TYPE(-1.7e-18);                     dd = tmp; /* j=9  */
@@ -161,7 +161,7 @@ slc_type slc_cheb_fd_1_e(slc_type x) {
  * ------------------------------------------------------------------------- */
 
 /* F₂(x);  x in [-1,1], t=x */
-slc_type slc_cheb_fd_2_a(slc_type x) {
+DEVICE_FUNC slc_type slc_cheb_fd_2_a(slc_type x) {
     slc_type d = SLC_TYPE(0.0), dd = SLC_TYPE(0.0), tmp;
     slc_type y2 = SLC_TYPE(2.0) * x;
     tmp = d; d = y2*d - dd + SLC_TYPE( 4.e-19);                      dd = tmp; /* j=20 */
@@ -188,7 +188,7 @@ slc_type slc_cheb_fd_2_a(slc_type x) {
 }
 
 /* F₂(3/2(t+1)+1);  t in [-1,1], x in [1,4] */
-slc_type slc_cheb_fd_2_b(slc_type x) {
+DEVICE_FUNC slc_type slc_cheb_fd_2_b(slc_type x) {
     slc_type d = SLC_TYPE(0.0), dd = SLC_TYPE(0.0), tmp;
     slc_type y2 = SLC_TYPE(2.0) * x;
     tmp = d; d = y2*d - dd + SLC_TYPE( 1.e-18);                      dd = tmp; /* j=21 */
@@ -216,7 +216,7 @@ slc_type slc_cheb_fd_2_b(slc_type x) {
 }
 
 /* F₂(3(t+1)+4);  t in [-1,1], x in [4,10] */
-slc_type slc_cheb_fd_2_c(slc_type x) {
+DEVICE_FUNC slc_type slc_cheb_fd_2_c(slc_type x) {
     slc_type d = SLC_TYPE(0.0), dd = SLC_TYPE(0.0), tmp;
     slc_type y2 = SLC_TYPE(2.0) * x;
     tmp = d; d = y2*d - dd + SLC_TYPE( 4.3e-16);                     dd = tmp; /* j=19 */
@@ -242,7 +242,7 @@ slc_type slc_cheb_fd_2_c(slc_type x) {
 }
 
 /* F₂(x)/x³;  t=x/10-2 in [-1,1], x in [10,30] */
-slc_type slc_cheb_fd_2_d(slc_type x) {
+DEVICE_FUNC slc_type slc_cheb_fd_2_d(slc_type x) {
     slc_type d = SLC_TYPE(0.0), dd = SLC_TYPE(0.0), tmp;
     slc_type y2 = SLC_TYPE(2.0) * x;
     tmp = d; d = y2*d - dd + SLC_TYPE(-8.81e-18);                    dd = tmp; /* j=29 */
@@ -278,7 +278,7 @@ slc_type slc_cheb_fd_2_d(slc_type x) {
 }
 
 /* F₂(x)/x³;  t=60/x-1 in [-1,1], x in [30,1/∛ε] */
-slc_type slc_cheb_fd_2_e(slc_type x) {
+DEVICE_FUNC slc_type slc_cheb_fd_2_e(slc_type x) {
     slc_type d = SLC_TYPE(0.0), dd = SLC_TYPE(0.0), tmp;
     slc_type y2 = SLC_TYPE(2.0) * x;
     tmp = d; d = y2*d - dd + SLC_TYPE( 5.2e-19);                     dd = tmp; /* j=3  */
@@ -298,7 +298,7 @@ slc_type slc_cheb_fd_2_e(slc_type x) {
  * ------------------------------------------------------------------------- */
 
 /* F₋½(x);  x in [-1,1], t=x */
-slc_type slc_cheb_fd_mhalf_a(slc_type x) {
+DEVICE_FUNC slc_type slc_cheb_fd_mhalf_a(slc_type x) {
     slc_type d = SLC_TYPE(0.0), dd = SLC_TYPE(0.0), tmp;
     slc_type y2 = SLC_TYPE(2.0) * x;
     tmp = d; d = y2*d - dd + SLC_TYPE(-1.561e-16);                   dd = tmp; /* j=19 */
@@ -324,7 +324,7 @@ slc_type slc_cheb_fd_mhalf_a(slc_type x) {
 }
 
 /* F₋½(3/2(t+1)+1);  t in [-1,1], x in [1,4] */
-slc_type slc_cheb_fd_mhalf_b(slc_type x) {
+DEVICE_FUNC slc_type slc_cheb_fd_mhalf_b(slc_type x) {
     slc_type d = SLC_TYPE(0.0), dd = SLC_TYPE(0.0), tmp;
     slc_type y2 = SLC_TYPE(2.0) * x;
     tmp = d; d = y2*d - dd + SLC_TYPE(-3.4970e-15);                  dd = tmp; /* j=19 */
@@ -350,7 +350,7 @@ slc_type slc_cheb_fd_mhalf_b(slc_type x) {
 }
 
 /* F₋½(3(t+1)+4);  t in [-1,1], x in [4,10] */
-slc_type slc_cheb_fd_mhalf_c(slc_type x) {
+DEVICE_FUNC slc_type slc_cheb_fd_mhalf_c(slc_type x) {
     slc_type d = SLC_TYPE(0.0), dd = SLC_TYPE(0.0), tmp;
     slc_type y2 = SLC_TYPE(2.0) * x;
     tmp = d; d = y2*d - dd + SLC_TYPE( 5.e-18);                      dd = tmp; /* j=24 */
@@ -381,7 +381,7 @@ slc_type slc_cheb_fd_mhalf_c(slc_type x) {
 }
 
 /* F₋½(x)/√x;  t=x/10-2 in [-1,1], x in [10,30] */
-slc_type slc_cheb_fd_mhalf_d(slc_type x) {
+DEVICE_FUNC slc_type slc_cheb_fd_mhalf_d(slc_type x) {
     slc_type d = SLC_TYPE(0.0), dd = SLC_TYPE(0.0), tmp;
     slc_type y2 = SLC_TYPE(2.0) * x;
     tmp = d; d = y2*d - dd + SLC_TYPE(-1.9e-18);                     dd = tmp; /* j=29 */
@@ -427,7 +427,7 @@ slc_type slc_cheb_fd_mhalf_d(slc_type x) {
  * ------------------------------------------------------------------------- */
 
 /* F½(x);  x in [-1,1], t=x */
-slc_type slc_cheb_fd_half_a(slc_type x) {
+DEVICE_FUNC slc_type slc_cheb_fd_half_a(slc_type x) {
     slc_type d = SLC_TYPE(0.0), dd = SLC_TYPE(0.0), tmp;
     slc_type y2 = SLC_TYPE(2.0) * x;
     tmp = d; d = y2*d - dd + SLC_TYPE( 1.e-19);                      dd = tmp; /* j=22 */
@@ -456,7 +456,7 @@ slc_type slc_cheb_fd_half_a(slc_type x) {
 }
 
 /* F½(3/2(t+1)+1);  t in [-1,1], x in [1,4] */
-slc_type slc_cheb_fd_half_b(slc_type x) {
+DEVICE_FUNC slc_type slc_cheb_fd_half_b(slc_type x) {
     slc_type d = SLC_TYPE(0.0), dd = SLC_TYPE(0.0), tmp;
     slc_type y2 = SLC_TYPE(2.0) * x;
     tmp = d; d = y2*d - dd + SLC_TYPE( 1.202e-15);                   dd = tmp; /* j=19 */
@@ -482,7 +482,7 @@ slc_type slc_cheb_fd_half_b(slc_type x) {
 }
 
 /* F½(3(t+1)+4);  t in [-1,1], x in [4,10] */
-slc_type slc_cheb_fd_half_c(slc_type x) {
+DEVICE_FUNC slc_type slc_cheb_fd_half_c(slc_type x) {
     slc_type d = SLC_TYPE(0.0), dd = SLC_TYPE(0.0), tmp;
     slc_type y2 = SLC_TYPE(2.0) * x;
     tmp = d; d = y2*d - dd + SLC_TYPE(-1.4e-17);                     dd = tmp; /* j=22 */
@@ -511,7 +511,7 @@ slc_type slc_cheb_fd_half_c(slc_type x) {
 }
 
 /* F½(x)/x^(3/2);  t=x/10-2 in [-1,1], x in [10,30] */
-slc_type slc_cheb_fd_half_d(slc_type x) {
+DEVICE_FUNC slc_type slc_cheb_fd_half_d(slc_type x) {
     slc_type d = SLC_TYPE(0.0), dd = SLC_TYPE(0.0), tmp;
     slc_type y2 = SLC_TYPE(2.0) * x;
     tmp = d; d = y2*d - dd + SLC_TYPE(-4.0e-18);                     dd = tmp; /* j=29 */
@@ -557,7 +557,7 @@ slc_type slc_cheb_fd_half_d(slc_type x) {
  * ------------------------------------------------------------------------- */
 
 /* F³/₂(x);  x in [-1,1], t=x */
-slc_type slc_cheb_fd_3half_a(slc_type x) {
+DEVICE_FUNC slc_type slc_cheb_fd_3half_a(slc_type x) {
     slc_type d = SLC_TYPE(0.0), dd = SLC_TYPE(0.0), tmp;
     slc_type y2 = SLC_TYPE(2.0) * x;
     tmp = d; d = y2*d - dd + SLC_TYPE( 5.1e-18);                     dd = tmp; /* j=19 */
@@ -583,7 +583,7 @@ slc_type slc_cheb_fd_3half_a(slc_type x) {
 }
 
 /* F³/₂(3/2(t+1)+1);  t in [-1,1], x in [1,4] */
-slc_type slc_cheb_fd_3half_b(slc_type x) {
+DEVICE_FUNC slc_type slc_cheb_fd_3half_b(slc_type x) {
     slc_type d = SLC_TYPE(0.0), dd = SLC_TYPE(0.0), tmp;
     slc_type y2 = SLC_TYPE(2.0) * x;
     tmp = d; d = y2*d - dd + SLC_TYPE(-5.e-18);                      dd = tmp; /* j=21 */
@@ -611,7 +611,7 @@ slc_type slc_cheb_fd_3half_b(slc_type x) {
 }
 
 /* F³/₂(3(t+1)+4);  t in [-1,1], x in [4,10] */
-slc_type slc_cheb_fd_3half_c(slc_type x) {
+DEVICE_FUNC slc_type slc_cheb_fd_3half_c(slc_type x) {
     slc_type d = SLC_TYPE(0.0), dd = SLC_TYPE(0.0), tmp;
     slc_type y2 = SLC_TYPE(2.0) * x;
     tmp = d; d = y2*d - dd + SLC_TYPE(-4.8e-16);                     dd = tmp; /* j=20 */
@@ -638,7 +638,7 @@ slc_type slc_cheb_fd_3half_c(slc_type x) {
 }
 
 /* F³/₂(x)/x^(5/2);  t=x/10-2 in [-1,1], x in [10,30] */
-slc_type slc_cheb_fd_3half_d(slc_type x) {
+DEVICE_FUNC slc_type slc_cheb_fd_3half_d(slc_type x) {
     slc_type d = SLC_TYPE(0.0), dd = SLC_TYPE(0.0), tmp;
     slc_type y2 = SLC_TYPE(2.0) * x;
     tmp = d; d = y2*d - dd + SLC_TYPE( 4.6884e-15);                  dd = tmp; /* j=24 */
@@ -676,7 +676,7 @@ slc_type slc_cheb_fd_3half_d(slc_type x) {
  *           requires slc_sf_lngamma and slc_sf_eta_int.
  * ------------------------------------------------------------------------- */
 
-slc_result slc_fd_neg(slc_type j, slc_type x) {
+DEVICE_FUNC slc_result slc_fd_neg(slc_type j, slc_type x) {
     if (x < SLC_TYPE(SLC_LOG_DBL_MIN)) {
         return SLC_RESULT(SLC_TYPE(0.0), SLC_TYPE(0.0));
     } else if (x < SLC_TYPE(-1.0) && x < -FABS(j + SLC_TYPE(1.0))) {
@@ -739,7 +739,7 @@ slc_result slc_fd_neg(slc_type j, slc_type x) {
     }
 }
 
-slc_result slc_fd_asymp(slc_type j, slc_type x) {
+DEVICE_FUNC slc_result slc_fd_asymp(slc_type j, slc_type x) {
     /* Sommerfeld asymptotic expansion for large x (j+2 > 0).
      * F(j,x) = cos(jπ)·F(j,-x) + 2·x^(j+1)/Γ(j+2) · Σₙ η(2n)·Γ(j+2)/((j+1-2n+2)(j+1-2n+1)·x^(2n))
      * For non-integer j the series is asymptotic and must stop when terms grow. */
@@ -794,7 +794,7 @@ slc_result slc_fd_asymp(slc_type j, slc_type x) {
  * Fermi-Dirac integral functions  F(j,x) = 1/Γ(j+1) ∫₀^∞ tʲ/(eᵗ⁻ˣ+1) dt
  * ------------------------------------------------------------------------- */
 
-slc_result slc_sf_fermi_dirac_m1_r(bool compute_err, slc_type x) {
+DEVICE_FUNC slc_result slc_sf_fermi_dirac_m1_r(bool compute_err, slc_type x) {
     slc_type val, err;
     if (x < SLC_TYPE(SLC_LOG_DBL_MIN)) {
         val = SLC_TYPE(0.0);
@@ -811,11 +811,11 @@ slc_result slc_sf_fermi_dirac_m1_r(bool compute_err, slc_type x) {
     return SLC_RESULT(val, err);
 }
 
-slc_type slc_sf_fermi_dirac_m1(slc_type x) {
+DEVICE_FUNC slc_type slc_sf_fermi_dirac_m1(slc_type x) {
     return slc_sf_fermi_dirac_m1_r(false, x).x;
 }
 
-slc_result slc_sf_fermi_dirac_0_r(bool compute_err, slc_type x) {
+DEVICE_FUNC slc_result slc_sf_fermi_dirac_0_r(bool compute_err, slc_type x) {
     slc_type val, err;
     if (x < SLC_TYPE(SLC_LOG_DBL_MIN)) {
         val = SLC_TYPE(0.0);
@@ -836,11 +836,11 @@ slc_result slc_sf_fermi_dirac_0_r(bool compute_err, slc_type x) {
     return SLC_RESULT(val, err);
 }
 
-slc_type slc_sf_fermi_dirac_0(slc_type x) {
+DEVICE_FUNC slc_type slc_sf_fermi_dirac_0(slc_type x) {
     return slc_sf_fermi_dirac_0_r(false, x).x;
 }
 
-slc_result slc_sf_fermi_dirac_1_r(bool compute_err, slc_type x) {
+DEVICE_FUNC slc_result slc_sf_fermi_dirac_1_r(bool compute_err, slc_type x) {
     slc_type val, err;
     if (x < SLC_TYPE(SLC_LOG_DBL_MIN)) {
         val = SLC_TYPE(0.0);
@@ -889,11 +889,11 @@ slc_result slc_sf_fermi_dirac_1_r(bool compute_err, slc_type x) {
     return SLC_RESULT(val, err);
 }
 
-slc_type slc_sf_fermi_dirac_1(slc_type x) {
+DEVICE_FUNC slc_type slc_sf_fermi_dirac_1(slc_type x) {
     return slc_sf_fermi_dirac_1_r(false, x).x;
 }
 
-slc_result slc_sf_fermi_dirac_2_r(bool compute_err, slc_type x) {
+DEVICE_FUNC slc_result slc_sf_fermi_dirac_2_r(bool compute_err, slc_type x) {
     slc_type val, err;
     if (x < SLC_TYPE(SLC_LOG_DBL_MIN)) {
         val = SLC_TYPE(0.0);
@@ -942,11 +942,11 @@ slc_result slc_sf_fermi_dirac_2_r(bool compute_err, slc_type x) {
     return SLC_RESULT(val, err);
 }
 
-slc_type slc_sf_fermi_dirac_2(slc_type x) {
+DEVICE_FUNC slc_type slc_sf_fermi_dirac_2(slc_type x) {
     return slc_sf_fermi_dirac_2_r(false, x).x;
 }
 
-slc_result slc_sf_fermi_dirac_mhalf_r(bool compute_err, slc_type x) {
+DEVICE_FUNC slc_result slc_sf_fermi_dirac_mhalf_r(bool compute_err, slc_type x) {
     slc_type val, err;
     if (x < SLC_TYPE(SLC_LOG_DBL_MIN)) {
         val = SLC_TYPE(0.0);
@@ -987,11 +987,11 @@ slc_result slc_sf_fermi_dirac_mhalf_r(bool compute_err, slc_type x) {
     return SLC_RESULT(val, err);
 }
 
-slc_type slc_sf_fermi_dirac_mhalf(slc_type x) {
+DEVICE_FUNC slc_type slc_sf_fermi_dirac_mhalf(slc_type x) {
     return slc_sf_fermi_dirac_mhalf_r(false, x).x;
 }
 
-slc_result slc_sf_fermi_dirac_half_r(bool compute_err, slc_type x) {
+DEVICE_FUNC slc_result slc_sf_fermi_dirac_half_r(bool compute_err, slc_type x) {
     slc_type val, err;
     if (x < SLC_TYPE(SLC_LOG_DBL_MIN)) {
         val = SLC_TYPE(0.0);
@@ -1032,11 +1032,11 @@ slc_result slc_sf_fermi_dirac_half_r(bool compute_err, slc_type x) {
     return SLC_RESULT(val, err);
 }
 
-slc_type slc_sf_fermi_dirac_half(slc_type x) {
+DEVICE_FUNC slc_type slc_sf_fermi_dirac_half(slc_type x) {
     return slc_sf_fermi_dirac_half_r(false, x).x;
 }
 
-slc_result slc_sf_fermi_dirac_3half_r(bool compute_err, slc_type x) {
+DEVICE_FUNC slc_result slc_sf_fermi_dirac_3half_r(bool compute_err, slc_type x) {
     slc_type val, err;
     if (x < SLC_TYPE(SLC_LOG_DBL_MIN)) {
         val = SLC_TYPE(0.0);
@@ -1077,7 +1077,7 @@ slc_result slc_sf_fermi_dirac_3half_r(bool compute_err, slc_type x) {
     return SLC_RESULT(val, err);
 }
 
-slc_type slc_sf_fermi_dirac_3half(slc_type x) {
+DEVICE_FUNC slc_type slc_sf_fermi_dirac_3half(slc_type x) {
     return slc_sf_fermi_dirac_3half_r(false, x).x;
 }
 

@@ -2,7 +2,7 @@
 #define _SLC_SPECFUNC_ZETA_INC_
 
 /* s in [0,1): 14-term fit, t = 2s-1; yields c(t), caller divides by (s-1) */
-slc_result slc_zeta_cheb_xlt1(bool compute_err, slc_type t)
+DEVICE_FUNC slc_result slc_zeta_cheb_xlt1(bool compute_err, slc_type t)
 {
     const slc_type c[14] = slc_type[14](
         SLC_TYPE( 1.48018677156931561235192914649),
@@ -38,7 +38,7 @@ slc_result slc_zeta_cheb_xlt1(bool compute_err, slc_type t)
     return SLC_RESULT(val, err);
 }
 /* s in (1,20] or reflected s<0: 30-term fit, x = (2s-21)/19 or (-19-2s)/19 */
-slc_result slc_zeta_cheb_xgt1(bool compute_err, slc_type x)
+DEVICE_FUNC slc_result slc_zeta_cheb_xgt1(bool compute_err, slc_type x)
 {
     const slc_type c[30] = slc_type[30](
         SLC_TYPE( 19.3918515726724119415911269006),
@@ -91,7 +91,7 @@ slc_result slc_zeta_cheb_xgt1(bool compute_err, slc_type x)
 }
 
 /* ln(ζ(s)−1−2^(−s)) for s in (5,15); t = (s−10)/5 */
-slc_result slc_zetam1_cheb_inter(bool compute_err, slc_type t)
+DEVICE_FUNC slc_result slc_zetam1_cheb_inter(bool compute_err, slc_type t)
 {
     const slc_type c[24] = slc_type[24](
         SLC_TYPE(-21.7509435653088483422022339374),
@@ -138,7 +138,7 @@ slc_result slc_zetam1_cheb_inter(bool compute_err, slc_type t)
 }
 
 
-slc_result slc_sf_zeta_r(bool compute_err, slc_type s)
+DEVICE_FUNC slc_result slc_sf_zeta_r(bool compute_err, slc_type s)
 {
     if (s == SLC_TYPE(1.0)) {
         return SLC_RESULT(SLC_TYPE(0.0), SLC_TYPE(0.0));
@@ -253,11 +253,11 @@ slc_result slc_sf_zeta_r(bool compute_err, slc_type s)
     }
 }
 
-slc_type slc_sf_zeta(slc_type s) { return slc_sf_zeta_r(false, s).x; }
+DEVICE_FUNC slc_type slc_sf_zeta(slc_type s) { return slc_sf_zeta_r(false, s).x; }
 
 
 
-slc_result slc_sf_zetam1_r(bool compute_err, slc_type s)
+DEVICE_FUNC slc_result slc_sf_zetam1_r(bool compute_err, slc_type s)
 {
     if (s <= SLC_TYPE(5.0)) {
         slc_result z   = slc_sf_zeta_r(compute_err, s);
@@ -291,9 +291,9 @@ slc_result slc_sf_zetam1_r(bool compute_err, slc_type s)
     }
 }
 
-slc_type slc_sf_zetam1(slc_type s) { return slc_sf_zetam1_r(false, s).x; }
+DEVICE_FUNC slc_type slc_sf_zetam1(slc_type s) { return slc_sf_zetam1_r(false, s).x; }
 
-slc_result slc_sf_eta_r(bool compute_err, slc_type s)
+DEVICE_FUNC slc_result slc_sf_eta_r(bool compute_err, slc_type s)
 {
     if (s > SLC_TYPE(100.0)) {
         slc_type err = compute_err ? SLC_TYPE(SLC_DBL_EPSILON) : SLC_TYPE(0.0);
@@ -326,7 +326,7 @@ slc_result slc_sf_eta_r(bool compute_err, slc_type s)
     }
 }
 
-slc_type slc_sf_eta(slc_type s) { return slc_sf_eta_r(false, s).x; }
+DEVICE_FUNC slc_type slc_sf_eta(slc_type s) { return slc_sf_eta_r(false, s).x; }
 
 /* Table size constants.
  * zeta_neg values grow factorially; zeta(-65) ≈ -3.45e38 overflows float32
@@ -346,7 +346,7 @@ slc_type slc_sf_eta(slc_type s) { return slc_sf_eta_r(false, s).x; }
 #define ETA_POS_TABLE_NMAX      100
 
 /* zeta(n) for odd negative n; index = -(n+1)/2 (n=-1→0, n=-3→1, ...) */
-slc_type slc_sf_zeta_neg_int_lookup(slc_int_type n)
+DEVICE_FUNC slc_type slc_sf_zeta_neg_int_lookup(slc_int_type n)
 {
 #ifdef SLC_DOUBLE
     const slc_type table[50] = slc_type[50](
@@ -443,7 +443,7 @@ slc_type slc_sf_zeta_neg_int_lookup(slc_int_type n)
 
 /* zeta(n)-1 for n=0..ZETA_POS_TABLE_NMAX; index = n.
  * All values lie in [-1.5, 0.645] so no float overflow; single table for both modes. */
-slc_type slc_sf_zetam1_pos_int_lookup(slc_int_type n)
+DEVICE_FUNC slc_type slc_sf_zetam1_pos_int_lookup(slc_int_type n)
 {
     const slc_type table[101] = slc_type[101](
         SLC_TYPE(-1.5),                               /* zeta(0)  -1 */
@@ -553,7 +553,7 @@ slc_type slc_sf_zetam1_pos_int_lookup(slc_int_type n)
 
 /* eta(n) for n=0..ETA_POS_TABLE_NMAX; index = n.
  * All values lie in [0.5, 1.0] so no float overflow; single table for both modes. */
-slc_type slc_sf_eta_pos_int_lookup(slc_int_type n)
+DEVICE_FUNC slc_type slc_sf_eta_pos_int_lookup(slc_int_type n)
 {
     const slc_type table[101] = slc_type[101](
         SLC_TYPE(0.50000000000000000000000000000),   /* eta(0)   */
@@ -662,7 +662,7 @@ slc_type slc_sf_eta_pos_int_lookup(slc_int_type n)
 }
 
 /* eta(n) for odd negative n; index = -(n+1)/2 (n=-1→0, n=-3→1, ...) */
-slc_type slc_sf_eta_neg_int_lookup(slc_int_type n)
+DEVICE_FUNC slc_type slc_sf_eta_neg_int_lookup(slc_int_type n)
 {
 #ifdef SLC_DOUBLE
     const slc_type table[50] = slc_type[50](
@@ -750,7 +750,7 @@ slc_type slc_sf_eta_neg_int_lookup(slc_int_type n)
     return table[-(n + 1) / 2];
 }
 
-slc_result slc_sf_zeta_int_r(bool compute_err, slc_int_type n)
+DEVICE_FUNC slc_result slc_sf_zeta_int_r(bool compute_err, slc_int_type n)
 {
     if (n < 0) {
         if (!SLC_IS_ODD(n)) {
@@ -785,9 +785,9 @@ slc_result slc_sf_zeta_int_r(bool compute_err, slc_int_type n)
         return SLC_RESULT(SLC_TYPE(1.0), err);
     }
 }
-slc_type slc_sf_zeta_int(slc_int_type n) { return slc_sf_zeta_int_r(false, n).x; }
+DEVICE_FUNC slc_type slc_sf_zeta_int(slc_int_type n) { return slc_sf_zeta_int_r(false, n).x; }
 
-slc_result slc_sf_zetam1_int_r(bool compute_err, slc_int_type n)
+DEVICE_FUNC slc_result slc_sf_zetam1_int_r(bool compute_err, slc_int_type n)
 {
     if (n < 0) {
         if (!SLC_IS_ODD(n)) {
@@ -819,9 +819,9 @@ slc_result slc_sf_zetam1_int_r(bool compute_err, slc_int_type n)
         return slc_sf_zetam1_r(compute_err, slc_type(n));
     }
 }
-slc_type slc_sf_zetam1_int(slc_int_type n) { return slc_sf_zetam1_int_r(false, n).x; }
+DEVICE_FUNC slc_type slc_sf_zetam1_int(slc_int_type n) { return slc_sf_zetam1_int_r(false, n).x; }
 
-slc_result slc_sf_eta_int_r(bool compute_err, slc_int_type n)
+DEVICE_FUNC slc_result slc_sf_eta_int_r(bool compute_err, slc_int_type n)
 {
 #ifdef SLC_DOUBLE
     slc_type eps = SLC_TYPE(SLC_DBL_EPSILON);
@@ -856,6 +856,6 @@ slc_result slc_sf_eta_int_r(bool compute_err, slc_int_type n)
         }
     }
 }
-slc_type slc_sf_eta_int(slc_int_type n) { return slc_sf_eta_int_r(false, n).x; }
+DEVICE_FUNC slc_type slc_sf_eta_int(slc_int_type n) { return slc_sf_eta_int_r(false, n).x; }
 
 #endif

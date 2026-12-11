@@ -53,7 +53,7 @@ readwrite_buffer_float(5, buffer_out_float)
 	return get_buffer_scalar(IN_BUFFER, index);
 }
 
-void write(uint index, slc_type val)
+DEVICE_FUNC void write(uint index, slc_type val)
 {
 	set_buffer_scalar(OUT_BUFFER, index, val);
 }*/
@@ -103,81 +103,81 @@ void write(uint index, slc_type val)
 
 /*
 
-slc_type slc_complex_arg 	(STRUCT slc_complex z);
-slc_type slc_complex_abs 	(STRUCT slc_complex z);
-slc_type slc_complex_abs2 	(STRUCT slc_complex z);
-slc_type slc_complex_logabs (STRUCT slc_complex z);
+DEVICE_FUNC slc_type slc_complex_arg 	(STRUCT slc_complex z);
+DEVICE_FUNC slc_type slc_complex_abs 	(STRUCT slc_complex z);
+DEVICE_FUNC slc_type slc_complex_abs2 	(STRUCT slc_complex z);
+DEVICE_FUNC slc_type slc_complex_logabs (STRUCT slc_complex z);
 
-STRUCT slc_complex slc_complex_add (STRUCT slc_complex a, STRUCT slc_complex b);
-STRUCT slc_complex slc_complex_sub (STRUCT slc_complex a, STRUCT slc_complex b);
-STRUCT slc_complex slc_complex_mul (STRUCT slc_complex a, STRUCT slc_complex b);
-STRUCT slc_complex slc_complex_div (STRUCT slc_complex a, STRUCT slc_complex b);
+DEVICE_FUNC STRUCT slc_complex slc_complex_add (STRUCT slc_complex a, STRUCT slc_complex b);
+DEVICE_FUNC STRUCT slc_complex slc_complex_sub (STRUCT slc_complex a, STRUCT slc_complex b);
+DEVICE_FUNC STRUCT slc_complex slc_complex_mul (STRUCT slc_complex a, STRUCT slc_complex b);
+DEVICE_FUNC STRUCT slc_complex slc_complex_div (STRUCT slc_complex a, STRUCT slc_complex b);
                                                            
-STRUCT slc_complex slc_complex_add_real (STRUCT slc_complex a, slc_type x);
-STRUCT slc_complex slc_complex_sub_real (STRUCT slc_complex a, slc_type x);
-STRUCT slc_complex slc_complex_mul_real (STRUCT slc_complex a, slc_type x);
-STRUCT slc_complex slc_complex_div_real (STRUCT slc_complex a, slc_type x);
+DEVICE_FUNC STRUCT slc_complex slc_complex_add_real (STRUCT slc_complex a, slc_type x);
+DEVICE_FUNC STRUCT slc_complex slc_complex_sub_real (STRUCT slc_complex a, slc_type x);
+DEVICE_FUNC STRUCT slc_complex slc_complex_mul_real (STRUCT slc_complex a, slc_type x);
+DEVICE_FUNC STRUCT slc_complex slc_complex_div_real (STRUCT slc_complex a, slc_type x);
 
-STRUCT slc_complex slc_complex_add_imag (STRUCT slc_complex a, slc_type y);
-STRUCT slc_complex slc_complex_sub_imag (STRUCT slc_complex a, slc_type y);
-STRUCT slc_complex slc_complex_mul_imag (STRUCT slc_complex a, slc_type y);
-STRUCT slc_complex slc_complex_div_imag (STRUCT slc_complex a, slc_type y);
+DEVICE_FUNC STRUCT slc_complex slc_complex_add_imag (STRUCT slc_complex a, slc_type y);
+DEVICE_FUNC STRUCT slc_complex slc_complex_sub_imag (STRUCT slc_complex a, slc_type y);
+DEVICE_FUNC STRUCT slc_complex slc_complex_mul_imag (STRUCT slc_complex a, slc_type y);
+DEVICE_FUNC STRUCT slc_complex slc_complex_div_imag (STRUCT slc_complex a, slc_type y);
 
-STRUCT slc_complex slc_complex_conjugate (STRUCT slc_complex z);
-STRUCT slc_complex slc_complex_inverse  (STRUCT slc_complex a);
-STRUCT slc_complex slc_complex_negative (STRUCT slc_complex a);
-
-
-STRUCT slc_complex slc_complex_sqrt 	(STRUCT slc_complex z);
-STRUCT slc_complex slc_complex_sqrt_real (slc_type x);
-
-STRUCT slc_complex slc_complex_pow 		(STRUCT slc_complex a, STRUCT slc_complex b);
-STRUCT slc_complex slc_complex_pow_real (STRUCT slc_complex a, slc_type b);
-
-STRUCT slc_complex slc_complex_exp   (STRUCT slc_complex a);
-STRUCT slc_complex slc_complex_log   (STRUCT slc_complex a);
-STRUCT slc_complex slc_complex_log10 (STRUCT slc_complex a);
-STRUCT slc_complex slc_complex_log_b (STRUCT slc_complex a, STRUCT slc_complex b);
+DEVICE_FUNC STRUCT slc_complex slc_complex_conjugate (STRUCT slc_complex z);
+DEVICE_FUNC STRUCT slc_complex slc_complex_inverse  (STRUCT slc_complex a);
+DEVICE_FUNC STRUCT slc_complex slc_complex_negative (STRUCT slc_complex a);
 
 
+DEVICE_FUNC STRUCT slc_complex slc_complex_sqrt 	(STRUCT slc_complex z);
+DEVICE_FUNC STRUCT slc_complex slc_complex_sqrt_real (slc_type x);
 
-STRUCT slc_complex slc_complex_sin (STRUCT slc_complex a);
-STRUCT slc_complex slc_complex_cos (STRUCT slc_complex a);
-STRUCT slc_complex slc_complex_sec (STRUCT slc_complex a);
-STRUCT slc_complex slc_complex_csc (STRUCT slc_complex a);
-STRUCT slc_complex slc_complex_tan (STRUCT slc_complex a);
-STRUCT slc_complex slc_complex_cot (STRUCT slc_complex a);
+DEVICE_FUNC STRUCT slc_complex slc_complex_pow 		(STRUCT slc_complex a, STRUCT slc_complex b);
+DEVICE_FUNC STRUCT slc_complex slc_complex_pow_real (STRUCT slc_complex a, slc_type b);
+
+DEVICE_FUNC STRUCT slc_complex slc_complex_exp   (STRUCT slc_complex a);
+DEVICE_FUNC STRUCT slc_complex slc_complex_log   (STRUCT slc_complex a);
+DEVICE_FUNC STRUCT slc_complex slc_complex_log10 (STRUCT slc_complex a);
+DEVICE_FUNC STRUCT slc_complex slc_complex_log_b (STRUCT slc_complex a, STRUCT slc_complex b);
 
 
 
-STRUCT slc_complex slc_complex_arcsin (STRUCT slc_complex a);
-STRUCT slc_complex slc_complex_arcsin_real (slc_type a);
-STRUCT slc_complex slc_complex_arccos (STRUCT slc_complex a);
-STRUCT slc_complex slc_complex_arccos_real (slc_type a);
-STRUCT slc_complex slc_complex_arcsec (STRUCT slc_complex a);
-STRUCT slc_complex slc_complex_arcsec_real (slc_type a);
-STRUCT slc_complex slc_complex_arccsc (STRUCT slc_complex a);
-STRUCT slc_complex slc_complex_arccsc_real (slc_type a);
-STRUCT slc_complex slc_complex_arctan (STRUCT slc_complex a);
-STRUCT slc_complex slc_complex_arccot (STRUCT slc_complex a);
+DEVICE_FUNC STRUCT slc_complex slc_complex_sin (STRUCT slc_complex a);
+DEVICE_FUNC STRUCT slc_complex slc_complex_cos (STRUCT slc_complex a);
+DEVICE_FUNC STRUCT slc_complex slc_complex_sec (STRUCT slc_complex a);
+DEVICE_FUNC STRUCT slc_complex slc_complex_csc (STRUCT slc_complex a);
+DEVICE_FUNC STRUCT slc_complex slc_complex_tan (STRUCT slc_complex a);
+DEVICE_FUNC STRUCT slc_complex slc_complex_cot (STRUCT slc_complex a);
 
 
-STRUCT slc_complex slc_complex_sinh (STRUCT slc_complex a);
-STRUCT slc_complex slc_complex_cosh (STRUCT slc_complex a);
-STRUCT slc_complex slc_complex_sech (STRUCT slc_complex a);
-STRUCT slc_complex slc_complex_csch (STRUCT slc_complex a);
-STRUCT slc_complex slc_complex_tanh (STRUCT slc_complex a);
-STRUCT slc_complex slc_complex_coth (STRUCT slc_complex a);
+
+DEVICE_FUNC STRUCT slc_complex slc_complex_arcsin (STRUCT slc_complex a);
+DEVICE_FUNC STRUCT slc_complex slc_complex_arcsin_real (slc_type a);
+DEVICE_FUNC STRUCT slc_complex slc_complex_arccos (STRUCT slc_complex a);
+DEVICE_FUNC STRUCT slc_complex slc_complex_arccos_real (slc_type a);
+DEVICE_FUNC STRUCT slc_complex slc_complex_arcsec (STRUCT slc_complex a);
+DEVICE_FUNC STRUCT slc_complex slc_complex_arcsec_real (slc_type a);
+DEVICE_FUNC STRUCT slc_complex slc_complex_arccsc (STRUCT slc_complex a);
+DEVICE_FUNC STRUCT slc_complex slc_complex_arccsc_real (slc_type a);
+DEVICE_FUNC STRUCT slc_complex slc_complex_arctan (STRUCT slc_complex a);
+DEVICE_FUNC STRUCT slc_complex slc_complex_arccot (STRUCT slc_complex a);
 
 
-STRUCT slc_complex slc_complex_arcsinh (STRUCT slc_complex a);
-STRUCT slc_complex slc_complex_arccosh (STRUCT slc_complex a);
-STRUCT slc_complex slc_complex_arccosh_real (slc_type a);
-STRUCT slc_complex slc_complex_arcsech (STRUCT slc_complex a);
-STRUCT slc_complex slc_complex_arccsch (STRUCT slc_complex a);
-STRUCT slc_complex slc_complex_arctanh (STRUCT slc_complex a);
-STRUCT slc_complex slc_complex_arctanh_real (slc_type a);
-STRUCT slc_complex slc_complex_arccoth (STRUCT slc_complex a);
+DEVICE_FUNC STRUCT slc_complex slc_complex_sinh (STRUCT slc_complex a);
+DEVICE_FUNC STRUCT slc_complex slc_complex_cosh (STRUCT slc_complex a);
+DEVICE_FUNC STRUCT slc_complex slc_complex_sech (STRUCT slc_complex a);
+DEVICE_FUNC STRUCT slc_complex slc_complex_csch (STRUCT slc_complex a);
+DEVICE_FUNC STRUCT slc_complex slc_complex_tanh (STRUCT slc_complex a);
+DEVICE_FUNC STRUCT slc_complex slc_complex_coth (STRUCT slc_complex a);
+
+
+DEVICE_FUNC STRUCT slc_complex slc_complex_arcsinh (STRUCT slc_complex a);
+DEVICE_FUNC STRUCT slc_complex slc_complex_arccosh (STRUCT slc_complex a);
+DEVICE_FUNC STRUCT slc_complex slc_complex_arccosh_real (slc_type a);
+DEVICE_FUNC STRUCT slc_complex slc_complex_arcsech (STRUCT slc_complex a);
+DEVICE_FUNC STRUCT slc_complex slc_complex_arccsch (STRUCT slc_complex a);
+DEVICE_FUNC STRUCT slc_complex slc_complex_arctanh (STRUCT slc_complex a);
+DEVICE_FUNC STRUCT slc_complex slc_complex_arctanh_real (slc_type a);
+DEVICE_FUNC STRUCT slc_complex slc_complex_arccoth (STRUCT slc_complex a);
 
 */
 
@@ -216,7 +216,7 @@ STRUCT slc_complex slc_complex_arccoth (STRUCT slc_complex a);
 // TODO: This all needs to be changed to treat CONTROL_BUFFER like it has local index instead of global
 
 
-STRUCT slc_complex read_complex(uint idx){
+DEVICE_FUNC STRUCT slc_complex read_complex(uint idx){
 	STRUCT slc_complex res;
 	SLC_SET_COMPLEX(res, read(buffer_in_complex, idx * 2 + 0), read(buffer_in_complex, idx * 2 + 1));
 	return res;
@@ -228,7 +228,7 @@ void write_complex(uint idx, STRUCT slc_complex val)
 	write(buffer_out_complex, idx * 2 + 1, SLC_IMAG(val));
 }
 
-slc_type read_float(uint idx)
+DEVICE_FUNC slc_type read_float(uint idx)
 {
 	return read(buffer_in_float, idx);
 }
@@ -254,13 +254,13 @@ uint OP3_Index(uint idx){
 	return get_buffer_vector(CONTROL_BUFFER, idx).w;
 }
 
-STRUCT slc_complex Get_Complex(uint idx, int slot){
+DEVICE_FUNC STRUCT slc_complex Get_Complex(uint idx, int slot){
 	uvec4 controller = get_buffer_vector(CONTROL_BUFFER, idx);
 	uint c_index = controller[slot];
 	return read_complex(c_index);
 }
 
-slc_type Get_Float(uint idx, int slot){
+DEVICE_FUNC slc_type Get_Float(uint idx, int slot){
 	uvec4 controller = get_buffer_vector(CONTROL_BUFFER, idx);
 	uint c_index = controller[slot];
 	return read_float(c_index);

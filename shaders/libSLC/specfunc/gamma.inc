@@ -22,7 +22,7 @@
 #endif
 
 /* Lanczos method for real x > 0; gamma=7, kmax=8 */
-slc_result slc_lngamma_lanczos(bool compute_err, slc_type x)
+DEVICE_FUNC slc_result slc_lngamma_lanczos(bool compute_err, slc_type x)
 {
     const slc_type LogRootTwoPi = SLC_TYPE(0.9189385332046727418);
     const slc_type c[9] = slc_type[9](
@@ -54,7 +54,7 @@ slc_result slc_lngamma_lanczos(bool compute_err, slc_type x)
 }
 
 /* (2,2) Pade for log(Gamma(1+eps))/eps, accurate for |eps| < 0.01 */
-slc_result slc_lngamma_1_pade(bool compute_err, slc_type eps)
+DEVICE_FUNC slc_result slc_lngamma_1_pade(bool compute_err, slc_type eps)
 {
     const slc_type n1   = SLC_TYPE(-1.0017419282349508699871138440);
     const slc_type n2   = SLC_TYPE( 1.7364839209922879823280541733);
@@ -78,7 +78,7 @@ slc_result slc_lngamma_1_pade(bool compute_err, slc_type eps)
 }
 
 /* (2,2) Pade for log(Gamma(2+eps))/eps, accurate for |eps| < 0.01 */
-slc_result slc_lngamma_2_pade(bool compute_err, slc_type eps)
+DEVICE_FUNC slc_result slc_lngamma_2_pade(bool compute_err, slc_type eps)
 {
     const slc_type n1   = SLC_TYPE( 1.000895834786669227164446568);
     const slc_type n2   = SLC_TYPE( 4.209376735287755081642901277);
@@ -102,7 +102,7 @@ slc_result slc_lngamma_2_pade(bool compute_err, slc_type eps)
 }
 
 /* Series for log|Gamma(eps)|, accurate for |eps| < 0.02 */
-slc_result slc_lngamma_sgn_0(bool compute_err, slc_type eps)
+DEVICE_FUNC slc_result slc_lngamma_sgn_0(bool compute_err, slc_type eps)
 {
     const slc_type c1  = SLC_TYPE(-0.07721566490153286061);
     const slc_type c2  = SLC_TYPE(-0.01094400467202744461);
@@ -125,7 +125,7 @@ slc_result slc_lngamma_sgn_0(bool compute_err, slc_type eps)
 }
 
 /* log|Gamma(-N+eps)| near negative integer -N, double-precision for |eps| < 0.02 */
-slc_result slc_lngamma_sgn_sing(bool compute_err, int N, slc_type eps)
+DEVICE_FUNC slc_result slc_lngamma_sgn_sing(bool compute_err, int N, slc_type eps)
 {
     if (eps == SLC_TYPE(0.0)) {
         return SLC_RESULT(SLC_TYPE(0.0), SLC_TYPE(0.0));
@@ -193,7 +193,7 @@ slc_result slc_lngamma_sgn_sing(bool compute_err, int N, slc_type eps)
 }
 
 /* Stirling correction series Gamma*(x) for x > 10; exp(series/x) → 1 as x → ∞ */
-slc_result slc_gammastar_ser(bool compute_err, slc_type x)
+DEVICE_FUNC slc_result slc_gammastar_ser(bool compute_err, slc_type x)
 {
     const slc_type c0 =  SLC_TYPE(1.0)    / SLC_TYPE(12.0);
     const slc_type c1 = -SLC_TYPE(1.0)    / SLC_TYPE(360.0);
@@ -212,7 +212,7 @@ slc_result slc_gammastar_ser(bool compute_err, slc_type x)
 }
 
 /* Chebyshev evaluation of log(Gamma(x)/Gamma(8)) for x in [5,10], t = (2x-15)/5 in [-1,1] */
-slc_result slc_cheb_gamma_5_10(bool compute_err, slc_type t)
+DEVICE_FUNC slc_result slc_cheb_gamma_5_10(bool compute_err, slc_type t)
 {
     const slc_type c[24] = slc_type[24](
         SLC_TYPE(-1.5285594096661578881275075214),
@@ -259,7 +259,7 @@ slc_result slc_cheb_gamma_5_10(bool compute_err, slc_type t)
 }
 
 /* Gamma(x) for x >= 0.5 */
-slc_result slc_gamma_xgthalf(bool compute_err, slc_type x)
+DEVICE_FUNC slc_result slc_gamma_xgthalf(bool compute_err, slc_type x)
 {
     if (x == SLC_TYPE(0.5)) {
         slc_type val = SLC_TYPE(M_SQRTPI);
@@ -322,7 +322,7 @@ slc_result slc_gamma_xgthalf(bool compute_err, slc_type x)
     }
 }
 
-slc_result slc_sf_lngamma_gsl(bool compute_err, slc_type x)
+DEVICE_FUNC slc_result slc_sf_lngamma_gsl(bool compute_err, slc_type x)
 {
     if (FABS(x - SLC_TYPE(1.0)) < SLC_TYPE(0.01)) {
         slc_result r = slc_lngamma_1_pade(compute_err, x - SLC_TYPE(1.0));
@@ -376,7 +376,7 @@ slc_result slc_sf_lngamma_gsl(bool compute_err, slc_type x)
     }
 }
 
-slc_type slc_sf_lngamma_gpu(slc_type x)
+DEVICE_FUNC slc_type slc_sf_lngamma_gpu(slc_type x)
 {
 #if USL_OPENCL
     return lgamma(x);
@@ -385,19 +385,19 @@ slc_type slc_sf_lngamma_gpu(slc_type x)
 #endif
 }
 
-slc_result slc_sf_lngamma_r(bool compute_err, bool gpu, slc_type x)
+DEVICE_FUNC slc_result slc_sf_lngamma_r(bool compute_err, bool gpu, slc_type x)
 {
     if (SLC_SF_LNGAMMA_USE_GPU_IMPL || gpu)
         return SLC_RESULT(slc_sf_lngamma_gpu(x), SLC_TYPE(0.0));
     return slc_sf_lngamma_gsl(compute_err, x);
 }
 
-slc_type slc_sf_lngamma(bool gpu, slc_type x)
+DEVICE_FUNC slc_type slc_sf_lngamma(bool gpu, slc_type x)
 {
     return slc_sf_lngamma_r(false, gpu, x).x;
 }
 
-slc_result slc_sf_gamma_gsl(bool compute_err, slc_type x)
+DEVICE_FUNC slc_result slc_sf_gamma_gsl(bool compute_err, slc_type x)
 {
     if (x >= SLC_TYPE(0.5)) {
         return slc_gamma_xgthalf(compute_err, x);
@@ -424,7 +424,7 @@ slc_result slc_sf_gamma_gsl(bool compute_err, slc_type x)
     }
 }
 
-slc_type slc_sf_gamma_gpu(slc_type x)
+DEVICE_FUNC slc_type slc_sf_gamma_gpu(slc_type x)
 {
 #if USL_OPENCL
     return tgamma(x);
@@ -433,17 +433,17 @@ slc_type slc_sf_gamma_gpu(slc_type x)
 #endif
 }
 
-slc_result slc_sf_gamma_r(bool compute_err, bool gpu, slc_type x)
+DEVICE_FUNC slc_result slc_sf_gamma_r(bool compute_err, bool gpu, slc_type x)
 {
     if (SLC_SF_GAMMA_USE_GPU_IMPL || gpu)
         return SLC_RESULT(slc_sf_gamma_gpu(x), SLC_TYPE(0.0));
     return slc_sf_gamma_gsl(compute_err, x);
 }
 
-slc_type slc_sf_gamma(bool gpu, slc_type x) { return slc_sf_gamma_r(false, gpu, x).x; }
+DEVICE_FUNC slc_type slc_sf_gamma(bool gpu, slc_type x) { return slc_sf_gamma_r(false, gpu, x).x; }
 
 /* Chebyshev eval of Gamma*(x) directly on [0.5, 2); t = 4/3*(x-0.5) - 1 */
-slc_result slc_gammastar_cheb_a(bool compute_err, slc_type t)
+DEVICE_FUNC slc_result slc_gammastar_cheb_a(bool compute_err, slc_type t)
 {
     const slc_type c[30] = slc_type[30](
         SLC_TYPE( 2.16786447866463034423060819465),
@@ -496,7 +496,7 @@ slc_result slc_gammastar_cheb_a(bool compute_err, slc_type t)
 }
 
 /* Chebyshev eval of x²(Gamma*(x) - 1 - 1/(12x)) on [2, 10); t = 0.25*(x-2) - 1 */
-slc_result slc_gammastar_cheb_b(bool compute_err, slc_type t)
+DEVICE_FUNC slc_result slc_gammastar_cheb_b(bool compute_err, slc_type t)
 {
     const slc_type c[30] = slc_type[30](
         SLC_TYPE( 0.0057502277273114339831606096782),
@@ -548,7 +548,7 @@ slc_result slc_gammastar_cheb_b(bool compute_err, slc_type t)
     return SLC_RESULT(val, err);
 }
 
-slc_result slc_sf_gammastar_gsl(bool compute_err, slc_type x)
+DEVICE_FUNC slc_result slc_sf_gammastar_gsl(bool compute_err, slc_type x)
 {
     if (x <= SLC_TYPE(0.0)) {
         return SLC_RESULT(SLC_TYPE(0.0), SLC_TYPE(0.0));
@@ -583,7 +583,7 @@ slc_result slc_sf_gammastar_gsl(bool compute_err, slc_type x)
     }
 }
 
-slc_type slc_sf_gammastar_gpu(slc_type x)
+DEVICE_FUNC slc_type slc_sf_gammastar_gpu(slc_type x)
 {
 #if USL_OPENCL
     /* ln(Gamma*(x)) = lgamma(x) - (x-0.5)*ln(x) + x - 0.5*(ln2+lnpi) */
@@ -595,16 +595,16 @@ slc_type slc_sf_gammastar_gpu(slc_type x)
 #endif
 }
 
-slc_result slc_sf_gammastar_r(bool compute_err, bool gpu, slc_type x)
+DEVICE_FUNC slc_result slc_sf_gammastar_r(bool compute_err, bool gpu, slc_type x)
 {
     if (SLC_SF_GAMMASTAR_USE_GPU_IMPL || gpu)
         return SLC_RESULT(slc_sf_gammastar_gpu(x), SLC_TYPE(0.0));
     return slc_sf_gammastar_gsl(compute_err, x);
 }
 
-slc_type slc_sf_gammastar(bool gpu, slc_type x) { return slc_sf_gammastar_r(false, gpu, x).x; }
+DEVICE_FUNC slc_type slc_sf_gammastar(bool gpu, slc_type x) { return slc_sf_gammastar_r(false, gpu, x).x; }
 
-slc_result slc_sf_gammainv_gsl(bool compute_err, slc_type x)
+DEVICE_FUNC slc_result slc_sf_gammainv_gsl(bool compute_err, slc_type x)
 {
     if (x <= SLC_TYPE(0.0) && x == floor(x)) {
         return SLC_RESULT(SLC_TYPE(0.0), SLC_TYPE(0.0));
@@ -633,7 +633,7 @@ slc_result slc_sf_gammainv_gsl(bool compute_err, slc_type x)
     }
 }
 
-slc_type slc_sf_gammainv_gpu(slc_type x)
+DEVICE_FUNC slc_type slc_sf_gammainv_gpu(slc_type x)
 {
 #if USL_OPENCL
     if (x <= SLC_TYPE(0.0) && x == floor(x)) return SLC_TYPE(0.0);
@@ -643,14 +643,14 @@ slc_type slc_sf_gammainv_gpu(slc_type x)
 #endif
 }
 
-slc_result slc_sf_gammainv_r(bool compute_err, bool gpu, slc_type x)
+DEVICE_FUNC slc_result slc_sf_gammainv_r(bool compute_err, bool gpu, slc_type x)
 {
     if (SLC_SF_GAMMAINV_USE_GPU_IMPL || gpu)
         return SLC_RESULT(slc_sf_gammainv_gpu(x), SLC_TYPE(0.0));
     return slc_sf_gammainv_gsl(compute_err, x);
 }
 
-slc_type slc_sf_gammainv(bool gpu, slc_type x) { return slc_sf_gammainv_r(false, gpu, x).x; }
+DEVICE_FUNC slc_type slc_sf_gammainv(bool gpu, slc_type x) { return slc_sf_gammainv_r(false, gpu, x).x; }
 
 
 
@@ -664,7 +664,7 @@ slc_type slc_sf_gammainv(bool gpu, slc_type x) { return slc_sf_gammainv_r(false,
 #  define SLC_SF_FACT_EXACT_MAX  13   /* n! exactly representable as float  for n <= 13 */
 #endif
 
-slc_result slc_sf_fact_r(bool compute_err, slc_uint_type n)
+DEVICE_FUNC slc_result slc_sf_fact_r(bool compute_err, slc_uint_type n)
 {
     if (n > UINT(SLC_SF_FACT_NMAX)) {
         return SLC_RESULT(SLC_TYPE(SLC_NAN), SLC_TYPE(0.0));
@@ -893,7 +893,7 @@ slc_result slc_sf_fact_r(bool compute_err, slc_uint_type n)
     return SLC_RESULT(table[n], err);
 }
 
-slc_type slc_sf_fact(slc_uint_type n) { return slc_sf_fact_r(false, n).x; }
+DEVICE_FUNC slc_type slc_sf_fact(slc_uint_type n) { return slc_sf_fact_r(false, n).x; }
 /* 298!! overflows double; 57!! overflows float. */
 #ifdef SLC_DOUBLE
 #  define SLC_SF_DOUBLEFACT_NMAX      297
@@ -903,7 +903,7 @@ slc_type slc_sf_fact(slc_uint_type n) { return slc_sf_fact_r(false, n).x; }
 #  define SLC_SF_DOUBLEFACT_EXACT_MAX  15   /* n!! exactly representable as float  for n <= 15 */
 #endif
 
-slc_result slc_sf_doublefact_r(bool compute_err, slc_uint_type n)
+DEVICE_FUNC slc_result slc_sf_doublefact_r(bool compute_err, slc_uint_type n)
 {
     if (n > UINT(SLC_SF_DOUBLEFACT_NMAX)) {
         return SLC_RESULT(SLC_TYPE(SLC_NAN), SLC_TYPE(0.0));
@@ -1281,8 +1281,8 @@ slc_result slc_sf_doublefact_r(bool compute_err, slc_uint_type n)
     return SLC_RESULT(table[n], err);
 }
 
-slc_type slc_sf_doublefact(slc_uint_type n) { return slc_sf_doublefact_r(false, n).x; }
-slc_result slc_sf_lnfact_r(bool compute_err, slc_uint_type n)
+DEVICE_FUNC slc_type slc_sf_doublefact(slc_uint_type n) { return slc_sf_doublefact_r(false, n).x; }
+DEVICE_FUNC slc_result slc_sf_lnfact_r(bool compute_err, slc_uint_type n)
 {
     if (n <= UINT(SLC_SF_FACT_NMAX)) {
         slc_type val = log(slc_sf_fact_r(false, n).x);
@@ -1296,8 +1296,8 @@ slc_result slc_sf_lnfact_r(bool compute_err, slc_uint_type n)
     return slc_sf_lngamma_r(compute_err, false, slc_type(n) + SLC_TYPE(1.0));
 }
 
-slc_type slc_sf_lnfact(slc_uint_type n) { return slc_sf_lnfact_r(false, n).x; }
-slc_result slc_sf_lndoublefact_r(bool compute_err, slc_uint_type n)
+DEVICE_FUNC slc_type slc_sf_lnfact(slc_uint_type n) { return slc_sf_lnfact_r(false, n).x; }
+DEVICE_FUNC slc_result slc_sf_lndoublefact_r(bool compute_err, slc_uint_type n)
 {
     if (n <= UINT(SLC_SF_DOUBLEFACT_NMAX)) {
         slc_type val = log(slc_sf_doublefact_r(false, n).x);
@@ -1333,7 +1333,7 @@ slc_result slc_sf_lndoublefact_r(bool compute_err, slc_uint_type n)
     return SLC_RESULT(val, err);
 }
 
-slc_type slc_sf_lndoublefact(slc_uint_type n) { return slc_sf_lndoublefact_r(false, n).x; }
+DEVICE_FUNC slc_type slc_sf_lndoublefact(slc_uint_type n) { return slc_sf_lndoublefact_r(false, n).x; }
 
 
 /* ---- section 3c stubs ---- */
@@ -1400,7 +1400,7 @@ slc_vec2_result slc_sf_lngamma_sgn_r(bool compute_err, slc_type x)
 }
 slc_vec2_type slc_sf_lngamma_sgn(slc_type x) { return slc_sf_lngamma_sgn_r(false, x).val; }
 
-slc_result slc_sf_lnbeta_r(bool compute_err, slc_type a, slc_type b)
+DEVICE_FUNC slc_result slc_sf_lnbeta_r(bool compute_err, slc_type a, slc_type b)
 {
 #ifdef SLC_DOUBLE
     slc_type eps = SLC_TYPE(SLC_DBL_EPSILON);
@@ -1475,9 +1475,9 @@ slc_result slc_sf_lnbeta_r(bool compute_err, slc_type a, slc_type b)
         return SLC_RESULT(val, err);
     }
 }
-slc_type slc_sf_lnbeta(slc_type a, slc_type b) { return slc_sf_lnbeta_r(false, a, b).x; }
+DEVICE_FUNC slc_type slc_sf_lnbeta(slc_type a, slc_type b) { return slc_sf_lnbeta_r(false, a, b).x; }
 
-slc_result slc_sf_beta_r(bool compute_err, slc_type a, slc_type b)
+DEVICE_FUNC slc_result slc_sf_beta_r(bool compute_err, slc_type a, slc_type b)
 {
 #ifdef SLC_DOUBLE
     slc_type eps = SLC_TYPE(SLC_DBL_EPSILON);
@@ -1530,7 +1530,7 @@ slc_result slc_sf_beta_r(bool compute_err, slc_type a, slc_type b)
         return SLC_RESULT(val, err);
     }
 }
-slc_type slc_sf_beta(slc_type a, slc_type b) { return slc_sf_beta_r(false, a, b).x; }
+DEVICE_FUNC slc_type slc_sf_beta(slc_type a, slc_type b) { return slc_sf_beta_r(false, a, b).x; }
 
 /* ---- lnpoch internal helpers ---- */
 #ifdef SLC_DOUBLE
@@ -1540,7 +1540,7 @@ slc_type slc_sf_beta(slc_type a, slc_type b) { return slc_sf_beta_r(false, a, b)
 #endif
 
 /* ((a)_x - 1)/x for small x; uses Bernoulli expansion + backward recursion */
-slc_result slc_lnpoch_pochrel_smallx(slc_type a, slc_type x)
+DEVICE_FUNC slc_result slc_lnpoch_pochrel_smallx(slc_type a, slc_type x)
 {
     if (x == SLC_TYPE(0.0))
         return slc_sf_psi_r(true, a);
@@ -1644,7 +1644,7 @@ slc_result slc_lnpoch_pochrel_smallx(slc_type a, slc_type x)
 }
 
 /* ln(Γ(a+x)/Γ(a)) for a>0 and a+x>0 */
-slc_result slc_lnpoch_pos(bool compute_err, slc_type a, slc_type x)
+DEVICE_FUNC slc_result slc_lnpoch_pos(bool compute_err, slc_type a, slc_type x)
 {
 #ifdef SLC_DOUBLE
     slc_type eps_mach = SLC_TYPE(SLC_DBL_EPSILON);
@@ -1725,7 +1725,7 @@ slc_result slc_lnpoch_pos(bool compute_err, slc_type a, slc_type x)
     }
 }
 
-slc_result slc_sf_lnpoch_r(bool compute_err, slc_type a, slc_type x)
+DEVICE_FUNC slc_result slc_sf_lnpoch_r(bool compute_err, slc_type a, slc_type x)
 {
     if (a <= SLC_TYPE(0.0) || a + x <= SLC_TYPE(0.0))
         return SLC_RESULT(SLC_NAN, SLC_TYPE(0.0));
@@ -1733,7 +1733,7 @@ slc_result slc_sf_lnpoch_r(bool compute_err, slc_type a, slc_type x)
         return SLC_RESULT(SLC_TYPE(0.0), SLC_TYPE(0.0));
     return slc_lnpoch_pos(compute_err, a, x);
 }
-slc_type slc_sf_lnpoch(slc_type a, slc_type x) { return slc_sf_lnpoch_r(false, a, x).x; }
+DEVICE_FUNC slc_type slc_sf_lnpoch(slc_type a, slc_type x) { return slc_sf_lnpoch_r(false, a, x).x; }
 
 /* Signed lnpoch: .val.x = ln|(a)_x|, .val.y = sign, .err.x = error.
  * Handles all real a, x (extends lnpoch_r which requires a>0 and a+x>0). */
@@ -1825,7 +1825,7 @@ slc_vec2_result slc_lnpoch_sgn(bool compute_err, slc_type a, slc_type x)
     }
 }
 
-slc_result slc_sf_poch_r(bool compute_err, slc_type a, slc_type x)
+DEVICE_FUNC slc_result slc_sf_poch_r(bool compute_err, slc_type a, slc_type x)
 {
 #ifdef SLC_DOUBLE
     slc_type eps_mach = SLC_TYPE(SLC_DBL_EPSILON);
@@ -1844,9 +1844,9 @@ slc_result slc_sf_poch_r(bool compute_err, slc_type a, slc_type x)
         : SLC_TYPE(0.0);
     return SLC_RESULT(val, err);
 }
-slc_type slc_sf_poch(slc_type a, slc_type x) { return slc_sf_poch_r(false, a, x).x; }
+DEVICE_FUNC slc_type slc_sf_poch(slc_type a, slc_type x) { return slc_sf_poch_r(false, a, x).x; }
 
-slc_result slc_sf_pochrel_r(bool compute_err, slc_type a, slc_type x)
+DEVICE_FUNC slc_result slc_sf_pochrel_r(bool compute_err, slc_type a, slc_type x)
 {
 #ifdef SLC_DOUBLE
     slc_type eps_mach = SLC_TYPE(SLC_DBL_EPSILON);
@@ -1868,25 +1868,135 @@ slc_result slc_sf_pochrel_r(bool compute_err, slc_type a, slc_type x)
         : SLC_TYPE(0.0);
     return SLC_RESULT(val, err);
 }
-slc_type slc_sf_pochrel(slc_type a, slc_type x) { return slc_sf_pochrel_r(false, a, x).x; }
+DEVICE_FUNC slc_type slc_sf_pochrel(slc_type a, slc_type x) { return slc_sf_pochrel_r(false, a, x).x; }
 
-slc_result slc_sf_gamma_inc_r(bool compute_err, slc_type a, slc_type x)
+/* series for P(a,x) = e^{-x} x^a / Γ(a+1) · Σ x^n/[(a+1)…(a+n)]; use for x < a+1 */
+DEVICE_FUNC slc_result slc_gamma_inc_P_series(bool compute_err, slc_type a, slc_type x)
 {
-    return SLC_RESULT(SLC_TYPE(0.0), SLC_TYPE(0.0));
-}
-slc_type slc_sf_gamma_inc(slc_type a, slc_type x) { return slc_sf_gamma_inc_r(false, a, x).x; }
+    if (x == SLC_TYPE(0.0))
+        return SLC_RESULT(SLC_TYPE(0.0), SLC_TYPE(0.0));
 
-slc_result slc_sf_gamma_inc_Q_r(bool compute_err, slc_type a, slc_type x)
-{
-    return SLC_RESULT(SLC_TYPE(0.0), SLC_TYPE(0.0));
-}
-slc_type slc_sf_gamma_inc_Q(slc_type a, slc_type x) { return slc_sf_gamma_inc_Q_r(false, a, x).x; }
+#ifdef SLC_DOUBLE
+    slc_type eps_mach = SLC_TYPE(SLC_DBL_EPSILON);
+#else
+    slc_type eps_mach = SLC_TYPE(SLC_FLT_EPSILON);
+#endif
+    const int ITMAX = 300;
 
-slc_result slc_sf_gamma_inc_P_r(bool compute_err, slc_type a, slc_type x)
-{
-    return SLC_RESULT(SLC_TYPE(0.0), SLC_TYPE(0.0));
+    slc_result lg   = slc_sf_lngamma_r(compute_err, false, a + SLC_TYPE(1.0));
+    slc_type   ap   = a;
+    slc_type   term = SLC_TYPE(1.0);
+    slc_type   sum  = SLC_TYPE(1.0);
+
+    for (int n = 1; n <= ITMAX; n++) {
+        ap   += SLC_TYPE(1.0);
+        term *= x / ap;
+        sum  += term;
+        if (FABS(term) < FABS(sum) * eps_mach * SLC_TYPE(3.0)) break;
+    }
+
+    slc_type val = exp(-x + a * log(x) - lg.x) * sum;
+    slc_type err = compute_err
+        ? FABS(val) * lg.y + SLC_TYPE(2.0) * eps_mach * FABS(val)
+        : SLC_TYPE(0.0);
+    return SLC_RESULT(val, err);
 }
-slc_type slc_sf_gamma_inc_P(slc_type a, slc_type x) { return slc_sf_gamma_inc_P_r(false, a, x).x; }
+
+/* Legendre CF with Lentz method for Q(a,x) = e^{-x} x^a / Γ(a) · h; use for x >= a */
+DEVICE_FUNC slc_result slc_gamma_inc_Q_CF(bool compute_err, slc_type a, slc_type x)
+{
+#ifdef SLC_DOUBLE
+    slc_type eps_mach = SLC_TYPE(SLC_DBL_EPSILON);
+    const slc_type FPMIN = SLC_TYPE(SLC_DBL_MIN) / eps_mach;
+#else
+    slc_type eps_mach = SLC_TYPE(SLC_FLT_EPSILON);
+    const slc_type FPMIN = SLC_TYPE(SLC_FLT_MIN) / eps_mach;
+#endif
+    const int ITMAX = 300;
+
+    slc_result lg = slc_sf_lngamma_r(compute_err, !compute_err, a);
+
+    slc_type b = x + SLC_TYPE(1.0) - a;
+    slc_type c = SLC_TYPE(1.0) / FPMIN;
+    slc_type d = SLC_TYPE(1.0) / b;
+    slc_type h = d;
+
+    for (int i = 1; i <= ITMAX; i++) {
+        slc_type an = -SLC_TYPE(i) * (SLC_TYPE(i) - a);
+        b += SLC_TYPE(2.0);
+        d  = an * d + b;
+        if (FABS(d) < FPMIN) d = FPMIN;
+        c  = b + an / c;
+        if (FABS(c) < FPMIN) c = FPMIN;
+        d  = SLC_TYPE(1.0) / d;
+        slc_type del = c * d;
+        h *= del;
+        if (FABS(del - SLC_TYPE(1.0)) <= eps_mach * SLC_TYPE(3.0)) break;
+    }
+
+    slc_type val = exp(-x + a * log(x) - lg.x) * h;
+    slc_type err = compute_err
+        ? FABS(val) * lg.y + SLC_TYPE(2.0) * eps_mach * FABS(val)
+        : SLC_TYPE(0.0);
+    return SLC_RESULT(val, err);
+}
+
+DEVICE_FUNC slc_result slc_sf_gamma_inc_r(bool compute_err, slc_type a, slc_type x)
+{
+    if (x < SLC_TYPE(0.0))
+        return SLC_RESULT(SLC_NAN, SLC_TYPE(0.0));
+    if (x == SLC_TYPE(0.0)) {
+        if (a <= SLC_TYPE(0.0))
+            return SLC_RESULT(SLC_NAN, SLC_TYPE(0.0));
+        return slc_sf_gamma_r(compute_err, false, a);
+    }
+    if (a == SLC_TYPE(0.0))
+        return slc_sf_expint_E1_r(compute_err, x);
+    if (a < SLC_TYPE(0.0))
+        return SLC_RESULT(SLC_NAN, SLC_TYPE(0.0));
+
+#ifdef SLC_DOUBLE
+    slc_type eps_mach = SLC_TYPE(SLC_DBL_EPSILON);
+#else
+    slc_type eps_mach = SLC_TYPE(SLC_FLT_EPSILON);
+#endif
+
+    slc_result Q = slc_sf_gamma_inc_Q_r(compute_err, a, x);
+    slc_result G = slc_sf_gamma_r(compute_err, false, a);
+    slc_type val = Q.x * G.x;
+    slc_type err = compute_err
+        ? FABS(G.x) * Q.y + FABS(Q.x) * G.y + SLC_TYPE(2.0) * eps_mach * FABS(val)
+        : SLC_TYPE(0.0);
+    return SLC_RESULT(val, err);
+}
+DEVICE_FUNC slc_type slc_sf_gamma_inc(slc_type a, slc_type x) { return slc_sf_gamma_inc_r(false, a, x).x; }
+
+DEVICE_FUNC slc_result slc_sf_gamma_inc_Q_r(bool compute_err, slc_type a, slc_type x)
+{
+    if (a <= SLC_TYPE(0.0) || x < SLC_TYPE(0.0))
+        return SLC_RESULT(SLC_NAN, SLC_TYPE(0.0));
+    if (x == SLC_TYPE(0.0))
+        return SLC_RESULT(SLC_TYPE(1.0), SLC_TYPE(0.0));
+    if (x < a + SLC_TYPE(1.0)) {
+        slc_result p = slc_gamma_inc_P_series(compute_err, a, x);
+        return SLC_RESULT(SLC_TYPE(1.0) - p.x, p.y);
+    }
+    return slc_gamma_inc_Q_CF(compute_err, a, x);
+}
+DEVICE_FUNC slc_type slc_sf_gamma_inc_Q(slc_type a, slc_type x) { return slc_sf_gamma_inc_Q_r(false, a, x).x; }
+
+DEVICE_FUNC slc_result slc_sf_gamma_inc_P_r(bool compute_err, slc_type a, slc_type x)
+{
+    if (a <= SLC_TYPE(0.0) || x < SLC_TYPE(0.0))
+        return SLC_RESULT(SLC_NAN, SLC_TYPE(0.0));
+    if (x == SLC_TYPE(0.0))
+        return SLC_RESULT(SLC_TYPE(0.0), SLC_TYPE(0.0));
+    if (x < a + SLC_TYPE(1.0))
+        return slc_gamma_inc_P_series(compute_err, a, x);
+    slc_result q = slc_gamma_inc_Q_CF(compute_err, a, x);
+    return SLC_RESULT(SLC_TYPE(1.0) - q.x, q.y);
+}
+DEVICE_FUNC slc_type slc_sf_gamma_inc_P(slc_type a, slc_type x) { return slc_sf_gamma_inc_P_r(false, a, x).x; }
 
 
 #endif

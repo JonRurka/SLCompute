@@ -13,7 +13,7 @@
  * slc_sin_pi_taylor: sin(π·x) for x reduced to (−½, ½)
  * |x| < 1/16: 6-term Horner Taylor in y=π·x; otherwise hardware sin(π·x)
  * ------------------------------------------------------------------------- */
-slc_type slc_sin_pi_taylor(slc_type x)
+DEVICE_FUNC slc_type slc_sin_pi_taylor(slc_type x)
 {
     if (SLC_TYPE(16.0) * FABS(x) < SLC_TYPE(1.0)) {
         slc_type y = SLC_TYPE(M_PI) * x;
@@ -27,7 +27,7 @@ slc_type slc_sin_pi_taylor(slc_type x)
  * slc_cos_pi_taylor: cos(π·x) for x reduced to (−½, ½)
  * |x| < 1/20: 5-term Horner Taylor in y=π·x; otherwise hardware cos(π·x)
  * ------------------------------------------------------------------------- */
-slc_type slc_cos_pi_taylor(slc_type x)
+DEVICE_FUNC slc_type slc_cos_pi_taylor(slc_type x)
 {
     if (SLC_TYPE(20.0) * FABS(x) < SLC_TYPE(1.0)) {
         slc_type y = SLC_TYPE(M_PI) * x;
@@ -37,7 +37,7 @@ slc_type slc_cos_pi_taylor(slc_type x)
     return cos(SLC_TYPE(M_PI) * x);
 }
 
-slc_type slc_sf_sin_pi_gpu(slc_type x) {
+DEVICE_FUNC slc_type slc_sf_sin_pi_gpu(slc_type x) {
 #if USL_OPENCL
     return sinpi(x);
 #else
@@ -60,7 +60,7 @@ slc_type slc_sf_sin_pi_gpu(slc_type x) {
  *   fracx < −0.25 → cos_pi_taylor(fracx + ½), flip sign
  *   otherwise     → sin_pi_taylor(fracx)
  * ------------------------------------------------------------------------- */
-slc_type slc_sf_sin_pi_gsl(slc_type x)
+DEVICE_FUNC slc_type slc_sf_sin_pi_gsl(slc_type x)
 {
     slc_type intx;
     slc_type fracx = modf(x, intx);
@@ -93,7 +93,7 @@ slc_type slc_sf_sin_pi_gsl(slc_type x)
     return sign * val;
 }
 
-slc_type slc_sf_cos_pi_gpu(slc_type x) {
+DEVICE_FUNC slc_type slc_sf_cos_pi_gpu(slc_type x) {
 #if USL_OPENCL
     return cospi(x);
 #else
@@ -116,7 +116,7 @@ slc_type slc_sf_cos_pi_gpu(slc_type x) {
  *   fracx < −0.25 → sin_pi_taylor(fracx + ½)              [cos =  sin(f+½)]
  *   otherwise     → cos_pi_taylor(fracx)
  * ------------------------------------------------------------------------- */
-slc_type slc_sf_cos_pi_gsl(slc_type x)
+DEVICE_FUNC slc_type slc_sf_cos_pi_gsl(slc_type x)
 {
     slc_type intx;
     slc_type fracx = modf(x, intx);
@@ -147,12 +147,12 @@ slc_type slc_sf_cos_pi_gsl(slc_type x)
     return sign * val;
 }
 
-slc_type slc_sf_sin_pi(bool gpu, slc_type x) {
+DEVICE_FUNC slc_type slc_sf_sin_pi(bool gpu, slc_type x) {
     if (SLC_SF_SIN_PI_USE_GPU_IMPL || gpu) return slc_sf_sin_pi_gpu(x);
     return slc_sf_sin_pi_gsl(x);
 }
 
-slc_type slc_sf_cos_pi(bool gpu, slc_type x) {
+DEVICE_FUNC slc_type slc_sf_cos_pi(bool gpu, slc_type x) {
     if (SLC_SF_COS_PI_USE_GPU_IMPL || gpu) return slc_sf_cos_pi_gpu(x);
     return slc_sf_cos_pi_gsl(x);
 }

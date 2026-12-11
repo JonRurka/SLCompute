@@ -11,7 +11,7 @@
  * Clenshaw: d=dd=0, j=14..1: d=y2*d−dd+c[j], dd=prev_d
  * result = t*d − dd + 0.5*c[0]
  * ------------------------------------------------------------------------- */
-slc_result slc_cheb_eval_aclaus(bool compute_err, slc_type t)
+DEVICE_FUNC slc_result slc_cheb_eval_aclaus(bool compute_err, slc_type t)
 {
     slc_type d = SLC_TYPE(0.0), dd = SLC_TYPE(0.0), tmp;
     slc_type e = SLC_TYPE(0.0);
@@ -46,7 +46,7 @@ slc_result slc_cheb_eval_aclaus(bool compute_err, slc_type t)
  *   x < x_cut  (π·√ε ≈ 4.69e−8)       → x·(1 − log x),  first-order Taylor
  *   general                            → x·(C(t) − log x),  t = 2x²/π² − 1
  * ------------------------------------------------------------------------- */
-slc_result slc_sf_clausen_r(bool compute_err, slc_type x)
+DEVICE_FUNC slc_result slc_sf_clausen_r(bool compute_err, slc_type x)
 {
     slc_type x_cut = SLC_TYPE(M_PI) * SLC_TYPE(SLC_SQRT_DBL_EPSILON);
     slc_type sgn   = x < SLC_TYPE(0.0) ? SLC_TYPE(-1.0) : SLC_TYPE(1.0);
@@ -79,6 +79,6 @@ slc_result slc_sf_clausen_r(bool compute_err, slc_type x)
 
     return SLC_RESULT(sgn * val, err);
 }
-slc_type slc_sf_clausen(slc_type x) { return slc_sf_clausen_r(false, x).x; }
+DEVICE_FUNC slc_type slc_sf_clausen(slc_type x) { return slc_sf_clausen_r(false, x).x; }
 
 #endif

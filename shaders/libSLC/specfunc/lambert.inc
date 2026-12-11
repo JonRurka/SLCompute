@@ -8,7 +8,7 @@
  * Called with r = sqrt(q) for W0, r = -sqrt(q) for Wm1.
  * Returns slc_type only; caller sets error estimate directly.
  * ------------------------------------------------------------------------- */
-slc_type slc_lambert_series_eval(slc_type r)
+DEVICE_FUNC slc_type slc_lambert_series_eval(slc_type r)
 {
     slc_type t_8 = SLC_TYPE(-8.401032217523977370984161688514)
                  + r*(SLC_TYPE( 12.250753501314460424)
@@ -34,7 +34,7 @@ slc_type slc_lambert_series_eval(slc_type r)
  * tol = 10·ε·max(|w|, 1/(|w+1|·e))
  * Returns SLC_RESULT(.x = w, .y = 2·tol on convergence, |w| on max-iter).
  * ------------------------------------------------------------------------- */
-slc_result slc_lambert_halley_iteration(slc_type x, slc_type w_initial, int max_iters, bool compute_err)
+DEVICE_FUNC slc_result slc_lambert_halley_iteration(slc_type x, slc_type w_initial, int max_iters, bool compute_err)
 {
     slc_type w         = w_initial;
     bool     converged = false;
@@ -69,7 +69,7 @@ slc_result slc_lambert_halley_iteration(slc_type x, slc_type w_initial, int max_
     return SLC_RESULT(w, err);
 }
 
-slc_result slc_sf_lambert_W0_r(bool compute_err, slc_type x)
+DEVICE_FUNC slc_result slc_sf_lambert_W0_r(bool compute_err, slc_type x)
 {
     slc_type one_over_E = SLC_TYPE(1.0) / SLC_TYPE(M_E);
     slc_type q          = x + one_over_E;
@@ -101,9 +101,9 @@ slc_result slc_sf_lambert_W0_r(bool compute_err, slc_type x)
         return slc_lambert_halley_iteration(x, w, 10, compute_err);
     }
 }
-slc_type slc_sf_lambert_W0(slc_type x) { return slc_sf_lambert_W0_r(false, x).x; }
+DEVICE_FUNC slc_type slc_sf_lambert_W0(slc_type x) { return slc_sf_lambert_W0_r(false, x).x; }
 
-slc_result slc_sf_lambert_Wm1_r(bool compute_err, slc_type x)
+DEVICE_FUNC slc_result slc_sf_lambert_Wm1_r(bool compute_err, slc_type x)
 {
     if (x > SLC_TYPE(0.0)) {
         return slc_sf_lambert_W0_r(compute_err, x);
@@ -137,6 +137,6 @@ slc_result slc_sf_lambert_Wm1_r(bool compute_err, slc_type x)
         return slc_lambert_halley_iteration(x, w, 32, compute_err);
     }
 }
-slc_type slc_sf_lambert_Wm1(slc_type x) { return slc_sf_lambert_Wm1_r(false, x).x; }
+DEVICE_FUNC slc_type slc_sf_lambert_Wm1(slc_type x) { return slc_sf_lambert_Wm1_r(false, x).x; }
 
 #endif

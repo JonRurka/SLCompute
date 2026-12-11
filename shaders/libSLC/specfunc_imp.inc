@@ -79,6 +79,27 @@
 #define FUNC_ID_SF_BESSEL_y1                37
 #define FUNC_ID_SF_BESSEL_ZERO_J0           88
 #define FUNC_ID_SF_BESSEL_ZERO_J1           89
+#define FUNC_ID_SF_BESSEL_JN                101
+#define FUNC_ID_SF_BESSEL_YN                102
+#define FUNC_ID_SF_BESSEL_IN                103
+#define FUNC_ID_SF_BESSEL_KN                104
+#define FUNC_ID_SF_BESSEL_IN_SCALED         105
+#define FUNC_ID_SF_BESSEL_jl                106
+#define FUNC_ID_SF_BESSEL_yl                107
+#define FUNC_ID_SF_BESSEL_il_SCALED         108
+#define FUNC_ID_SF_BESSEL_kl_SCALED         109
+
+// Airy functions (gsl_sf_airy)
+#define FUNC_ID_SF_AIRY_AI                  110
+#define FUNC_ID_SF_AIRY_BI                  111
+#define FUNC_ID_SF_AIRY_AI_DERIV            112
+#define FUNC_ID_SF_AIRY_BI_DERIV            113
+#define FUNC_ID_SF_AIRY_AI_SCALED           114
+#define FUNC_ID_SF_AIRY_BI_SCALED           115
+#define FUNC_ID_SF_AIRY_AI_DERIV_SCALED     116
+#define FUNC_ID_SF_AIRY_BI_DERIV_SCALED     117
+#define FUNC_ID_SF_AIRY_ZERO_AI             118
+#define FUNC_ID_SF_AIRY_ZERO_BI             119
 
 // Transport functions (gsl_sf_transport)
 #define FUNC_ID_SF_TRANSPORT_2              38
@@ -103,6 +124,15 @@
 #define FUNC_ID_SF_DOUBLEFACT               81
 #define FUNC_ID_SF_LNFACT                   82
 #define FUNC_ID_SF_LNDOUBLEFACT             83
+#define FUNC_ID_SF_LNBETA                   92
+#define FUNC_ID_SF_BETA                     93
+#define FUNC_ID_SF_LNPOCH                   94
+#define FUNC_ID_SF_POCH                     95
+#define FUNC_ID_SF_POCHREL                  96
+#define FUNC_ID_SF_GAMMA_INC                97
+#define FUNC_ID_SF_GAMMA_INC_Q              98
+#define FUNC_ID_SF_GAMMA_INC_P              99
+#define FUNC_ID_SF_LNGAMMA_SGN              100
 
 // Psi / Polygamma functions (gsl_sf_psi)
 #define FUNC_ID_SF_PSI                      60
@@ -173,6 +203,21 @@
             )                   \
         );
 
+#define FLT_EXECUTE_FLT2(func, idx)\
+    write_res_float(idx,          \
+        func(                     \
+            Get_Float(1, idx),    \
+            Get_Float(2, idx)     \
+            )                     \
+        );
+
+#define FVEC2_EXECUTE_FLT1(func, idx)\
+    write_res_fvec2(idx,          \
+        func(                     \
+            Get_Float(1, idx)     \
+            )                     \
+        );
+
 #define FLT_EXECUTE_CPX1(func, idx)\
     write_res_float(idx,        \
         func(                   \
@@ -223,6 +268,18 @@ IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_lambert_Wm1)
 IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_synchrotron_1)
 IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_synchrotron_2)
 
+// Airy functions
+IMPLEMENT(FLT_EXECUTE_FLT1,  slc_sf_airy_Ai)
+IMPLEMENT(FLT_EXECUTE_FLT1,  slc_sf_airy_Bi)
+IMPLEMENT(FLT_EXECUTE_FLT1,  slc_sf_airy_Ai_deriv)
+IMPLEMENT(FLT_EXECUTE_FLT1,  slc_sf_airy_Bi_deriv)
+IMPLEMENT(FLT_EXECUTE_FLT1,  slc_sf_airy_Ai_scaled)
+IMPLEMENT(FLT_EXECUTE_FLT1,  slc_sf_airy_Bi_scaled)
+IMPLEMENT(FLT_EXECUTE_FLT1,  slc_sf_airy_Ai_deriv_scaled)
+IMPLEMENT(FLT_EXECUTE_FLT1,  slc_sf_airy_Bi_deriv_scaled)
+IMPLEMENT(FLT_EXECUTE_UINT1, slc_sf_airy_zero_Ai)
+IMPLEMENT(FLT_EXECUTE_UINT1, slc_sf_airy_zero_Bi)
+
 // Exponential special functions
 IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_exp)
 IMPLEMENT(FLT_EXECUTE_GPU_FLT1, slc_sf_expm1)
@@ -260,8 +317,17 @@ IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_bessel_j0)
 IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_bessel_j1)
 IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_bessel_y0)
 IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_bessel_y1)
-IMPLEMENT(FLT_EXECUTE_UINT1, slc_sf_bessel_zero_J0)
-IMPLEMENT(FLT_EXECUTE_UINT1, slc_sf_bessel_zero_J1)
+IMPLEMENT(FLT_EXECUTE_UINT1,     slc_sf_bessel_zero_J0)
+IMPLEMENT(FLT_EXECUTE_UINT1,     slc_sf_bessel_zero_J1)
+IMPLEMENT(FLT_EXECUTE_INT1_FLT1, slc_sf_bessel_Jn)
+IMPLEMENT(FLT_EXECUTE_INT1_FLT1, slc_sf_bessel_Yn)
+IMPLEMENT(FLT_EXECUTE_INT1_FLT1, slc_sf_bessel_In)
+IMPLEMENT(FLT_EXECUTE_INT1_FLT1, slc_sf_bessel_Kn)
+IMPLEMENT(FLT_EXECUTE_INT1_FLT1, slc_sf_bessel_In_scaled)
+IMPLEMENT(FLT_EXECUTE_INT1_FLT1, slc_sf_bessel_jl)
+IMPLEMENT(FLT_EXECUTE_INT1_FLT1, slc_sf_bessel_yl)
+IMPLEMENT(FLT_EXECUTE_INT1_FLT1, slc_sf_bessel_il_scaled)
+IMPLEMENT(FLT_EXECUTE_INT1_FLT1, slc_sf_bessel_kl_scaled)
 
 // Transport functions
 IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_transport_2)
@@ -286,6 +352,15 @@ IMPLEMENT(FLT_EXECUTE_UINT1,    slc_sf_fact)
 IMPLEMENT(FLT_EXECUTE_UINT1,    slc_sf_doublefact)
 IMPLEMENT(FLT_EXECUTE_UINT1,    slc_sf_lnfact)
 IMPLEMENT(FLT_EXECUTE_UINT1,    slc_sf_lndoublefact)
+IMPLEMENT(FLT_EXECUTE_FLT2,     slc_sf_lnbeta)
+IMPLEMENT(FLT_EXECUTE_FLT2,     slc_sf_beta)
+IMPLEMENT(FLT_EXECUTE_FLT2,     slc_sf_lnpoch)
+IMPLEMENT(FLT_EXECUTE_FLT2,     slc_sf_poch)
+IMPLEMENT(FLT_EXECUTE_FLT2,     slc_sf_pochrel)
+IMPLEMENT(FLT_EXECUTE_FLT2,     slc_sf_gamma_inc)
+IMPLEMENT(FLT_EXECUTE_FLT2,     slc_sf_gamma_inc_Q)
+IMPLEMENT(FLT_EXECUTE_FLT2,     slc_sf_gamma_inc_P)
+IMPLEMENT(FVEC2_EXECUTE_FLT1,   slc_sf_lngamma_sgn)
 
 // Psi / Polygamma functions
 IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_psi)
@@ -359,6 +434,18 @@ void Execute(uint x) {
 		case FUNC_ID_SF_SYNCHROTRON_1:          slc_sf_synchrotron_1_main(x);          break;
 		case FUNC_ID_SF_SYNCHROTRON_2:          slc_sf_synchrotron_2_main(x);          break;
 
+		// Airy functions
+		case FUNC_ID_SF_AIRY_AI:                slc_sf_airy_Ai_main(x);                break;
+		case FUNC_ID_SF_AIRY_BI:                slc_sf_airy_Bi_main(x);                break;
+		case FUNC_ID_SF_AIRY_AI_DERIV:          slc_sf_airy_Ai_deriv_main(x);          break;
+		case FUNC_ID_SF_AIRY_BI_DERIV:          slc_sf_airy_Bi_deriv_main(x);          break;
+		case FUNC_ID_SF_AIRY_AI_SCALED:         slc_sf_airy_Ai_scaled_main(x);         break;
+		case FUNC_ID_SF_AIRY_BI_SCALED:         slc_sf_airy_Bi_scaled_main(x);         break;
+		case FUNC_ID_SF_AIRY_AI_DERIV_SCALED:   slc_sf_airy_Ai_deriv_scaled_main(x);   break;
+		case FUNC_ID_SF_AIRY_BI_DERIV_SCALED:   slc_sf_airy_Bi_deriv_scaled_main(x);   break;
+		case FUNC_ID_SF_AIRY_ZERO_AI:           slc_sf_airy_zero_Ai_main(x);           break;
+		case FUNC_ID_SF_AIRY_ZERO_BI:           slc_sf_airy_zero_Bi_main(x);           break;
+
 		// Exponential special functions
 		case FUNC_ID_SF_EXP:                    slc_sf_exp_main(x);                    break;
 		case FUNC_ID_SF_EXPM1:                  slc_sf_expm1_main(x);                  break;
@@ -398,6 +485,15 @@ void Execute(uint x) {
 		case FUNC_ID_SF_BESSEL_y1:              slc_sf_bessel_y1_main(x);              break;
 		case FUNC_ID_SF_BESSEL_ZERO_J0:         slc_sf_bessel_zero_J0_main(x);         break;
 		case FUNC_ID_SF_BESSEL_ZERO_J1:         slc_sf_bessel_zero_J1_main(x);         break;
+		case FUNC_ID_SF_BESSEL_JN:              slc_sf_bessel_Jn_main(x);              break;
+		case FUNC_ID_SF_BESSEL_YN:              slc_sf_bessel_Yn_main(x);              break;
+		case FUNC_ID_SF_BESSEL_IN:              slc_sf_bessel_In_main(x);              break;
+		case FUNC_ID_SF_BESSEL_KN:              slc_sf_bessel_Kn_main(x);              break;
+		case FUNC_ID_SF_BESSEL_IN_SCALED:       slc_sf_bessel_In_scaled_main(x);       break;
+		case FUNC_ID_SF_BESSEL_jl:              slc_sf_bessel_jl_main(x);              break;
+		case FUNC_ID_SF_BESSEL_yl:              slc_sf_bessel_yl_main(x);              break;
+		case FUNC_ID_SF_BESSEL_il_SCALED:       slc_sf_bessel_il_scaled_main(x);       break;
+		case FUNC_ID_SF_BESSEL_kl_SCALED:       slc_sf_bessel_kl_scaled_main(x);       break;
 
 		// Transport functions
 		case FUNC_ID_SF_TRANSPORT_2:            slc_sf_transport_2_main(x);            break;
@@ -422,6 +518,15 @@ void Execute(uint x) {
 		case FUNC_ID_SF_DOUBLEFACT:             slc_sf_doublefact_main(x);             break;
 		case FUNC_ID_SF_LNFACT:                 slc_sf_lnfact_main(x);                 break;
 		case FUNC_ID_SF_LNDOUBLEFACT:           slc_sf_lndoublefact_main(x);           break;
+		case FUNC_ID_SF_LNBETA:                 slc_sf_lnbeta_main(x);                 break;
+		case FUNC_ID_SF_BETA:                   slc_sf_beta_main(x);                   break;
+		case FUNC_ID_SF_LNPOCH:                 slc_sf_lnpoch_main(x);                 break;
+		case FUNC_ID_SF_POCH:                   slc_sf_poch_main(x);                   break;
+		case FUNC_ID_SF_POCHREL:                slc_sf_pochrel_main(x);                break;
+		case FUNC_ID_SF_GAMMA_INC:              slc_sf_gamma_inc_main(x);              break;
+		case FUNC_ID_SF_GAMMA_INC_Q:            slc_sf_gamma_inc_Q_main(x);            break;
+		case FUNC_ID_SF_GAMMA_INC_P:            slc_sf_gamma_inc_P_main(x);            break;
+		case FUNC_ID_SF_LNGAMMA_SGN:            slc_sf_lngamma_sgn_main(x);            break;
 
 		// Psi / Polygamma functions
 		case FUNC_ID_SF_PSI:                    slc_sf_psi_main(x);                    break;

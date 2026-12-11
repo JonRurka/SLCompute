@@ -39,7 +39,7 @@
  * Returns the sum factor; caller multiplies by exp(-x^2) to get erfc(x).
  * ------------------------------------------------------------------------- */
 
-slc_type slc_sf_erfc8_sum(slc_type x) {
+DEVICE_FUNC slc_type slc_sf_erfc8_sum(slc_type x) {
     slc_type num = SLC_TYPE(2.97886562639399288862) + x * (
                    SLC_TYPE(7.409740605964741794425) + x * (
                    SLC_TYPE(6.1602098531096305440906) + x * (
@@ -59,7 +59,7 @@ slc_type slc_sf_erfc8_sum(slc_type x) {
 }
 
 
-slc_type slc_sf_erfc8(slc_type x) {
+DEVICE_FUNC slc_type slc_sf_erfc8(slc_type x) {
     return slc_sf_erfc8_sum(x) * exp(-x * x);
 }
 
@@ -69,7 +69,7 @@ slc_type slc_sf_erfc8(slc_type x) {
  * order=19 (20 coefficients). Caller passes t = 2*|x| - 1 for |x| in [0,1].
  * ------------------------------------------------------------------------- */
 
-slc_type slc_cheb_eval_erfc_xlt1(slc_type x) {
+DEVICE_FUNC slc_type slc_cheb_eval_erfc_xlt1(slc_type x) {
     slc_type d = SLC_TYPE(0.0), dd = SLC_TYPE(0.0), tmp;
     slc_type y2 = SLC_TYPE(2.0) * x;
     tmp = d; d = y2*d - dd + SLC_TYPE(-9.29599561220523396007359328540e-19); dd = tmp; /* j=19 */
@@ -100,7 +100,7 @@ slc_type slc_cheb_eval_erfc_xlt1(slc_type x) {
  * order=24 (25 coefficients). Caller passes t = 0.5*(x - 3) for x in [1,5].
  * ------------------------------------------------------------------------- */
 
-slc_type slc_cheb_eval_erfc_x15(slc_type x) {
+DEVICE_FUNC slc_type slc_cheb_eval_erfc_x15(slc_type x) {
     slc_type d = SLC_TYPE(0.0), dd = SLC_TYPE(0.0), tmp;
     slc_type y2 = SLC_TYPE(2.0) * x;
     tmp = d; d = y2*d - dd + SLC_TYPE( 3.50826648032737849245113757340e-16); dd = tmp; /* j=24 */
@@ -136,7 +136,7 @@ slc_type slc_cheb_eval_erfc_x15(slc_type x) {
  * order=19 (20 coefficients). Caller passes t = (2*x - 15)/5 for x in [5,10].
  * ------------------------------------------------------------------------- */
 
-slc_type slc_cheb_eval_erfc_x510(slc_type x) {
+DEVICE_FUNC slc_type slc_cheb_eval_erfc_x510(slc_type x) {
     slc_type d = SLC_TYPE(0.0), dd = SLC_TYPE(0.0), tmp;
     slc_type y2 = SLC_TYPE(2.0) * x;
     tmp = d; d = y2*d - dd + SLC_TYPE( 9.12600607264794717315507477670e-17); dd = tmp; /* j=19 */
@@ -180,7 +180,7 @@ slc_type slc_cheb_eval_erfc_x510(slc_type x) {
  *   x < 0     : erfc(-x) = 2 - erfc(x)
  * ------------------------------------------------------------------------- */
 
-slc_type slc_sf_erfc_gsl(slc_type x) {
+DEVICE_FUNC slc_type slc_sf_erfc_gsl(slc_type x) {
     slc_type ax = FABS(x);
     slc_type e_val;
 
@@ -207,7 +207,7 @@ slc_type slc_sf_erfc_gsl(slc_type x) {
  * slc_sf_erfc_gpu -- OpenCL has native erfc(); Vulkan/GLSL has no built-in.
  * ------------------------------------------------------------------------- */
 
-slc_type slc_sf_erfc_gpu(slc_type x) {
+DEVICE_FUNC slc_type slc_sf_erfc_gpu(slc_type x) {
 #if USL_OPENCL
     return erfc(x);
 #else
@@ -225,7 +225,7 @@ slc_type slc_sf_erfc_gpu(slc_type x) {
  *   |x| >= 1 : 1 − erfc(x); no catastrophic cancellation here
  * ------------------------------------------------------------------------- */
 
-slc_type slc_sf_erf_gsl(slc_type x) {
+DEVICE_FUNC slc_type slc_sf_erf_gsl(slc_type x) {
     if (FABS(x) < SLC_TYPE(1.0)) {
         slc_type x2 = x * x;
         return SLC_TYPE(M_2_SQRTPI) * x * (SLC_TYPE(1.0) + x2 * (
@@ -247,7 +247,7 @@ slc_type slc_sf_erf_gsl(slc_type x) {
  * slc_sf_erf_gpu -- OpenCL has native erf(); Vulkan/GLSL has no built-in.
  * ------------------------------------------------------------------------- */
 
-slc_type slc_sf_erf_gpu(slc_type x) {
+DEVICE_FUNC slc_type slc_sf_erf_gpu(slc_type x) {
 #if USL_OPENCL
     return erf(x);
 #else
@@ -262,11 +262,11 @@ slc_type slc_sf_erf_gpu(slc_type x) {
  * GPU path uses OpenCL erfc() built-in when available.
  * ------------------------------------------------------------------------- */
 
-slc_type slc_sf_erf_Q_gsl(slc_type x) {
+DEVICE_FUNC slc_type slc_sf_erf_Q_gsl(slc_type x) {
     return SLC_TYPE(0.5) * slc_sf_erfc_gsl(x * SLC_TYPE(M_SQRT1_2));
 }
 
-slc_type slc_sf_erf_Q_gpu(slc_type x) {
+DEVICE_FUNC slc_type slc_sf_erf_Q_gpu(slc_type x) {
 #if USL_OPENCL
     return SLC_TYPE(0.5) * erfc(x * SLC_TYPE(M_SQRT1_2));
 #else
@@ -277,7 +277,7 @@ slc_type slc_sf_erf_Q_gpu(slc_type x) {
 
 // Main selector functions
 
-slc_type slc_sf_erfc(bool gpu, slc_type x) {
+DEVICE_FUNC slc_type slc_sf_erfc(bool gpu, slc_type x) {
     if (SLC_SF_ERFC_USE_GPU_IMPL || gpu) return slc_sf_erfc_gpu(x);
     return slc_sf_erfc_gsl(x);
 }
@@ -294,7 +294,7 @@ slc_type slc_sf_erfc(bool gpu, slc_type x) {
  * No GPU native built-in exists for log(erfc); algorithm is the same on all platforms.
  * ------------------------------------------------------------------------- */
 
-slc_type slc_sf_log_erfc(bool gpu, slc_type x) {
+DEVICE_FUNC slc_type slc_sf_log_erfc(bool gpu, slc_type x) {
     if (x * x < SLC_TYPE(10.0) * SLC_TYPE(SLC_ROOT6_EPSILON)) {
         slc_type y = x / SLC_TYPE(M_SQRTPI);
         slc_type s = SLC_TYPE( 0.00125993961762116) + y * (
@@ -319,7 +319,7 @@ slc_type slc_sf_log_erfc(bool gpu, slc_type x) {
     return log(slc_sf_erfc(gpu, x));
 }
 
-slc_type slc_sf_erf(bool gpu, slc_type x) {
+DEVICE_FUNC slc_type slc_sf_erf(bool gpu, slc_type x) {
     if (SLC_SF_ERF_USE_GPU_IMPL || gpu) return slc_sf_erf_gpu(x);
     return slc_sf_erf_gsl(x);
 }
@@ -332,11 +332,11 @@ slc_type slc_sf_erf(bool gpu, slc_type x) {
  * sqrt(2π) = M_SQRT2 * M_SQRTPI
  * ------------------------------------------------------------------------- */
 
-slc_type slc_sf_erf_Z(slc_type x) {
+DEVICE_FUNC slc_type slc_sf_erf_Z(slc_type x) {
     return exp(SLC_TYPE(-0.5) * x * x) / (SLC_TYPE(M_SQRT2) * SLC_TYPE(M_SQRTPI));
 }
 
-slc_type slc_sf_erf_Q(bool gpu, slc_type x) {
+DEVICE_FUNC slc_type slc_sf_erf_Q(bool gpu, slc_type x) {
     if (SLC_SF_ERF_Q_USE_GPU_IMPL || gpu) return slc_sf_erf_Q_gpu(x);
     return slc_sf_erf_Q_gsl(x);
 }
@@ -352,7 +352,7 @@ slc_type slc_sf_erf_Q(bool gpu, slc_type x) {
  * No GPU native built-in; algorithm is the same on all platforms.
  * ------------------------------------------------------------------------- */
 
-slc_type slc_sf_hazard(bool gpu, slc_type x) {
+DEVICE_FUNC slc_type slc_sf_hazard(bool gpu, slc_type x) {
     if (x < SLC_TYPE(12.0)) {
         return slc_sf_erf_Z(x) / slc_sf_erf_Q(gpu, x);
     }

@@ -3,7 +3,7 @@
 
 /* Complex arithmetic operators */
 
-STRUCT slc_complex slc_complex_add (STRUCT slc_complex a, STRUCT slc_complex b)  /* r=a+b */
+DEVICE_FUNC STRUCT slc_complex slc_complex_add (STRUCT slc_complex a, STRUCT slc_complex b)  /* r=a+b */
 {
 	slc_type ar = SLC_REAL (a);
 	slc_type ai = SLC_IMAG (a);
@@ -15,7 +15,7 @@ STRUCT slc_complex slc_complex_add (STRUCT slc_complex a, STRUCT slc_complex b) 
 	return z;
 }
 
-STRUCT slc_complex slc_complex_sub (STRUCT slc_complex a, STRUCT slc_complex b)  /* r=a-b */
+DEVICE_FUNC STRUCT slc_complex slc_complex_sub (STRUCT slc_complex a, STRUCT slc_complex b)  /* r=a-b */
 {
 	slc_type ar = SLC_REAL (a);
 	slc_type ai = SLC_IMAG (a);
@@ -27,7 +27,7 @@ STRUCT slc_complex slc_complex_sub (STRUCT slc_complex a, STRUCT slc_complex b) 
 	return z;
 }
 
-STRUCT slc_complex slc_complex_mul (STRUCT slc_complex a, STRUCT slc_complex b)  /* r=a*b */
+DEVICE_FUNC STRUCT slc_complex slc_complex_mul (STRUCT slc_complex a, STRUCT slc_complex b)  /* r=a*b */
 {
 	slc_type ar = SLC_REAL (a);
 	slc_type ai = SLC_IMAG (a);
@@ -39,7 +39,7 @@ STRUCT slc_complex slc_complex_mul (STRUCT slc_complex a, STRUCT slc_complex b) 
 	return z;
 }
 
-STRUCT slc_complex slc_complex_div (STRUCT slc_complex a, STRUCT slc_complex b)  /* r=a/b */
+DEVICE_FUNC STRUCT slc_complex slc_complex_div (STRUCT slc_complex a, STRUCT slc_complex b)  /* r=a/b */
 {
 	slc_type ar = SLC_REAL (a);
 	slc_type ai = SLC_IMAG (a);
@@ -59,70 +59,70 @@ STRUCT slc_complex slc_complex_div (STRUCT slc_complex a, STRUCT slc_complex b) 
 	return z;
 }
                                                            
-STRUCT slc_complex slc_complex_add_real (STRUCT slc_complex a, slc_type x)  /* r=a+x */
+DEVICE_FUNC STRUCT slc_complex slc_complex_add_real (STRUCT slc_complex a, slc_type x)  /* r=a+x */
 {
 	slc_complex z;
 	SLC_SET_COMPLEX (z, SLC_REAL (a) + x, SLC_IMAG (a));
 	return z;
 }
 
-STRUCT slc_complex slc_complex_sub_real (STRUCT slc_complex a, slc_type x)  /* r=a-x */
+DEVICE_FUNC STRUCT slc_complex slc_complex_sub_real (STRUCT slc_complex a, slc_type x)  /* r=a-x */
 {
 	slc_complex z;
 	SLC_SET_COMPLEX (z, SLC_REAL (a) - x, SLC_IMAG (a));
 	return z;
 }
 
-STRUCT slc_complex slc_complex_mul_real (STRUCT slc_complex a, slc_type x)  /* r=a*x */
+DEVICE_FUNC STRUCT slc_complex slc_complex_mul_real (STRUCT slc_complex a, slc_type x)  /* r=a*x */
 {
 	slc_complex z;
   SLC_SET_COMPLEX (z, x * SLC_REAL (a), x * SLC_IMAG (a));
   return z;
 }
 
-STRUCT slc_complex slc_complex_div_real (STRUCT slc_complex a, slc_type x)  /* r=a/x */
+DEVICE_FUNC STRUCT slc_complex slc_complex_div_real (STRUCT slc_complex a, slc_type x)  /* r=a/x */
 {
 	slc_complex z;
 	SLC_SET_COMPLEX (z, SLC_REAL (a) / x, SLC_IMAG (a) / x);
 	return z;
 }
 
-STRUCT slc_complex slc_complex_add_imag (STRUCT slc_complex a, slc_type y)  /* r=a+iy */
+DEVICE_FUNC STRUCT slc_complex slc_complex_add_imag (STRUCT slc_complex a, slc_type y)  /* r=a+iy */
 {
 	slc_complex z;
 	SLC_SET_COMPLEX (z, SLC_REAL (a), SLC_IMAG (a) + y);
 	return z;
 }
 
-STRUCT slc_complex slc_complex_sub_imag (STRUCT slc_complex a, slc_type y)  /* r=a-iy */
+DEVICE_FUNC STRUCT slc_complex slc_complex_sub_imag (STRUCT slc_complex a, slc_type y)  /* r=a-iy */
 {
 	slc_complex z;
 	SLC_SET_COMPLEX (z, SLC_REAL (a), SLC_IMAG (a) - y);
 	return z;
 }
 
-STRUCT slc_complex slc_complex_mul_imag (STRUCT slc_complex a, slc_type y)  /* r=a*iy */
+DEVICE_FUNC STRUCT slc_complex slc_complex_mul_imag (STRUCT slc_complex a, slc_type y)  /* r=a*iy */
 {
 	slc_complex z;
 	SLC_SET_COMPLEX (z, -y * SLC_IMAG (a), y * SLC_REAL (a));
 	return z;
 }
 
-STRUCT slc_complex slc_complex_div_imag (STRUCT slc_complex a, slc_type y)  /* r=a/iy */
+DEVICE_FUNC STRUCT slc_complex slc_complex_div_imag (STRUCT slc_complex a, slc_type y)  /* r=a/iy */
 {
 	slc_complex z;
 	SLC_SET_COMPLEX (z, SLC_IMAG (a) / y,  - SLC_REAL (a) / y);
 	return z;
 }
 
-STRUCT slc_complex slc_complex_conjugate (STRUCT slc_complex a)  /* r=conj(z) */
+DEVICE_FUNC STRUCT slc_complex slc_complex_conjugate (STRUCT slc_complex a)  /* r=conj(z) */
 {
 	slc_complex z;
 	SLC_SET_COMPLEX (z, SLC_REAL (a), -SLC_IMAG (a));
 	return z;
 }
 
-STRUCT slc_complex slc_complex_inverse (STRUCT slc_complex a)    /* r=1/a */
+DEVICE_FUNC STRUCT slc_complex slc_complex_inverse (STRUCT slc_complex a)    /* r=1/a */
 {
 	slc_type s = 1.0 / slc_complex_abs (a);
 
@@ -131,7 +131,7 @@ STRUCT slc_complex slc_complex_inverse (STRUCT slc_complex a)    /* r=1/a */
 	return z;
 }
 
-STRUCT slc_complex slc_complex_negative (STRUCT slc_complex a)   /* r=-a */
+DEVICE_FUNC STRUCT slc_complex slc_complex_negative (STRUCT slc_complex a)   /* r=-a */
 {
 	slc_complex z;
 	SLC_SET_COMPLEX (z, -SLC_REAL (a), -SLC_IMAG (a));

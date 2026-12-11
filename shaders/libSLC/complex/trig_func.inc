@@ -3,7 +3,7 @@
 
 /* Complex Trigonometric Functions */
 
-STRUCT slc_complex slc_complex_sin (STRUCT slc_complex a)  /* r=sin(a) */
+DEVICE_FUNC STRUCT slc_complex slc_complex_sin (STRUCT slc_complex a)  /* r=sin(a) */
 {
 	slc_type R = SLC_REAL (a);
 	slc_type I = SLC_IMAG (a);
@@ -24,7 +24,7 @@ STRUCT slc_complex slc_complex_sin (STRUCT slc_complex a)  /* r=sin(a) */
 	return z;
 }
 
-STRUCT slc_complex slc_complex_cos (STRUCT slc_complex a)  /* r=cos(a) */
+DEVICE_FUNC STRUCT slc_complex slc_complex_cos (STRUCT slc_complex a)  /* r=cos(a) */
 {
 	slc_type R = SLC_REAL (a);
 	slc_type I = SLC_IMAG (a);
@@ -45,19 +45,19 @@ STRUCT slc_complex slc_complex_cos (STRUCT slc_complex a)  /* r=cos(a) */
 	return z;
 }
 
-STRUCT slc_complex slc_complex_sec (STRUCT slc_complex a)  /* r=sec(a) */
+DEVICE_FUNC STRUCT slc_complex slc_complex_sec (STRUCT slc_complex a)  /* r=sec(a) */
 {
 	slc_complex z = slc_complex_cos (a);
 	return slc_complex_inverse (z);
 }
 
-STRUCT slc_complex slc_complex_csc (STRUCT slc_complex a)  /* r=csc(a) */
+DEVICE_FUNC STRUCT slc_complex slc_complex_csc (STRUCT slc_complex a)  /* r=csc(a) */
 {
 	slc_complex z = slc_complex_sin (a);
 	return slc_complex_inverse(z);
 }
 
-STRUCT slc_complex slc_complex_tan (STRUCT slc_complex a)  /* r=tan(a) */
+DEVICE_FUNC STRUCT slc_complex slc_complex_tan (STRUCT slc_complex a)  /* r=tan(a) */
 {
 	slc_type R = SLC_REAL (a);
 	slc_type I = SLC_IMAG (a);
@@ -81,7 +81,7 @@ STRUCT slc_complex slc_complex_tan (STRUCT slc_complex a)  /* r=tan(a) */
 	return z;
 }
 
-STRUCT slc_complex slc_complex_cot (STRUCT slc_complex a)  /* r=cot(a) */
+DEVICE_FUNC STRUCT slc_complex slc_complex_cot (STRUCT slc_complex a)  /* r=cot(a) */
 {
 	slc_complex z = slc_complex_tan (a);
 	return slc_complex_inverse (z);

@@ -3,7 +3,7 @@
 
 /* Inverse Complex Trigonometric Functions */
 
-STRUCT slc_complex slc_complex_arcsin (STRUCT slc_complex a)  /* r=arcsin(a) */
+DEVICE_FUNC STRUCT slc_complex slc_complex_arcsin (STRUCT slc_complex a)  /* r=arcsin(a) */
 {
 	slc_type R = SLC_REAL (a);
 	slc_type I = SLC_IMAG (a);
@@ -73,7 +73,7 @@ STRUCT slc_complex slc_complex_arcsin (STRUCT slc_complex a)  /* r=arcsin(a) */
 	return z;
 }
 
-STRUCT slc_complex slc_complex_arcsin_real (slc_type a)  /* r=arcsin(a) */
+DEVICE_FUNC STRUCT slc_complex slc_complex_arcsin_real (slc_type a)  /* r=arcsin(a) */
 {
 	slc_complex z;
 
@@ -96,7 +96,7 @@ STRUCT slc_complex slc_complex_arcsin_real (slc_type a)  /* r=arcsin(a) */
 	return z;
 }
 
-STRUCT slc_complex slc_complex_arccos (STRUCT slc_complex a)  /* r=arccos(a) */
+DEVICE_FUNC STRUCT slc_complex slc_complex_arccos (STRUCT slc_complex a)  /* r=arccos(a) */
 {
 	slc_type R = SLC_REAL (a);
 	slc_type I = SLC_IMAG (a);
@@ -166,7 +166,7 @@ STRUCT slc_complex slc_complex_arccos (STRUCT slc_complex a)  /* r=arccos(a) */
 	return z;
 }
 
-STRUCT slc_complex slc_complex_arccos_real (slc_type a)  /* r=arccos(a) */
+DEVICE_FUNC STRUCT slc_complex slc_complex_arccos_real (slc_type a)  /* r=arccos(a) */
 {
 	slc_complex z;
 
@@ -189,13 +189,13 @@ STRUCT slc_complex slc_complex_arccos_real (slc_type a)  /* r=arccos(a) */
 	return z;
 }
 
-STRUCT slc_complex slc_complex_arcsec (STRUCT slc_complex a)  /* r=arcsec(a) */
+DEVICE_FUNC STRUCT slc_complex slc_complex_arcsec (STRUCT slc_complex a)  /* r=arcsec(a) */
 {
 	slc_complex z = slc_complex_inverse (a);
 	return slc_complex_arccos (z);
 }
 
-STRUCT slc_complex slc_complex_arcsec_real (slc_type a)  /* r=arcsec(a) */
+DEVICE_FUNC STRUCT slc_complex slc_complex_arcsec_real (slc_type a)  /* r=arcsec(a) */
 {
 	slc_complex z;
 
@@ -218,13 +218,13 @@ STRUCT slc_complex slc_complex_arcsec_real (slc_type a)  /* r=arcsec(a) */
 	return z;
 }
 
-STRUCT slc_complex slc_complex_arccsc (STRUCT slc_complex a)  /* r=arccsc(a) */
+DEVICE_FUNC STRUCT slc_complex slc_complex_arccsc (STRUCT slc_complex a)  /* r=arccsc(a) */
 {
 	slc_complex z = slc_complex_inverse (a);
 	return slc_complex_arcsin (z);
 }
 
-STRUCT slc_complex slc_complex_arccsc_real (slc_type a)  /* r=arccsc(a) */
+DEVICE_FUNC STRUCT slc_complex slc_complex_arccsc_real (slc_type a)  /* r=arccsc(a) */
 {
 	slc_complex z;
 
@@ -247,7 +247,7 @@ STRUCT slc_complex slc_complex_arccsc_real (slc_type a)  /* r=arccsc(a) */
 	return z;
 }
 
-STRUCT slc_complex slc_complex_arctan (STRUCT slc_complex a)  /* r=arctan(a) */
+DEVICE_FUNC STRUCT slc_complex slc_complex_arctan (STRUCT slc_complex a)  /* r=arctan(a) */
 {
 	slc_type R = SLC_REAL (a);
 	slc_type I = SLC_IMAG (a);
@@ -307,7 +307,7 @@ STRUCT slc_complex slc_complex_arctan (STRUCT slc_complex a)  /* r=arctan(a) */
 	return z;
 }
 
-STRUCT slc_complex slc_complex_arccot (STRUCT slc_complex a)  /* r=arccot(a) */
+DEVICE_FUNC STRUCT slc_complex slc_complex_arccot (STRUCT slc_complex a)  /* r=arccot(a) */
 {
 	slc_complex z;
 
