@@ -66,7 +66,7 @@ DEVICE_FUNC slc_type slc_sf_sin_pi_gsl(slc_type x)
     slc_type fracx = modf(x, intx);
 
     if (fracx == SLC_TYPE(0.0)) return SLC_TYPE(0.0);
-    if (FABS(intx) >= SLC_TYPE(2.0) / SLC_TYPE(SLC_DBL_EPSILON)) return SLC_TYPE(0.0);
+    if (FABS(intx) >= SLC_TYPE(2.0) / SLC_TYPE(SLC_EPSILON)) return SLC_TYPE(0.0);
 
     int      parity = INT(FMOD(FABS(intx), SLC_TYPE(2.0)));
     slc_type sign   = (parity == 1) ? SLC_TYPE(-1.0) : SLC_TYPE(1.0);
@@ -122,7 +122,7 @@ DEVICE_FUNC slc_type slc_sf_cos_pi_gsl(slc_type x)
     slc_type fracx = modf(x, intx);
 
     if (FABS(fracx) == SLC_TYPE(0.5)) return SLC_TYPE(0.0);
-    if (FABS(intx) >= SLC_TYPE(2.0) / SLC_TYPE(SLC_DBL_EPSILON)) return SLC_TYPE(1.0);
+    if (FABS(intx) >= SLC_TYPE(2.0) / SLC_TYPE(SLC_EPSILON)) return SLC_TYPE(1.0);
 
     int      parity = INT(FMOD(FABS(intx), SLC_TYPE(2.0)));
     slc_type sign   = (parity == 1) ? SLC_TYPE(-1.0) : SLC_TYPE(1.0);

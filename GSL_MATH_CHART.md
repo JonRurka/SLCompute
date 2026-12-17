@@ -158,18 +158,18 @@ Each function exists in two forms: `double gsl_sf_X(params)` (simple, direct ret
 | `gsl_sf_erf_Q` | `double x` | `double` | Q(x) = P(X>x), X∼N(0,1) — normal tail | [specfunc/gsl_sf_erf.h:75](reference/gsl/specfunc/gsl_sf_erf.h) | S | |
 | `gsl_sf_hazard` | `double x` | `double` | h(x) = Z(x)/Q(x) — inverse Mills ratio | [specfunc/gsl_sf_erf.h:86](reference/gsl/specfunc/gsl_sf_erf.h) | S | |
 | `gsl_sf_dawson` | `double x` | `double` | Daw(x) = e^(−x²)∫₀ˣ e^(t²) dt | [specfunc/gsl_sf_dawson.h:47](reference/gsl/specfunc/gsl_sf_dawson.h) | S | |
-| `gsl_sf_expint_E1` | `double x` | `double` | E₁(x) = ∫ₓ∞ e^(−t)/t dt, x≠0 | [specfunc/gsl_sf_expint.h:47](reference/gsl/specfunc/gsl_sf_expint.h) | | |
-| `gsl_sf_expint_E2` | `double x` | `double` | E₂(x) = ∫₁∞ e^(−xt)/t² dt, x≠0 | [specfunc/gsl_sf_expint.h:56](reference/gsl/specfunc/gsl_sf_expint.h) | | |
-| `gsl_sf_expint_E1_scaled` | `double x` | `double` | eˣ·E₁(x), x≠0 | [specfunc/gsl_sf_expint.h:74](reference/gsl/specfunc/gsl_sf_expint.h) | | |
-| `gsl_sf_expint_E2_scaled` | `double x` | `double` | eˣ·E₂(x), x≠0 | [specfunc/gsl_sf_expint.h:83](reference/gsl/specfunc/gsl_sf_expint.h) | | |
-| `gsl_sf_expint_Ei` | `double x` | `double` | Ei(x) = PV∫₋∞ˣ eᵗ/t dt, x≠0 | [specfunc/gsl_sf_expint.h:101](reference/gsl/specfunc/gsl_sf_expint.h) | | |
-| `gsl_sf_expint_Ei_scaled` | `double x` | `double` | e^(−x)·Ei(x), x≠0 | [specfunc/gsl_sf_expint.h:110](reference/gsl/specfunc/gsl_sf_expint.h) | | |
-| `gsl_sf_Shi` | `double x` | `double` | Shi(x) = ∫₀ˣ sinh(t)/t dt | [specfunc/gsl_sf_expint.h:118](reference/gsl/specfunc/gsl_sf_expint.h) | | |
-| `gsl_sf_Chi` | `double x` | `double` | Chi(x) = γ_E + log(x) + ∫₀ˣ (cosh(t)−1)/t dt, x≠0 | [specfunc/gsl_sf_expint.h:127](reference/gsl/specfunc/gsl_sf_expint.h) | | |
-| `gsl_sf_expint_3` | `double x` | `double` | Ei₃(x) = ∫₀ˣ e^(−t³) dt, x≥0 | [specfunc/gsl_sf_expint.h:136](reference/gsl/specfunc/gsl_sf_expint.h) | | |
-| `gsl_sf_Si` | `double x` | `double` | Si(x) = ∫₀ˣ sin(t)/t dt | [specfunc/gsl_sf_expint.h:144](reference/gsl/specfunc/gsl_sf_expint.h) | | |
-| `gsl_sf_Ci` | `double x` | `double` | Ci(x) = −∫ₓ∞ cos(t)/t dt, x>0 | [specfunc/gsl_sf_expint.h:153](reference/gsl/specfunc/gsl_sf_expint.h) | | |
-| `gsl_sf_atanint` | `double x` | `double` | AtanInt(x) = ∫₀ˣ arctan(t)/t dt | [specfunc/gsl_sf_expint.h:162](reference/gsl/specfunc/gsl_sf_expint.h) | | |
+| `gsl_sf_expint_E1` | `double x` | `double` | E₁(x) = ∫ₓ∞ e^(−t)/t dt, x≠0 | [specfunc/gsl_sf_expint.h:47](reference/gsl/specfunc/gsl_sf_expint.h) | S | |
+| `gsl_sf_expint_E2` | `double x` | `double` | E₂(x) = ∫₁∞ e^(−xt)/t² dt, x≠0 | [specfunc/gsl_sf_expint.h:56](reference/gsl/specfunc/gsl_sf_expint.h) | S | |
+| `gsl_sf_expint_E1_scaled` | `double x` | `double` | eˣ·E₁(x), x≠0 | [specfunc/gsl_sf_expint.h:74](reference/gsl/specfunc/gsl_sf_expint.h) | S | |
+| `gsl_sf_expint_E2_scaled` | `double x` | `double` | eˣ·E₂(x), x≠0 | [specfunc/gsl_sf_expint.h:83](reference/gsl/specfunc/gsl_sf_expint.h) | S | |
+| `gsl_sf_expint_Ei` | `double x` | `double` | Ei(x) = PV∫₋∞ˣ eᵗ/t dt, x≠0 | [specfunc/gsl_sf_expint.h:101](reference/gsl/specfunc/gsl_sf_expint.h) | S | |
+| `gsl_sf_expint_Ei_scaled` | `double x` | `double` | e^(−x)·Ei(x), x≠0 | [specfunc/gsl_sf_expint.h:110](reference/gsl/specfunc/gsl_sf_expint.h) | S | |
+| `gsl_sf_Shi` | `double x` | `double` | Shi(x) = ∫₀ˣ sinh(t)/t dt | [specfunc/gsl_sf_expint.h:118](reference/gsl/specfunc/gsl_sf_expint.h) | S | |
+| `gsl_sf_Chi` | `double x` | `double` | Chi(x) = γ_E + log(x) + ∫₀ˣ (cosh(t)−1)/t dt, x≠0 | [specfunc/gsl_sf_expint.h:127](reference/gsl/specfunc/gsl_sf_expint.h) | S | |
+| `gsl_sf_expint_3` | `double x` | `double` | Ei₃(x) = ∫₀ˣ e^(−t³) dt, x≥0 | [specfunc/gsl_sf_expint.h:136](reference/gsl/specfunc/gsl_sf_expint.h) | S | |
+| `gsl_sf_Si` | `double x` | `double` | Si(x) = ∫₀ˣ sin(t)/t dt | [specfunc/gsl_sf_expint.h:144](reference/gsl/specfunc/gsl_sf_expint.h) | S | |
+| `gsl_sf_Ci` | `double x` | `double` | Ci(x) = −∫ₓ∞ cos(t)/t dt, x>0 | [specfunc/gsl_sf_expint.h:153](reference/gsl/specfunc/gsl_sf_expint.h) | S | |
+| `gsl_sf_atanint` | `double x` | `double` | AtanInt(x) = ∫₀ˣ arctan(t)/t dt | [specfunc/gsl_sf_expint.h:162](reference/gsl/specfunc/gsl_sf_expint.h) | S | |
 | `gsl_sf_clausen` | `double x` | `double` | Cl₂(x) = −∫₀ˣ log\|2 sin(t/2)\| dt | [specfunc/gsl_sf_clausen.h:47](reference/gsl/specfunc/gsl_sf_clausen.h) | S | |
 | `gsl_sf_dilog` | `double x` | `double` | Li₂(x) = −∫₀ˣ log(1−s)/s ds | [specfunc/gsl_sf_dilog.h:53](reference/gsl/specfunc/gsl_sf_dilog.h) | S | |
 | `gsl_sf_lambert_W0` | `double x` | `double` | W₀(x): principal branch of W·eᵂ=x, x≥−1/e | [specfunc/gsl_sf_lambert.h:50](reference/gsl/specfunc/gsl_sf_lambert.h) | S | |
@@ -247,15 +247,15 @@ Each function exists in two forms: `double gsl_sf_X(params)` (simple, direct ret
 
 | Function | Parameters | Returns | Description | Source | Impl | GPU Equiv |
 |----------|------------|---------|-------------|--------|------|-----------|
-| `gsl_sf_multiply` | `double x, double y` | `double` | x·y with error estimate | [specfunc/gsl_sf_elementary.h:47](reference/gsl/specfunc/gsl_sf_elementary.h) | | |
-| `gsl_sf_pow_int` | `double x, int n` | `double` | xⁿ via repeated squaring, O(log n) | [specfunc/gsl_sf_pow_int.h:44](reference/gsl/specfunc/gsl_sf_pow_int.h) | | C |
-| `gsl_sf_exprel_n` | `int n, double x` | `double` | n!(eˣ − Σxᵏ/k!)/xⁿ | [specfunc/gsl_sf_exp.h:103](reference/gsl/specfunc/gsl_sf_exp.h) | | |
-| `gsl_sf_expint_En` | `int n, double x` | `double` | Eₙ(x) = ∫₁∞ e^(−xt)/tⁿ dt, x≠0 | [specfunc/gsl_sf_expint.h:65](reference/gsl/specfunc/gsl_sf_expint.h) | | |
-| `gsl_sf_expint_En_scaled` | `int n, double x` | `double` | eˣ·Eₙ(x), x≠0 | [specfunc/gsl_sf_expint.h:91](reference/gsl/specfunc/gsl_sf_expint.h) | | |
-| `gsl_sf_exp_mult` | `double x, double y` | `double` | y·eˣ with overflow handling | [specfunc/gsl_sf_exp.h:61](reference/gsl/specfunc/gsl_sf_exp.h) | | |
-| `gsl_sf_hzeta` | `double s, double q` | `double` | ζ(s,q) = Σ(k+q)^(−s), k=0..∞ Hurwitz zeta | [specfunc/gsl_sf_zeta.h:89](reference/gsl/specfunc/gsl_sf_zeta.h) | | |
-| `gsl_sf_fermi_dirac_int` | `int j, double x` | `double` | Fⱼ(x) for general integer order j | [specfunc/gsl_sf_fermi_dirac.h:89](reference/gsl/specfunc/gsl_sf_fermi_dirac.h) | | |
-| `gsl_sf_fermi_dirac_inc_0` | `double x, double b` | `double` | F₀^inc(x,b) incomplete Fermi-Dirac | [specfunc/gsl_sf_fermi_dirac.h:121](reference/gsl/specfunc/gsl_sf_fermi_dirac.h) | | |
+| `gsl_sf_multiply` | `double x, double y` | `double` | x·y with error estimate | [specfunc/gsl_sf_elementary.h:47](reference/gsl/specfunc/gsl_sf_elementary.h) | S | |
+| `gsl_sf_pow_int` | `double x, int n` | `double` | xⁿ via repeated squaring, O(log n) | [specfunc/gsl_sf_pow_int.h:44](reference/gsl/specfunc/gsl_sf_pow_int.h) | S | C |
+| `gsl_sf_exprel_n` | `int n, double x` | `double` | n!(eˣ − Σxᵏ/k!)/xⁿ | [specfunc/gsl_sf_exp.h:103](reference/gsl/specfunc/gsl_sf_exp.h) | S | |
+| `gsl_sf_expint_En` | `int n, double x` | `double` | Eₙ(x) = ∫₁∞ e^(−xt)/tⁿ dt, x≠0 | [specfunc/gsl_sf_expint.h:65](reference/gsl/specfunc/gsl_sf_expint.h) | S | |
+| `gsl_sf_expint_En_scaled` | `int n, double x` | `double` | eˣ·Eₙ(x), x≠0 | [specfunc/gsl_sf_expint.h:91](reference/gsl/specfunc/gsl_sf_expint.h) | S | |
+| `gsl_sf_exp_mult` | `double x, double y` | `double` | y·eˣ with overflow handling | [specfunc/gsl_sf_exp.h:61](reference/gsl/specfunc/gsl_sf_exp.h) | S | |
+| `gsl_sf_hzeta` | `double s, double q` | `double` | ζ(s,q) = Σ(k+q)^(−s), k=0..∞ Hurwitz zeta | [specfunc/gsl_sf_zeta.h:89](reference/gsl/specfunc/gsl_sf_zeta.h) | S | |
+| `gsl_sf_fermi_dirac_int` | `int j, double x` | `double` | Fⱼ(x) for general integer order j | [specfunc/gsl_sf_fermi_dirac.h:89](reference/gsl/specfunc/gsl_sf_fermi_dirac.h) | S | |
+| `gsl_sf_fermi_dirac_inc_0` | `double x, double b` | `double` | F₀^inc(x,b) incomplete Fermi-Dirac | [specfunc/gsl_sf_fermi_dirac.h:121](reference/gsl/specfunc/gsl_sf_fermi_dirac.h) | S | |
 | `gsl_sf_beta` | `double a, double b` | `double` | B(a,b) = Γ(a)Γ(b)/Γ(a+b) | [specfunc/gsl_sf_gamma.h:267](reference/gsl/specfunc/gsl_sf_gamma.h) | S | |
 | `gsl_sf_lnbeta` | `double a, double b` | `double` | log B(a,b) | [specfunc/gsl_sf_gamma.h:255](reference/gsl/specfunc/gsl_sf_gamma.h) | S | |
 | `gsl_sf_poch` | `double a, double x` | `double` | (a)_x = Γ(a+x)/Γ(a) Pochhammer symbol | [specfunc/gsl_sf_gamma.h:196](reference/gsl/specfunc/gsl_sf_gamma.h) | S | |
@@ -275,14 +275,14 @@ Each function exists in two forms: `double gsl_sf_X(params)` (simple, direct ret
 | `gsl_sf_bessel_il_scaled` | `int l, double x` | `double` | scaled modified spherical iₗ | [specfunc/gsl_sf_bessel.h:377](reference/gsl/specfunc/gsl_sf_bessel.h) | S | |
 | `gsl_sf_bessel_kl_scaled` | `int l, double x` | `double` | scaled modified spherical kₗ | [specfunc/gsl_sf_bessel.h:428](reference/gsl/specfunc/gsl_sf_bessel.h) | S | |
 | `gsl_sf_bessel_zero_Jnu` | `double nu, unsigned int s` | `double` | s-th zero of Jᵥ for real order ν | [specfunc/gsl_sf_bessel.h:544](reference/gsl/specfunc/gsl_sf_bessel.h) | | |
-| `gsl_sf_legendre_Pl` | `int l, double x` | `double` | Pₗ(x) via Bonnet recurrence | [specfunc/gsl_sf_legendre.h:48](reference/gsl/specfunc/gsl_sf_legendre.h) | | |
-| `gsl_sf_legendre_Ql` | `int l, double x` | `double` | Qₗ(x) second-kind Legendre | [specfunc/gsl_sf_legendre.h:105](reference/gsl/specfunc/gsl_sf_legendre.h) | | |
-| `gsl_sf_gegenpoly_1` | `double lambda, double x` | `double` | C₁^λ(x) Gegenbauer polynomial | [specfunc/gsl_sf_gegenbauer.h:48](reference/gsl/specfunc/gsl_sf_gegenbauer.h) | | |
-| `gsl_sf_gegenpoly_2` | `double lambda, double x` | `double` | C₂^λ(x) | [specfunc/gsl_sf_gegenbauer.h:49](reference/gsl/specfunc/gsl_sf_gegenbauer.h) | | |
-| `gsl_sf_gegenpoly_3` | `double lambda, double x` | `double` | C₃^λ(x) | [specfunc/gsl_sf_gegenbauer.h:50](reference/gsl/specfunc/gsl_sf_gegenbauer.h) | | |
-| `gsl_sf_laguerre_1` | `double a, double x` | `double` | L₁^a(x) generalized Laguerre | [specfunc/gsl_sf_laguerre.h:51](reference/gsl/specfunc/gsl_sf_laguerre.h) | | |
-| `gsl_sf_laguerre_2` | `double a, double x` | `double` | L₂^a(x) | [specfunc/gsl_sf_laguerre.h:52](reference/gsl/specfunc/gsl_sf_laguerre.h) | | |
-| `gsl_sf_laguerre_3` | `double a, double x` | `double` | L₃^a(x) | [specfunc/gsl_sf_laguerre.h:53](reference/gsl/specfunc/gsl_sf_laguerre.h) | | |
+| `gsl_sf_legendre_Pl` | `int l, double x` | `double` | Pₗ(x) via Bonnet recurrence | [specfunc/gsl_sf_legendre.h:48](reference/gsl/specfunc/gsl_sf_legendre.h) | S | |
+| `gsl_sf_legendre_Ql` | `int l, double x` | `double` | Qₗ(x) second-kind Legendre | [specfunc/gsl_sf_legendre.h:105](reference/gsl/specfunc/gsl_sf_legendre.h) | S | |
+| `gsl_sf_gegenpoly_1` | `double lambda, double x` | `double` | C₁^λ(x) Gegenbauer polynomial | [specfunc/gsl_sf_gegenbauer.h:48](reference/gsl/specfunc/gsl_sf_gegenbauer.h) | S | |
+| `gsl_sf_gegenpoly_2` | `double lambda, double x` | `double` | C₂^λ(x) | [specfunc/gsl_sf_gegenbauer.h:49](reference/gsl/specfunc/gsl_sf_gegenbauer.h) | S | |
+| `gsl_sf_gegenpoly_3` | `double lambda, double x` | `double` | C₃^λ(x) | [specfunc/gsl_sf_gegenbauer.h:50](reference/gsl/specfunc/gsl_sf_gegenbauer.h) | S | |
+| `gsl_sf_laguerre_1` | `double a, double x` | `double` | L₁^a(x) generalized Laguerre | [specfunc/gsl_sf_laguerre.h:51](reference/gsl/specfunc/gsl_sf_laguerre.h) | S | |
+| `gsl_sf_laguerre_2` | `double a, double x` | `double` | L₂^a(x) | [specfunc/gsl_sf_laguerre.h:52](reference/gsl/specfunc/gsl_sf_laguerre.h) | S | |
+| `gsl_sf_laguerre_3` | `double a, double x` | `double` | L₃^a(x) | [specfunc/gsl_sf_laguerre.h:53](reference/gsl/specfunc/gsl_sf_laguerre.h) | S | |
 | `gsl_sf_airy_Ai` | `double x, gsl_mode_t mode` | `double` | Ai(x) Airy function (solution to y''=xy) | [specfunc/gsl_sf_airy.h:46](reference/gsl/specfunc/gsl_sf_airy.h) | S | |
 | `gsl_sf_airy_Bi` | `double x, gsl_mode_t mode` | `double` | Bi(x) Airy function second kind | [specfunc/gsl_sf_airy.h:54](reference/gsl/specfunc/gsl_sf_airy.h) | S | |
 | `gsl_sf_airy_Ai_deriv` | `double x, gsl_mode_t mode` | `double` | Ai'(x) | [specfunc/gsl_sf_airy.h:82](reference/gsl/specfunc/gsl_sf_airy.h) | S | |
@@ -291,8 +291,8 @@ Each function exists in two forms: `double gsl_sf_X(params)` (simple, direct ret
 | `gsl_sf_airy_Bi_scaled` | `double x, gsl_mode_t mode` | `double` | Bi(x) scaled | [specfunc/gsl_sf_airy.h:74](reference/gsl/specfunc/gsl_sf_airy.h) | S | |
 | `gsl_sf_airy_zero_Ai` | `unsigned int s` | `double` | s-th zero of Ai(x) | [specfunc/gsl_sf_airy.h:116](reference/gsl/specfunc/gsl_sf_airy.h) | S | |
 | `gsl_sf_airy_zero_Bi` | `unsigned int s` | `double` | s-th zero of Bi(x) | [specfunc/gsl_sf_airy.h:122](reference/gsl/specfunc/gsl_sf_airy.h) | S | |
-| `gsl_sf_ellint_Kcomp` | `double k, gsl_mode_t mode` | `double` | K(k) = ∫₀¹ dt/√((1−t²)(1−k²t²)) complete elliptic | [specfunc/gsl_sf_ellint.h:49](reference/gsl/specfunc/gsl_sf_ellint.h) | | |
-| `gsl_sf_ellint_Ecomp` | `double k, gsl_mode_t mode` | `double` | E(k) complete elliptic integral of second kind | [specfunc/gsl_sf_ellint.h:52](reference/gsl/specfunc/gsl_sf_ellint.h) | | |
+| `gsl_sf_ellint_Kcomp` | `double k, gsl_mode_t mode` | `double` | K(k) = ∫₀¹ dt/√((1−t²)(1−k²t²)) complete elliptic | [specfunc/gsl_sf_ellint.h:49](reference/gsl/specfunc/gsl_sf_ellint.h) | S | |
+| `gsl_sf_ellint_Ecomp` | `double k, gsl_mode_t mode` | `double` | E(k) complete elliptic integral of second kind | [specfunc/gsl_sf_ellint.h:52](reference/gsl/specfunc/gsl_sf_ellint.h) | S | |
 | `gsl_sf_mathieu_a` | `int order, double q` | `double` | aₙ(q) even Mathieu characteristic value | [specfunc/gsl_sf_mathieu.h:71](reference/gsl/specfunc/gsl_sf_mathieu.h) | | |
 | `gsl_sf_mathieu_b` | `int order, double q` | `double` | bₙ(q) odd Mathieu characteristic value | [specfunc/gsl_sf_mathieu.h:73](reference/gsl/specfunc/gsl_sf_mathieu.h) | | |
 | `gsl_sf_choose` | `unsigned int n, unsigned int m` | `double` | C(n,m) = n!/(m!(n−m)!) | [specfunc/gsl_sf_gamma.h:161](reference/gsl/specfunc/gsl_sf_gamma.h) | | |

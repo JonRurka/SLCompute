@@ -124,7 +124,7 @@ DEVICE_FUNC slc_type slc_expm1 (const slc_type x)
 			term *= x/i;
 			sum += term;
 		}
-		while (FABS(term) > FABS(sum) * SLC_DBL_EPSILON) ;
+		while (FABS(term) > FABS(sum) * SLC_EPSILON) ;
 
 		return sum;
 	}

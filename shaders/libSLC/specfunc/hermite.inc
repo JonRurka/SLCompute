@@ -16,10 +16,10 @@ DEVICE_FUNC slc_result slc_sf_hermite_r(bool compute_err, slc_int_type n, slc_ty
 {
 #ifdef SLC_DOUBLE
     slc_type max_val = SLC_TYPE(SLC_DBL_MAX);
-    slc_type eps     = SLC_TYPE(SLC_DBL_EPSILON);
+    slc_type eps     = SLC_TYPE(SLC_EPSILON);
 #else
     slc_type max_val = SLC_TYPE(SLC_FLT_MAX);
-    slc_type eps     = SLC_TYPE(SLC_FLT_EPSILON);
+    slc_type eps     = SLC_TYPE(SLC_EPSILON);
 #endif
     if (n < INT(0)) {
         return SLC_RESULT(SLC_NAN, SLC_TYPE(0.0));
@@ -85,10 +85,10 @@ DEVICE_FUNC slc_result slc_sf_hermite_prob_r(bool compute_err, slc_int_type n, s
 {
 #ifdef SLC_DOUBLE
     slc_type max_val = SLC_TYPE(SLC_DBL_MAX);
-    slc_type eps     = SLC_TYPE(SLC_DBL_EPSILON);
+    slc_type eps     = SLC_TYPE(SLC_EPSILON);
 #else
     slc_type max_val = SLC_TYPE(SLC_FLT_MAX);
-    slc_type eps     = SLC_TYPE(SLC_FLT_EPSILON);
+    slc_type eps     = SLC_TYPE(SLC_EPSILON);
 #endif
     if (n < INT(0)) {
         return SLC_RESULT(SLC_NAN, SLC_TYPE(0.0));

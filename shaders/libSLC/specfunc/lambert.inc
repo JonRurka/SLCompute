@@ -53,7 +53,7 @@ DEVICE_FUNC slc_result slc_lambert_halley_iteration(slc_type x, slc_type w_initi
 
         w -= t;
 
-        slc_type tol = SLC_TYPE(10.0) * SLC_TYPE(SLC_DBL_EPSILON)
+        slc_type tol = SLC_TYPE(10.0) * SLC_TYPE(SLC_EPSILON)
                      * max(FABS(w), SLC_TYPE(1.0) / (FABS(p) * e));
 
         if (FABS(t) < tol) {
@@ -81,13 +81,13 @@ DEVICE_FUNC slc_result slc_sf_lambert_W0_r(bool compute_err, slc_type x)
         slc_type err = compute_err ? sqrt(-q) : SLC_TYPE(0.0);
         return SLC_RESULT(SLC_TYPE(-1.0), err);
     } else if (q == SLC_TYPE(0.0)) {
-        slc_type err = compute_err ? SLC_TYPE(SLC_DBL_EPSILON) : SLC_TYPE(0.0);
+        slc_type err = compute_err ? SLC_TYPE(SLC_EPSILON) : SLC_TYPE(0.0);
         return SLC_RESULT(SLC_TYPE(-1.0), err);
     } else if (q < SLC_TYPE(1.0e-03)) {
         /* series near branch point -1/e in sqrt(q) */
         slc_type r   = sqrt(q);
         slc_type val = slc_lambert_series_eval(r);
-        slc_type err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_DBL_EPSILON) * FABS(val) : SLC_TYPE(0.0);
+        slc_type err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_EPSILON) * FABS(val) : SLC_TYPE(0.0);
         return SLC_RESULT(val, err);
     } else {
         slc_type w;
@@ -124,7 +124,7 @@ DEVICE_FUNC slc_result slc_sf_lambert_Wm1_r(bool compute_err, slc_type x)
             w = slc_lambert_series_eval(r);
             if (q < SLC_TYPE(3.0e-3)) {
                 /* series alone is accurate enough; skip Halley */
-                slc_type err = compute_err ? SLC_TYPE(5.0) * SLC_TYPE(SLC_DBL_EPSILON) * FABS(w) : SLC_TYPE(0.0);
+                slc_type err = compute_err ? SLC_TYPE(5.0) * SLC_TYPE(SLC_EPSILON) * FABS(w) : SLC_TYPE(0.0);
                 return SLC_RESULT(w, err);
             }
         } else {

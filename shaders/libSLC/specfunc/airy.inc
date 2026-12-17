@@ -18,7 +18,7 @@
             _dd = _tmp;                                                          \
         }                                                                        \
         (result_val) = (x) * _d - _dd + SLC_TYPE(0.5) * (coeff)[0];             \
-        (result_err) = SLC_TYPE(SLC_DBL_EPSILON) * FABS(result_val)              \
+        (result_err) = SLC_TYPE(SLC_EPSILON) * FABS(result_val)              \
                      + FABS((coeff)[(n) - 1]);                                   \
     }while(false)
 
@@ -27,9 +27,9 @@
 DEVICE_FUNC slc_result slc_airy_modulus(slc_type x)
 {
 #ifdef SLC_DOUBLE
-    const slc_type eps_mach = SLC_TYPE(SLC_DBL_EPSILON);
+    const slc_type eps_mach = SLC_TYPE(SLC_EPSILON);
 #else
-    const slc_type eps_mach = SLC_TYPE(SLC_FLT_EPSILON);
+    const slc_type eps_mach = SLC_TYPE(SLC_EPSILON);
 #endif
     slc_type m_val, m_err;
     if (x < SLC_TYPE(-2.0)) {
@@ -125,9 +125,9 @@ DEVICE_FUNC slc_result slc_airy_modulus(slc_type x)
 DEVICE_FUNC slc_result slc_airy_phase(slc_type x)
 {
 #ifdef SLC_DOUBLE
-    const slc_type eps_mach = SLC_TYPE(SLC_DBL_EPSILON);
+    const slc_type eps_mach = SLC_TYPE(SLC_EPSILON);
 #else
-    const slc_type eps_mach = SLC_TYPE(SLC_FLT_EPSILON);
+    const slc_type eps_mach = SLC_TYPE(SLC_EPSILON);
 #endif
     slc_type p_val, p_err;
     if (x < SLC_TYPE(-2.0)) {
@@ -221,9 +221,9 @@ DEVICE_FUNC slc_result slc_airy_phase(slc_type x)
 DEVICE_FUNC slc_result slc_airy_aie(slc_type x)
 {
 #ifdef SLC_DOUBLE
-    const slc_type eps_mach = SLC_TYPE(SLC_DBL_EPSILON);
+    const slc_type eps_mach = SLC_TYPE(SLC_EPSILON);
 #else
-    const slc_type eps_mach = SLC_TYPE(SLC_FLT_EPSILON);
+    const slc_type eps_mach = SLC_TYPE(SLC_EPSILON);
 #endif
     const slc_type sqx = sqrt(x);
     const slc_type z   = SLC_TYPE(2.0) / (x * sqx) - SLC_TYPE(1.0);
@@ -277,9 +277,9 @@ DEVICE_FUNC slc_result slc_airy_aie(slc_type x)
 DEVICE_FUNC slc_result slc_airy_bie(slc_type x)
 {
 #ifdef SLC_DOUBLE
-    const slc_type eps_mach = SLC_TYPE(SLC_DBL_EPSILON);
+    const slc_type eps_mach = SLC_TYPE(SLC_EPSILON);
 #else
-    const slc_type eps_mach = SLC_TYPE(SLC_FLT_EPSILON);
+    const slc_type eps_mach = SLC_TYPE(SLC_EPSILON);
 #endif
     const slc_type sqx = sqrt(x);
     const slc_type y   = sqrt(sqx);  /* x^(1/4) */
@@ -360,9 +360,9 @@ DEVICE_FUNC slc_result slc_airy_bie(slc_type x)
 DEVICE_FUNC slc_result slc_airy_deriv_modulus(slc_type x)
 {
 #ifdef SLC_DOUBLE
-    const slc_type eps_mach = SLC_TYPE(SLC_DBL_EPSILON);
+    const slc_type eps_mach = SLC_TYPE(SLC_EPSILON);
 #else
-    const slc_type eps_mach = SLC_TYPE(SLC_FLT_EPSILON);
+    const slc_type eps_mach = SLC_TYPE(SLC_EPSILON);
 #endif
     slc_type a_val, a_err;
     if (x <= SLC_TYPE(-4.0)) {
@@ -467,9 +467,9 @@ DEVICE_FUNC slc_result slc_airy_deriv_modulus(slc_type x)
 DEVICE_FUNC slc_result slc_airy_deriv_phase(slc_type x)
 {
 #ifdef SLC_DOUBLE
-    const slc_type eps_mach = SLC_TYPE(SLC_DBL_EPSILON);
+    const slc_type eps_mach = SLC_TYPE(SLC_EPSILON);
 #else
-    const slc_type eps_mach = SLC_TYPE(SLC_FLT_EPSILON);
+    const slc_type eps_mach = SLC_TYPE(SLC_EPSILON);
 #endif
     slc_type p_val, p_err;
     if (x <= SLC_TYPE(-4.0)) {
@@ -570,9 +570,9 @@ DEVICE_FUNC slc_result slc_airy_deriv_phase(slc_type x)
 DEVICE_FUNC slc_result slc_airy_aide(slc_type x)
 {
 #ifdef SLC_DOUBLE
-    const slc_type eps_mach = SLC_TYPE(SLC_DBL_EPSILON);
+    const slc_type eps_mach = SLC_TYPE(SLC_EPSILON);
 #else
-    const slc_type eps_mach = SLC_TYPE(SLC_FLT_EPSILON);
+    const slc_type eps_mach = SLC_TYPE(SLC_EPSILON);
 #endif
     const slc_type sqx = sqrt(x);
     const slc_type s   = sqrt(sqx);  /* x^(1/4) */
@@ -638,9 +638,9 @@ DEVICE_FUNC slc_result slc_airy_aide(slc_type x)
 DEVICE_FUNC slc_result slc_airy_bide(slc_type x)
 {
 #ifdef SLC_DOUBLE
-    const slc_type eps_mach = SLC_TYPE(SLC_DBL_EPSILON);
+    const slc_type eps_mach = SLC_TYPE(SLC_EPSILON);
 #else
-    const slc_type eps_mach = SLC_TYPE(SLC_FLT_EPSILON);
+    const slc_type eps_mach = SLC_TYPE(SLC_EPSILON);
 #endif
     const slc_type sqx = sqrt(x);
     const slc_type s   = sqrt(sqx);  /* x^(1/4) */
@@ -718,9 +718,9 @@ DEVICE_FUNC slc_result slc_airy_bide(slc_type x)
 DEVICE_FUNC slc_result slc_sf_airy_Ai_r(bool compute_err, slc_type x)
 {
 #ifdef SLC_DOUBLE
-    const slc_type eps_mach = SLC_TYPE(SLC_DBL_EPSILON);
+    const slc_type eps_mach = SLC_TYPE(SLC_EPSILON);
 #else
-    const slc_type eps_mach = SLC_TYPE(SLC_FLT_EPSILON);
+    const slc_type eps_mach = SLC_TYPE(SLC_EPSILON);
 #endif
     slc_result sc = slc_sf_airy_Ai_scaled_r(compute_err, x);
     if (x > SLC_TYPE(0.0)) {
@@ -739,9 +739,9 @@ DEVICE_FUNC slc_type slc_sf_airy_Ai(slc_type x) { return slc_sf_airy_Ai_r(false,
 DEVICE_FUNC slc_result slc_sf_airy_Ai_deriv_scaled_r(bool compute_err, slc_type x)
 {
 #ifdef SLC_DOUBLE
-    const slc_type eps_mach = SLC_TYPE(SLC_DBL_EPSILON);
+    const slc_type eps_mach = SLC_TYPE(SLC_EPSILON);
 #else
-    const slc_type eps_mach = SLC_TYPE(SLC_FLT_EPSILON);
+    const slc_type eps_mach = SLC_TYPE(SLC_EPSILON);
 #endif
     if (x < SLC_TYPE(-1.0)) {
         slc_result ampl = slc_airy_deriv_modulus(x);
@@ -803,9 +803,9 @@ DEVICE_FUNC slc_type slc_sf_airy_Ai_deriv_scaled(slc_type x) { return slc_sf_air
 DEVICE_FUNC slc_result slc_sf_airy_Ai_deriv_r(bool compute_err, slc_type x)
 {
 #ifdef SLC_DOUBLE
-    const slc_type eps_mach = SLC_TYPE(SLC_DBL_EPSILON);
+    const slc_type eps_mach = SLC_TYPE(SLC_EPSILON);
 #else
-    const slc_type eps_mach = SLC_TYPE(SLC_FLT_EPSILON);
+    const slc_type eps_mach = SLC_TYPE(SLC_EPSILON);
 #endif
     slc_result sc = slc_sf_airy_Ai_deriv_scaled_r(compute_err, x);
     if (x > SLC_TYPE(0.0)) {
@@ -824,9 +824,9 @@ DEVICE_FUNC slc_type slc_sf_airy_Ai_deriv(slc_type x) { return slc_sf_airy_Ai_de
 DEVICE_FUNC slc_result slc_sf_airy_Bi_r(bool compute_err, slc_type x)
 {
 #ifdef SLC_DOUBLE
-    const slc_type eps_mach = SLC_TYPE(SLC_DBL_EPSILON);
+    const slc_type eps_mach = SLC_TYPE(SLC_EPSILON);
 #else
-    const slc_type eps_mach = SLC_TYPE(SLC_FLT_EPSILON);
+    const slc_type eps_mach = SLC_TYPE(SLC_EPSILON);
 #endif
     slc_result sc = slc_sf_airy_Bi_scaled_r(compute_err, x);
     if (x > SLC_TYPE(0.0)) {
@@ -846,9 +846,9 @@ DEVICE_FUNC slc_type slc_sf_airy_Bi(slc_type x) { return slc_sf_airy_Bi_r(false,
 DEVICE_FUNC slc_result slc_sf_airy_Bi_deriv_scaled_r(bool compute_err, slc_type x)
 {
 #ifdef SLC_DOUBLE
-    const slc_type eps_mach = SLC_TYPE(SLC_DBL_EPSILON);
+    const slc_type eps_mach = SLC_TYPE(SLC_EPSILON);
 #else
-    const slc_type eps_mach = SLC_TYPE(SLC_FLT_EPSILON);
+    const slc_type eps_mach = SLC_TYPE(SLC_EPSILON);
 #endif
     if (x < SLC_TYPE(-1.0)) {
         slc_result ampl = slc_airy_deriv_modulus(x);
@@ -948,9 +948,9 @@ DEVICE_FUNC slc_type slc_sf_airy_Bi_deriv_scaled(slc_type x) { return slc_sf_air
 DEVICE_FUNC slc_result slc_sf_airy_Bi_deriv_r(bool compute_err, slc_type x)
 {
 #ifdef SLC_DOUBLE
-    const slc_type eps_mach = SLC_TYPE(SLC_DBL_EPSILON);
+    const slc_type eps_mach = SLC_TYPE(SLC_EPSILON);
 #else
-    const slc_type eps_mach = SLC_TYPE(SLC_FLT_EPSILON);
+    const slc_type eps_mach = SLC_TYPE(SLC_EPSILON);
 #endif
     slc_result sc = slc_sf_airy_Bi_deriv_scaled_r(compute_err, x);
     if (x > SLC_TYPE(0.0)) {
@@ -969,9 +969,9 @@ DEVICE_FUNC slc_type slc_sf_airy_Bi_deriv(slc_type x) { return slc_sf_airy_Bi_de
 DEVICE_FUNC slc_result slc_sf_airy_Ai_scaled_r(bool compute_err, slc_type x)
 {
 #ifdef SLC_DOUBLE
-    const slc_type eps_mach = SLC_TYPE(SLC_DBL_EPSILON);
+    const slc_type eps_mach = SLC_TYPE(SLC_EPSILON);
 #else
-    const slc_type eps_mach = SLC_TYPE(SLC_FLT_EPSILON);
+    const slc_type eps_mach = SLC_TYPE(SLC_EPSILON);
 #endif
     if (x < SLC_TYPE(-1.0)) {
         slc_result mod   = slc_airy_modulus(x);
@@ -1032,9 +1032,9 @@ DEVICE_FUNC slc_type slc_sf_airy_Ai_scaled(slc_type x) { return slc_sf_airy_Ai_s
 DEVICE_FUNC slc_result slc_sf_airy_Bi_scaled_r(bool compute_err, slc_type x)
 {
 #ifdef SLC_DOUBLE
-    const slc_type eps_mach = SLC_TYPE(SLC_DBL_EPSILON);
+    const slc_type eps_mach = SLC_TYPE(SLC_EPSILON);
 #else
-    const slc_type eps_mach = SLC_TYPE(SLC_FLT_EPSILON);
+    const slc_type eps_mach = SLC_TYPE(SLC_EPSILON);
 #endif
     if (x < SLC_TYPE(-1.0)) {
         slc_result mod   = slc_airy_modulus(x);
@@ -1147,9 +1147,9 @@ DEVICE_FUNC slc_type slc_airy_zero_f(slc_type z)
 DEVICE_FUNC slc_result slc_sf_airy_zero_Ai_r(bool compute_err, slc_uint_type s)
 {
 #ifdef SLC_DOUBLE
-    const slc_type eps_mach = SLC_TYPE(SLC_DBL_EPSILON);
+    const slc_type eps_mach = SLC_TYPE(SLC_EPSILON);
 #else
-    const slc_type eps_mach = SLC_TYPE(SLC_FLT_EPSILON);
+    const slc_type eps_mach = SLC_TYPE(SLC_EPSILON);
 #endif
     if (s == slc_uint_type(0))
         return SLC_RESULT(SLC_NAN, SLC_TYPE(0.0));
@@ -1270,9 +1270,9 @@ DEVICE_FUNC slc_type slc_sf_airy_zero_Ai(slc_uint_type s) { return slc_sf_airy_z
 DEVICE_FUNC slc_result slc_sf_airy_zero_Bi_r(bool compute_err, slc_uint_type s)
 {
 #ifdef SLC_DOUBLE
-    const slc_type eps_mach = SLC_TYPE(SLC_DBL_EPSILON);
+    const slc_type eps_mach = SLC_TYPE(SLC_EPSILON);
 #else
-    const slc_type eps_mach = SLC_TYPE(SLC_FLT_EPSILON);
+    const slc_type eps_mach = SLC_TYPE(SLC_EPSILON);
 #endif
     if (s == slc_uint_type(0))
         return SLC_RESULT(SLC_NAN, SLC_TYPE(0.0));

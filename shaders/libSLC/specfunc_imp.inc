@@ -45,6 +45,8 @@
 #define FUNC_ID_SF_EXPM1                    9
 #define FUNC_ID_SF_EXPREL                   10
 #define FUNC_ID_SF_EXPREL_2                 11
+#define FUNC_ID_SF_EXPREL_N                 12
+#define FUNC_ID_SF_EXP_MULT                 13
 
 // Logarithm special functions (gsl_sf_log)
 #define FUNC_ID_SF_LOG                      12
@@ -148,6 +150,7 @@
 #define FUNC_ID_SF_ETA_INT                  49
 #define FUNC_ID_SF_ZETA_INT                 84
 #define FUNC_ID_SF_ZETAM1_INT               85
+#define FUNC_ID_SF_HZETA                    136
 
 // Hermite polynomials (gsl_sf_hermite)
 #define FUNC_ID_SF_HERMITE                  90
@@ -159,6 +162,42 @@
 #define FUNC_ID_SF_LEGENDRE_P3              68
 #define FUNC_ID_SF_LEGENDRE_Q0              69
 #define FUNC_ID_SF_LEGENDRE_Q1              70
+#define FUNC_ID_SF_LEGENDRE_PL              71
+#define FUNC_ID_SF_LEGENDRE_QL              72
+
+// Gegenbauer polynomials (gsl_sf_gegenbauer)
+#define FUNC_ID_SF_GEGENPOLY_1              139
+#define FUNC_ID_SF_GEGENPOLY_2              140
+#define FUNC_ID_SF_GEGENPOLY_3              141
+
+// Laguerre polynomials (gsl_sf_laguerre)
+#define FUNC_ID_SF_LAGUERRE_1               142
+#define FUNC_ID_SF_LAGUERRE_2               143
+#define FUNC_ID_SF_LAGUERRE_3               144
+
+// Elliptic integrals (gsl_sf_ellint) — RF/RD are internal helpers, not yet dispatched
+#define FUNC_ID_SF_ELLINT_KCOMP             145
+#define FUNC_ID_SF_ELLINT_ECOMP             146
+
+// Elementary functions (gsl_sf_elementary)
+#define FUNC_ID_SF_MULTIPLY                 132
+#define FUNC_ID_SF_POW_INT                  133
+
+// Exponential integral functions (gsl_sf_expint)
+#define FUNC_ID_SF_EXPINT_E1                120
+#define FUNC_ID_SF_EXPINT_E2                121
+#define FUNC_ID_SF_EXPINT_E1_SCALED         122
+#define FUNC_ID_SF_EXPINT_E2_SCALED         123
+#define FUNC_ID_SF_EXPINT_EI                124
+#define FUNC_ID_SF_EXPINT_EI_SCALED         125
+#define FUNC_ID_SF_EXPINT_EN                134
+#define FUNC_ID_SF_EXPINT_EN_SCALED         135
+#define FUNC_ID_SF_SHI                      126
+#define FUNC_ID_SF_CHI                      127
+#define FUNC_ID_SF_EXPINT_3                 128
+#define FUNC_ID_SF_SI                       129
+#define FUNC_ID_SF_CI                       130
+#define FUNC_ID_SF_ATANINT                  131
 
 // Fermi-Dirac functions (gsl_sf_fermi_dirac)
 #define FUNC_ID_SF_FERMI_DIRAC_M1           50
@@ -168,6 +207,8 @@
 #define FUNC_ID_SF_FERMI_DIRAC_MHALF        54
 #define FUNC_ID_SF_FERMI_DIRAC_HALF         55
 #define FUNC_ID_SF_FERMI_DIRAC_3HALF        56
+#define FUNC_ID_SF_FERMI_DIRAC_INT          137
+#define FUNC_ID_SF_FERMI_DIRAC_INC_0        138
 
 
 
@@ -233,6 +274,14 @@
             )                         \
         );
 
+#define FLT_EXECUTE_FLT1_INT1(func, idx)\
+    write_res_float(idx,              \
+        func(                         \
+            Get_Float(1, idx),        \
+            INT(Get_Float(2, idx))    \
+            )                         \
+        );
+
 
 
 
@@ -281,10 +330,12 @@ IMPLEMENT(FLT_EXECUTE_UINT1, slc_sf_airy_zero_Ai)
 IMPLEMENT(FLT_EXECUTE_UINT1, slc_sf_airy_zero_Bi)
 
 // Exponential special functions
-IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_exp)
+IMPLEMENT(FLT_EXECUTE_FLT1,  slc_sf_exp)
+IMPLEMENT(FLT_EXECUTE_FLT2,  slc_sf_exp_mult)
 IMPLEMENT(FLT_EXECUTE_GPU_FLT1, slc_sf_expm1)
-IMPLEMENT(FLT_EXECUTE_GPU_FLT1, slc_sf_exprel)
-IMPLEMENT(FLT_EXECUTE_GPU_FLT1, slc_sf_exprel_2)
+IMPLEMENT(FLT_EXECUTE_GPU_FLT1,  slc_sf_exprel)
+IMPLEMENT(FLT_EXECUTE_GPU_FLT1,  slc_sf_exprel_2)
+IMPLEMENT(FLT_EXECUTE_INT1_FLT1, slc_sf_exprel_n)
 
 // Logarithm special functions
 IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_log)
@@ -376,6 +427,7 @@ IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_eta)
 IMPLEMENT(FLT_EXECUTE_INT1, slc_sf_eta_int)
 IMPLEMENT(FLT_EXECUTE_INT1, slc_sf_zeta_int)
 IMPLEMENT(FLT_EXECUTE_INT1, slc_sf_zetam1_int)
+IMPLEMENT(FLT_EXECUTE_FLT2, slc_sf_hzeta)
 
 // Hermite polynomials
 IMPLEMENT(FLT_EXECUTE_INT1_FLT1, slc_sf_hermite)
@@ -385,8 +437,44 @@ IMPLEMENT(FLT_EXECUTE_INT1_FLT1, slc_sf_hermite_prob)
 IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_legendre_P1)
 IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_legendre_P2)
 IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_legendre_P3)
-IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_legendre_Q0)
-IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_legendre_Q1)
+IMPLEMENT(FLT_EXECUTE_FLT1,      slc_sf_legendre_Q0)
+IMPLEMENT(FLT_EXECUTE_FLT1,      slc_sf_legendre_Q1)
+IMPLEMENT(FLT_EXECUTE_INT1_FLT1, slc_sf_legendre_Pl)
+IMPLEMENT(FLT_EXECUTE_INT1_FLT1, slc_sf_legendre_Ql)
+
+// Gegenbauer polynomials
+IMPLEMENT(FLT_EXECUTE_FLT2, slc_sf_gegenpoly_1)
+IMPLEMENT(FLT_EXECUTE_FLT2, slc_sf_gegenpoly_2)
+IMPLEMENT(FLT_EXECUTE_FLT2, slc_sf_gegenpoly_3)
+
+// Laguerre polynomials
+IMPLEMENT(FLT_EXECUTE_FLT2, slc_sf_laguerre_1)
+IMPLEMENT(FLT_EXECUTE_FLT2, slc_sf_laguerre_2)
+IMPLEMENT(FLT_EXECUTE_FLT2, slc_sf_laguerre_3)
+
+// Elliptic integrals (RF/RD internal helpers not dispatched here)
+IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_ellint_Kcomp)
+IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_ellint_Ecomp)
+
+// Elementary functions
+IMPLEMENT(FLT_EXECUTE_FLT2,     slc_sf_multiply)
+IMPLEMENT(FLT_EXECUTE_FLT1_INT1, slc_sf_pow_int)
+
+// Exponential integral functions
+IMPLEMENT(FLT_EXECUTE_FLT1,     slc_sf_expint_E1)
+IMPLEMENT(FLT_EXECUTE_FLT1,     slc_sf_expint_E2)
+IMPLEMENT(FLT_EXECUTE_INT1_FLT1, slc_sf_expint_En)
+IMPLEMENT(FLT_EXECUTE_FLT1,     slc_sf_expint_E1_scaled)
+IMPLEMENT(FLT_EXECUTE_FLT1,     slc_sf_expint_E2_scaled)
+IMPLEMENT(FLT_EXECUTE_INT1_FLT1, slc_sf_expint_En_scaled)
+IMPLEMENT(FLT_EXECUTE_FLT1,     slc_sf_expint_Ei)
+IMPLEMENT(FLT_EXECUTE_FLT1,     slc_sf_expint_Ei_scaled)
+IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_Shi)
+IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_Chi)
+IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_expint_3)
+IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_Si)
+IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_Ci)
+IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_atanint)
 
 // Fermi-Dirac functions
 IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_fermi_dirac_m1)
@@ -396,6 +484,8 @@ IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_fermi_dirac_2)
 IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_fermi_dirac_mhalf)
 IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_fermi_dirac_half)
 IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_fermi_dirac_3half)
+IMPLEMENT(FLT_EXECUTE_INT1_FLT1, slc_sf_fermi_dirac_int)
+IMPLEMENT(FLT_EXECUTE_FLT2, slc_sf_fermi_dirac_inc_0)
 
 
 
@@ -448,9 +538,11 @@ void Execute(uint x) {
 
 		// Exponential special functions
 		case FUNC_ID_SF_EXP:                    slc_sf_exp_main(x);                    break;
+		case FUNC_ID_SF_EXP_MULT:               slc_sf_exp_mult_main(x);               break;
 		case FUNC_ID_SF_EXPM1:                  slc_sf_expm1_main(x);                  break;
 		case FUNC_ID_SF_EXPREL:                 slc_sf_exprel_main(x);                 break;
 		case FUNC_ID_SF_EXPREL_2:               slc_sf_exprel_2_main(x);               break;
+		case FUNC_ID_SF_EXPREL_N:               slc_sf_exprel_n_main(x);               break;
 
 		// Logarithm special functions
 		case FUNC_ID_SF_LOG:                    slc_sf_log_main(x);                    break;
@@ -542,6 +634,7 @@ void Execute(uint x) {
 		case FUNC_ID_SF_ETA_INT:                slc_sf_eta_int_main(x);                break;
 		case FUNC_ID_SF_ZETA_INT:               slc_sf_zeta_int_main(x);               break;
 		case FUNC_ID_SF_ZETAM1_INT:             slc_sf_zetam1_int_main(x);             break;
+		case FUNC_ID_SF_HZETA:                  slc_sf_hzeta_main(x);                  break;
 
 		// Hermite polynomials
 		case FUNC_ID_SF_HERMITE:                slc_sf_hermite_main(x);                break;
@@ -553,6 +646,42 @@ void Execute(uint x) {
 		case FUNC_ID_SF_LEGENDRE_P3:            slc_sf_legendre_P3_main(x);            break;
 		case FUNC_ID_SF_LEGENDRE_Q0:            slc_sf_legendre_Q0_main(x);            break;
 		case FUNC_ID_SF_LEGENDRE_Q1:            slc_sf_legendre_Q1_main(x);            break;
+		case FUNC_ID_SF_LEGENDRE_PL:            slc_sf_legendre_Pl_main(x);            break;
+		case FUNC_ID_SF_LEGENDRE_QL:            slc_sf_legendre_Ql_main(x);            break;
+
+		// Gegenbauer polynomials
+		case FUNC_ID_SF_GEGENPOLY_1:            slc_sf_gegenpoly_1_main(x);            break;
+		case FUNC_ID_SF_GEGENPOLY_2:            slc_sf_gegenpoly_2_main(x);            break;
+		case FUNC_ID_SF_GEGENPOLY_3:            slc_sf_gegenpoly_3_main(x);            break;
+
+		// Laguerre polynomials
+		case FUNC_ID_SF_LAGUERRE_1:             slc_sf_laguerre_1_main(x);             break;
+		case FUNC_ID_SF_LAGUERRE_2:             slc_sf_laguerre_2_main(x);             break;
+		case FUNC_ID_SF_LAGUERRE_3:             slc_sf_laguerre_3_main(x);             break;
+
+		// Elliptic integrals
+		case FUNC_ID_SF_ELLINT_KCOMP:           slc_sf_ellint_Kcomp_main(x);           break;
+		case FUNC_ID_SF_ELLINT_ECOMP:           slc_sf_ellint_Ecomp_main(x);           break;
+
+		// Elementary functions
+		case FUNC_ID_SF_MULTIPLY:               slc_sf_multiply_main(x);               break;
+		case FUNC_ID_SF_POW_INT:                slc_sf_pow_int_main(x);                break;
+
+		// Exponential integral functions
+		case FUNC_ID_SF_EXPINT_E1:              slc_sf_expint_E1_main(x);              break;
+		case FUNC_ID_SF_EXPINT_E2:              slc_sf_expint_E2_main(x);              break;
+		case FUNC_ID_SF_EXPINT_EN:              slc_sf_expint_En_main(x);              break;
+		case FUNC_ID_SF_EXPINT_E1_SCALED:       slc_sf_expint_E1_scaled_main(x);       break;
+		case FUNC_ID_SF_EXPINT_E2_SCALED:       slc_sf_expint_E2_scaled_main(x);       break;
+		case FUNC_ID_SF_EXPINT_EN_SCALED:       slc_sf_expint_En_scaled_main(x);       break;
+		case FUNC_ID_SF_EXPINT_EI:              slc_sf_expint_Ei_main(x);              break;
+		case FUNC_ID_SF_EXPINT_EI_SCALED:       slc_sf_expint_Ei_scaled_main(x);       break;
+		case FUNC_ID_SF_SHI:                    slc_sf_Shi_main(x);                    break;
+		case FUNC_ID_SF_CHI:                    slc_sf_Chi_main(x);                    break;
+		case FUNC_ID_SF_EXPINT_3:               slc_sf_expint_3_main(x);               break;
+		case FUNC_ID_SF_SI:                     slc_sf_Si_main(x);                     break;
+		case FUNC_ID_SF_CI:                     slc_sf_Ci_main(x);                     break;
+		case FUNC_ID_SF_ATANINT:                slc_sf_atanint_main(x);                break;
 
 		// Fermi-Dirac functions
 		case FUNC_ID_SF_FERMI_DIRAC_M1:         slc_sf_fermi_dirac_m1_main(x);         break;
@@ -562,6 +691,8 @@ void Execute(uint x) {
 		case FUNC_ID_SF_FERMI_DIRAC_MHALF:      slc_sf_fermi_dirac_mhalf_main(x);      break;
 		case FUNC_ID_SF_FERMI_DIRAC_HALF:       slc_sf_fermi_dirac_half_main(x);       break;
 		case FUNC_ID_SF_FERMI_DIRAC_3HALF:      slc_sf_fermi_dirac_3half_main(x);      break;
+		case FUNC_ID_SF_FERMI_DIRAC_INT:        slc_sf_fermi_dirac_int_main(x);        break;
+		case FUNC_ID_SF_FERMI_DIRAC_INC_0:      slc_sf_fermi_dirac_inc_0_main(x);      break;
 
 		default: break;
 	}

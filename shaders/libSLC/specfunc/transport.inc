@@ -136,20 +136,20 @@ DEVICE_FUNC slc_result slc_sf_transport_2_r(bool compute_err, slc_type x) {
     const slc_type val_inf         = SLC_TYPE(3.289868133696452873);
     const slc_type neg_log_dbl_eps = SLC_TYPE(36.04365038);
     const slc_type log_dbl_eps     = SLC_TYPE(-36.04365038);
-    const slc_type two_over_eps    = SLC_TYPE(2.0) / SLC_TYPE(SLC_DBL_EPSILON);
+    const slc_type two_over_eps    = SLC_TYPE(2.0) / SLC_TYPE(SLC_EPSILON);
 
     slc_type val, err;
 
     if (x < SLC_TYPE(0.0)) {
         return SLC_RESULT(SLC_TYPE(SLC_NAN), SLC_TYPE(0.0));
-    } else if (x < SLC_TYPE(3.0) * SLC_TYPE(SLC_SQRT_DBL_EPSILON)) {
+    } else if (x < SLC_TYPE(3.0) * SLC_TYPE(SLC_SQRT_EPSILON)) {
         val = x;
-        err = compute_err ? SLC_TYPE(SLC_DBL_EPSILON) * FABS(x) + x * x * SLC_TYPE(0.5)
+        err = compute_err ? SLC_TYPE(SLC_EPSILON) * FABS(x) + x * x * SLC_TYPE(0.5)
                           : SLC_TYPE(0.0);
     } else if (x <= SLC_TYPE(4.0)) {
         slc_type c = slc_cheb_eval_transport2(x * x / SLC_TYPE(8.0) - SLC_TYPE(1.0));
         val = x * c;
-        err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_DBL_EPSILON) * FABS(val)
+        err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_EPSILON) * FABS(val)
                           : SLC_TYPE(0.0);
     } else if (x < neg_log_dbl_eps) {
         int      numexp = INT(neg_log_dbl_eps / x) + 1;
@@ -157,12 +157,12 @@ DEVICE_FUNC slc_result slc_sf_transport_2_r(bool compute_err, slc_type x) {
         slc_type t      = SLC_TYPE(2.0) * log(x) - x + log(se);
         if (t < log_dbl_eps) {
             val = val_inf;
-            err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_DBL_EPSILON) * val_inf
+            err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_EPSILON) * val_inf
                               : SLC_TYPE(0.0);
         } else {
             slc_type et = exp(t);
             val = val_inf - et;
-            err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_DBL_EPSILON) * (val_inf + FABS(t) * et)
+            err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_EPSILON) * (val_inf + FABS(t) * et)
                               : SLC_TYPE(0.0);
         }
     } else if (x < two_over_eps) {
@@ -170,24 +170,24 @@ DEVICE_FUNC slc_result slc_sf_transport_2_r(bool compute_err, slc_type x) {
         slc_type t  = SLC_TYPE(2.0) * log(x) - x + log(se);
         if (t < log_dbl_eps) {
             val = val_inf;
-            err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_DBL_EPSILON) * val_inf
+            err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_EPSILON) * val_inf
                               : SLC_TYPE(0.0);
         } else {
             slc_type et = exp(t);
             val = val_inf - et;
-            err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_DBL_EPSILON) * (val_inf + (FABS(t) + SLC_TYPE(1.0)) * et)
+            err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_EPSILON) * (val_inf + (FABS(t) + SLC_TYPE(1.0)) * et)
                               : SLC_TYPE(0.0);
         }
     } else {
         slc_type t = SLC_TYPE(2.0) * log(x) - x;
         if (t < log_dbl_eps) {
             val = val_inf;
-            err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_DBL_EPSILON) * val_inf
+            err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_EPSILON) * val_inf
                               : SLC_TYPE(0.0);
         } else {
             slc_type et = exp(t);
             val = val_inf - et;
-            err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_DBL_EPSILON) * (val_inf + (FABS(t) + SLC_TYPE(1.0)) * et)
+            err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_EPSILON) * (val_inf + (FABS(t) + SLC_TYPE(1.0)) * et)
                               : SLC_TYPE(0.0);
         }
     }
@@ -203,21 +203,21 @@ DEVICE_FUNC slc_result slc_sf_transport_3_r(bool compute_err, slc_type x) {
     const slc_type val_inf         = SLC_TYPE(7.212341418957121941);
     const slc_type neg_log_dbl_eps = SLC_TYPE(36.04365038);
     const slc_type log_dbl_eps     = SLC_TYPE(-36.04365038);
-    const slc_type three_over_eps  = SLC_TYPE(3.0) / SLC_TYPE(SLC_DBL_EPSILON);
+    const slc_type three_over_eps  = SLC_TYPE(3.0) / SLC_TYPE(SLC_EPSILON);
 
     slc_type val, err;
 
     if (x < SLC_TYPE(0.0)) {
         return SLC_RESULT(SLC_TYPE(SLC_NAN), SLC_TYPE(0.0));
-    } else if (x < SLC_TYPE(3.0) * SLC_TYPE(SLC_SQRT_DBL_EPSILON)) {
+    } else if (x < SLC_TYPE(3.0) * SLC_TYPE(SLC_SQRT_EPSILON)) {
         val = SLC_TYPE(0.5) * x * x;
-        err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_DBL_EPSILON) * FABS(val)
+        err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_EPSILON) * FABS(val)
                           : SLC_TYPE(0.0);
     } else if (x <= SLC_TYPE(4.0)) {
         slc_type x2 = x * x;
         slc_type c  = slc_cheb_eval_transport3(x2 / SLC_TYPE(8.0) - SLC_TYPE(1.0));
         val = x2 * c;
-        err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_DBL_EPSILON) * FABS(val)
+        err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_EPSILON) * FABS(val)
                           : SLC_TYPE(0.0);
     } else if (x < neg_log_dbl_eps) {
         int      numexp = INT(neg_log_dbl_eps / x) + 1;
@@ -225,12 +225,12 @@ DEVICE_FUNC slc_result slc_sf_transport_3_r(bool compute_err, slc_type x) {
         slc_type t      = SLC_TYPE(3.0) * log(x) - x + log(se);
         if (t < log_dbl_eps) {
             val = val_inf;
-            err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_DBL_EPSILON) * val_inf
+            err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_EPSILON) * val_inf
                               : SLC_TYPE(0.0);
         } else {
             slc_type et = exp(t);
             val = val_inf - et;
-            err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_DBL_EPSILON) * (val_inf + FABS(t) * et)
+            err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_EPSILON) * (val_inf + FABS(t) * et)
                               : SLC_TYPE(0.0);
         }
     } else if (x < three_over_eps) {
@@ -238,24 +238,24 @@ DEVICE_FUNC slc_result slc_sf_transport_3_r(bool compute_err, slc_type x) {
         slc_type t  = SLC_TYPE(3.0) * log(x) - x + log(se);
         if (t < log_dbl_eps) {
             val = val_inf;
-            err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_DBL_EPSILON) * val_inf
+            err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_EPSILON) * val_inf
                               : SLC_TYPE(0.0);
         } else {
             slc_type et = exp(t);
             val = val_inf - et;
-            err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_DBL_EPSILON) * (val_inf + (FABS(t) + SLC_TYPE(1.0)) * et)
+            err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_EPSILON) * (val_inf + (FABS(t) + SLC_TYPE(1.0)) * et)
                               : SLC_TYPE(0.0);
         }
     } else {
         slc_type t = SLC_TYPE(3.0) * log(x) - x;
         if (t < log_dbl_eps) {
             val = val_inf;
-            err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_DBL_EPSILON) * val_inf
+            err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_EPSILON) * val_inf
                               : SLC_TYPE(0.0);
         } else {
             slc_type et = exp(t);
             val = val_inf - et;
-            err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_DBL_EPSILON) * (val_inf + (FABS(t) + SLC_TYPE(1.0)) * et)
+            err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_EPSILON) * (val_inf + (FABS(t) + SLC_TYPE(1.0)) * et)
                               : SLC_TYPE(0.0);
         }
     }
@@ -271,21 +271,21 @@ DEVICE_FUNC slc_result slc_sf_transport_4_r(bool compute_err, slc_type x) {
     const slc_type val_inf         = SLC_TYPE(25.97575760906731660);
     const slc_type neg_log_dbl_eps = SLC_TYPE(36.04365038);
     const slc_type log_dbl_eps     = SLC_TYPE(-36.04365038);
-    const slc_type three_over_eps  = SLC_TYPE(3.0) / SLC_TYPE(SLC_DBL_EPSILON);
+    const slc_type three_over_eps  = SLC_TYPE(3.0) / SLC_TYPE(SLC_EPSILON);
 
     slc_type val, err;
 
     if (x < SLC_TYPE(0.0)) {
         return SLC_RESULT(SLC_TYPE(SLC_NAN), SLC_TYPE(0.0));
-    } else if (x < SLC_TYPE(3.0) * SLC_TYPE(SLC_SQRT_DBL_EPSILON)) {
+    } else if (x < SLC_TYPE(3.0) * SLC_TYPE(SLC_SQRT_EPSILON)) {
         val = x * x * x / SLC_TYPE(3.0);
-        err = compute_err ? SLC_TYPE(3.0) * SLC_TYPE(SLC_DBL_EPSILON) * FABS(val)
+        err = compute_err ? SLC_TYPE(3.0) * SLC_TYPE(SLC_EPSILON) * FABS(val)
                           : SLC_TYPE(0.0);
     } else if (x <= SLC_TYPE(4.0)) {
         slc_type x2 = x * x;
         slc_type c  = slc_cheb_eval_transport4(x2 / SLC_TYPE(8.0) - SLC_TYPE(1.0));
         val = x2 * x * c;
-        err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_DBL_EPSILON) * FABS(val)
+        err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_EPSILON) * FABS(val)
                           : SLC_TYPE(0.0);
     } else if (x < neg_log_dbl_eps) {
         int      numexp = INT(neg_log_dbl_eps / x) + 1;
@@ -293,12 +293,12 @@ DEVICE_FUNC slc_result slc_sf_transport_4_r(bool compute_err, slc_type x) {
         slc_type t      = SLC_TYPE(4.0) * log(x) - x + log(se);
         if (t < log_dbl_eps) {
             val = val_inf;
-            err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_DBL_EPSILON) * val_inf
+            err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_EPSILON) * val_inf
                               : SLC_TYPE(0.0);
         } else {
             slc_type et = exp(t);
             val = val_inf - et;
-            err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_DBL_EPSILON) * (val_inf + (FABS(t) + SLC_TYPE(1.0)) * et)
+            err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_EPSILON) * (val_inf + (FABS(t) + SLC_TYPE(1.0)) * et)
                               : SLC_TYPE(0.0);
         }
     } else if (x < three_over_eps) {
@@ -306,24 +306,24 @@ DEVICE_FUNC slc_result slc_sf_transport_4_r(bool compute_err, slc_type x) {
         slc_type t  = SLC_TYPE(4.0) * log(x) - x + log(se);
         if (t < log_dbl_eps) {
             val = val_inf;
-            err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_DBL_EPSILON) * val_inf
+            err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_EPSILON) * val_inf
                               : SLC_TYPE(0.0);
         } else {
             slc_type et = exp(t);
             val = val_inf - et;
-            err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_DBL_EPSILON) * (val_inf + (FABS(t) + SLC_TYPE(1.0)) * et)
+            err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_EPSILON) * (val_inf + (FABS(t) + SLC_TYPE(1.0)) * et)
                               : SLC_TYPE(0.0);
         }
     } else {
         slc_type t = SLC_TYPE(4.0) * log(x) - x;
         if (t < log_dbl_eps) {
             val = val_inf;
-            err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_DBL_EPSILON) * val_inf
+            err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_EPSILON) * val_inf
                               : SLC_TYPE(0.0);
         } else {
             slc_type et = exp(t);
             val = val_inf - et;
-            err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_DBL_EPSILON) * (val_inf + (FABS(t) + SLC_TYPE(1.0)) * et)
+            err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_EPSILON) * (val_inf + (FABS(t) + SLC_TYPE(1.0)) * et)
                               : SLC_TYPE(0.0);
         }
     }
@@ -339,22 +339,22 @@ DEVICE_FUNC slc_result slc_sf_transport_5_r(bool compute_err, slc_type x) {
     const slc_type val_inf         = SLC_TYPE(124.4313306172043912);
     const slc_type neg_log_dbl_eps = SLC_TYPE(36.04365038);
     const slc_type log_dbl_eps     = SLC_TYPE(-36.04365038);
-    const slc_type three_over_eps  = SLC_TYPE(3.0) / SLC_TYPE(SLC_DBL_EPSILON);
+    const slc_type three_over_eps  = SLC_TYPE(3.0) / SLC_TYPE(SLC_EPSILON);
 
     slc_type val, err;
 
     if (x < SLC_TYPE(0.0)) {
         return SLC_RESULT(SLC_TYPE(SLC_NAN), SLC_TYPE(0.0));
-    } else if (x < SLC_TYPE(3.0) * SLC_TYPE(SLC_SQRT_DBL_EPSILON)) {
+    } else if (x < SLC_TYPE(3.0) * SLC_TYPE(SLC_SQRT_EPSILON)) {
         slc_type x2 = x * x;
         val = x2 * x2 / SLC_TYPE(4.0);
-        err = compute_err ? SLC_TYPE(4.0) * SLC_TYPE(SLC_DBL_EPSILON) * FABS(val)
+        err = compute_err ? SLC_TYPE(4.0) * SLC_TYPE(SLC_EPSILON) * FABS(val)
                           : SLC_TYPE(0.0);
     } else if (x <= SLC_TYPE(4.0)) {
         slc_type x2 = x * x;
         slc_type c  = slc_cheb_eval_transport5(x2 / SLC_TYPE(8.0) - SLC_TYPE(1.0));
         val = x2 * x2 * c;
-        err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_DBL_EPSILON) * FABS(val)
+        err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_EPSILON) * FABS(val)
                           : SLC_TYPE(0.0);
     } else if (x < neg_log_dbl_eps) {
         int      numexp = INT(neg_log_dbl_eps / x) + 1;
@@ -362,12 +362,12 @@ DEVICE_FUNC slc_result slc_sf_transport_5_r(bool compute_err, slc_type x) {
         slc_type t      = SLC_TYPE(5.0) * log(x) - x + log(se);
         if (t < log_dbl_eps) {
             val = val_inf;
-            err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_DBL_EPSILON) * val_inf
+            err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_EPSILON) * val_inf
                               : SLC_TYPE(0.0);
         } else {
             slc_type et = exp(t);
             val = val_inf - et;
-            err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_DBL_EPSILON) * (val_inf + (FABS(t) + SLC_TYPE(1.0)) * et)
+            err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_EPSILON) * (val_inf + (FABS(t) + SLC_TYPE(1.0)) * et)
                               : SLC_TYPE(0.0);
         }
     } else if (x < three_over_eps) {
@@ -375,24 +375,24 @@ DEVICE_FUNC slc_result slc_sf_transport_5_r(bool compute_err, slc_type x) {
         slc_type t  = SLC_TYPE(5.0) * log(x) - x + log(se);
         if (t < log_dbl_eps) {
             val = val_inf;
-            err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_DBL_EPSILON) * val_inf
+            err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_EPSILON) * val_inf
                               : SLC_TYPE(0.0);
         } else {
             slc_type et = exp(t);
             val = val_inf - et;
-            err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_DBL_EPSILON) * (val_inf + (FABS(t) + SLC_TYPE(1.0)) * et)
+            err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_EPSILON) * (val_inf + (FABS(t) + SLC_TYPE(1.0)) * et)
                               : SLC_TYPE(0.0);
         }
     } else {
         slc_type t = SLC_TYPE(5.0) * log(x) - x;
         if (t < log_dbl_eps) {
             val = val_inf;
-            err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_DBL_EPSILON) * val_inf
+            err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_EPSILON) * val_inf
                               : SLC_TYPE(0.0);
         } else {
             slc_type et = exp(t);
             val = val_inf - et;
-            err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_DBL_EPSILON) * (val_inf + (FABS(t) + SLC_TYPE(1.0)) * et)
+            err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_EPSILON) * (val_inf + (FABS(t) + SLC_TYPE(1.0)) * et)
                               : SLC_TYPE(0.0);
         }
     }

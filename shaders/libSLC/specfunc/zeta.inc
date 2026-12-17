@@ -34,7 +34,7 @@ DEVICE_FUNC slc_result slc_zeta_cheb_xlt1(bool compute_err, slc_type t)
     }
 
     slc_type val = t*d - dd + SLC_TYPE(0.5)*c[0];
-    slc_type err = compute_err ? SLC_TYPE(SLC_DBL_EPSILON) * e + FABS(c[8]) : SLC_TYPE(0.0);
+    slc_type err = compute_err ? SLC_TYPE(SLC_EPSILON) * e + FABS(c[8]) : SLC_TYPE(0.0);
     return SLC_RESULT(val, err);
 }
 /* s in (1,20] or reflected s<0: 30-term fit, x = (2s-21)/19 or (-19-2s)/19 */
@@ -86,7 +86,7 @@ DEVICE_FUNC slc_result slc_zeta_cheb_xgt1(bool compute_err, slc_type x)
     }
 
     slc_type val = x*d - dd + SLC_TYPE(0.5)*c[0];
-    slc_type err = compute_err ? SLC_TYPE(SLC_DBL_EPSILON) * e + FABS(c[17]) : SLC_TYPE(0.0);
+    slc_type err = compute_err ? SLC_TYPE(SLC_EPSILON) * e + FABS(c[17]) : SLC_TYPE(0.0);
     return SLC_RESULT(val, err);
 }
 
@@ -133,7 +133,7 @@ DEVICE_FUNC slc_result slc_zetam1_cheb_inter(bool compute_err, slc_type t)
     }
 
     slc_type val = t*d - dd + SLC_TYPE(0.5)*c[0];
-    slc_type err = compute_err ? SLC_TYPE(SLC_DBL_EPSILON) * e + FABS(c[12]) : SLC_TYPE(0.0);
+    slc_type err = compute_err ? SLC_TYPE(SLC_EPSILON) * e + FABS(c[12]) : SLC_TYPE(0.0);
     return SLC_RESULT(val, err);
 }
 
@@ -148,7 +148,7 @@ DEVICE_FUNC slc_result slc_sf_zeta_r(bool compute_err, slc_type s)
             slc_result ch  = slc_zeta_cheb_xlt1(compute_err, SLC_TYPE(2.0)*s - SLC_TYPE(1.0));
             slc_type   val = ch.x / (s - SLC_TYPE(1.0));
             slc_type   err = compute_err
-                             ? ch.y / FABS(s - SLC_TYPE(1.0)) + SLC_TYPE(SLC_DBL_EPSILON) * FABS(val)
+                             ? ch.y / FABS(s - SLC_TYPE(1.0)) + SLC_TYPE(SLC_EPSILON) * FABS(val)
                              : SLC_TYPE(0.0);
             return SLC_RESULT(val, err);
         }
@@ -157,7 +157,7 @@ DEVICE_FUNC slc_result slc_sf_zeta_r(bool compute_err, slc_type s)
             slc_result ch  = slc_zeta_cheb_xgt1(compute_err, x);
             slc_type   val = ch.x / (s - SLC_TYPE(1.0));
             slc_type   err = compute_err
-                             ? ch.y / (s - SLC_TYPE(1.0)) + SLC_TYPE(SLC_DBL_EPSILON) * FABS(val)
+                             ? ch.y / (s - SLC_TYPE(1.0)) + SLC_TYPE(SLC_EPSILON) * FABS(val)
                              : SLC_TYPE(0.0);
             return SLC_RESULT(val, err);
         }
@@ -168,7 +168,7 @@ DEVICE_FUNC slc_result slc_sf_zeta_r(bool compute_err, slc_type s)
             slc_type f5  = SLC_TYPE(1.0) - pow(SLC_TYPE(5.0), -s);
             slc_type f7  = SLC_TYPE(1.0) - pow(SLC_TYPE(7.0), -s);
             slc_type val = SLC_TYPE(1.0) / (f2*f3*f5*f7);
-            slc_type err = compute_err ? SLC_TYPE(3.0) * SLC_TYPE(SLC_DBL_EPSILON) * FABS(val) : SLC_TYPE(0.0);
+            slc_type err = compute_err ? SLC_TYPE(3.0) * SLC_TYPE(SLC_EPSILON) * FABS(val) : SLC_TYPE(0.0);
             return SLC_RESULT(val, err);
         }
     }
@@ -181,7 +181,7 @@ DEVICE_FUNC slc_result slc_sf_zeta_r(bool compute_err, slc_type s)
             slc_type   x = (SLC_TYPE(-19.0) - SLC_TYPE(2.0)*s) / SLC_TYPE(19.0);
             slc_result ch = slc_zeta_cheb_xgt1(compute_err, x);
             zoms_val = ch.x / (-s);
-            zoms_err = compute_err ? ch.y / (-s) + SLC_TYPE(SLC_DBL_EPSILON) * FABS(zoms_val) : SLC_TYPE(0.0);
+            zoms_err = compute_err ? ch.y / (-s) + SLC_TYPE(SLC_EPSILON) * FABS(zoms_val) : SLC_TYPE(0.0);
         }
         else {
             slc_type sm1 = SLC_TYPE(1.0) - s;
@@ -190,7 +190,7 @@ DEVICE_FUNC slc_result slc_sf_zeta_r(bool compute_err, slc_type s)
             slc_type f5  = SLC_TYPE(1.0) - pow(SLC_TYPE(5.0), -sm1);
             slc_type f7  = SLC_TYPE(1.0) - pow(SLC_TYPE(7.0), -sm1);
             zoms_val = SLC_TYPE(1.0) / (f2*f3*f5*f7);
-            zoms_err = compute_err ? SLC_TYPE(3.0) * SLC_TYPE(SLC_DBL_EPSILON) * FABS(zoms_val) : SLC_TYPE(0.0);
+            zoms_err = compute_err ? SLC_TYPE(3.0) * SLC_TYPE(SLC_EPSILON) * FABS(zoms_val) : SLC_TYPE(0.0);
         }
 
         /* sin(πs/2)/π; zero at negative even integers (trivial zeros of ζ) */
@@ -243,7 +243,7 @@ DEVICE_FUNC slc_result slc_sf_zeta_r(bool compute_err, slc_type s)
             if (compute_err) {
                 err  = FABS(p * g.x * sin_term) * zoms_err;
                 err += FABS(p * sin_term * zoms_val) * g.y;
-                err += SLC_TYPE(SLC_DBL_EPSILON) * (FABS(s) + SLC_TYPE(2.0)) * FABS(val);
+                err += SLC_TYPE(SLC_EPSILON) * (FABS(s) + SLC_TYPE(2.0)) * FABS(val);
             }
             return SLC_RESULT(val, err);
         }
@@ -267,7 +267,7 @@ DEVICE_FUNC slc_result slc_sf_zetam1_r(bool compute_err, slc_type s)
         slc_type   t   = (s - SLC_TYPE(10.0)) / SLC_TYPE(5.0);
         slc_result ch  = slc_zetam1_cheb_inter(compute_err, t);
         slc_type   val = exp(ch.x) + pow(SLC_TYPE(2.0), -s);
-        slc_type   err = compute_err ? (ch.y + SLC_TYPE(2.0) * SLC_TYPE(SLC_DBL_EPSILON)) * val : SLC_TYPE(0.0);
+        slc_type   err = compute_err ? (ch.y + SLC_TYPE(2.0) * SLC_TYPE(SLC_EPSILON)) * val : SLC_TYPE(0.0);
         return SLC_RESULT(val, err);
     }
     else {
@@ -285,7 +285,7 @@ DEVICE_FUNC slc_result slc_sf_zetam1_r(bool compute_err, slc_type s)
                                         *(SLC_TYPE(1.0)-d)*(SLC_TYPE(1.0)-e)*(SLC_TYPE(1.0)-f));
         slc_type val  = numt * zeta;
         slc_type err  = compute_err
-                        ? (SLC_TYPE(15.0)/s + SLC_TYPE(1.0)) * SLC_TYPE(6.0) * SLC_TYPE(SLC_DBL_EPSILON) * val
+                        ? (SLC_TYPE(15.0)/s + SLC_TYPE(1.0)) * SLC_TYPE(6.0) * SLC_TYPE(SLC_EPSILON) * val
                         : SLC_TYPE(0.0);
         return SLC_RESULT(val, err);
     }
@@ -296,7 +296,7 @@ DEVICE_FUNC slc_type slc_sf_zetam1(slc_type s) { return slc_sf_zetam1_r(false, s
 DEVICE_FUNC slc_result slc_sf_eta_r(bool compute_err, slc_type s)
 {
     if (s > SLC_TYPE(100.0)) {
-        slc_type err = compute_err ? SLC_TYPE(SLC_DBL_EPSILON) : SLC_TYPE(0.0);
+        slc_type err = compute_err ? SLC_TYPE(SLC_EPSILON) : SLC_TYPE(0.0);
         return SLC_RESULT(SLC_TYPE(1.0), err);
     }
     else if (FABS(s - SLC_TYPE(1.0)) < SLC_TYPE(10.0) * SLC_TYPE(SLC_ROOT5_DBL_EPSILON)) {
@@ -308,19 +308,19 @@ DEVICE_FUNC slc_result slc_sf_eta_r(bool compute_err, slc_type s)
         slc_type c3  = SLC_TYPE( 0.0015689917054155150);
         slc_type c4  = SLC_TYPE( 0.00074987242112047532);
         slc_type val = c0 + del * (c1 + del * (c2 + del * (c3 + del * c4)));
-        slc_type err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_DBL_EPSILON) * FABS(val) : SLC_TYPE(0.0);
+        slc_type err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_EPSILON) * FABS(val) : SLC_TYPE(0.0);
         return SLC_RESULT(val, err);
     }
     else {
         /* η(s) = (1 − 2^(1−s)) · ζ(s) */
         slc_type   p_val = exp((SLC_TYPE(1.0) - s) * SLC_TYPE(M_LN2));
-        slc_type   p_err = SLC_TYPE(2.0) * SLC_TYPE(SLC_DBL_EPSILON) * FABS(p_val);
+        slc_type   p_err = SLC_TYPE(2.0) * SLC_TYPE(SLC_EPSILON) * FABS(p_val);
         slc_result z     = slc_sf_zeta_r(compute_err, s);
         slc_type   val   = (SLC_TYPE(1.0) - p_val) * z.x;
         slc_type   err   = compute_err
                            ? FABS(p_err * SLC_TYPE(M_LN2) * (SLC_TYPE(1.0) - s) * z.x)
                              + z.y * FABS(p_val)
-                             + SLC_TYPE(2.0) * SLC_TYPE(SLC_DBL_EPSILON) * FABS(val)
+                             + SLC_TYPE(2.0) * SLC_TYPE(SLC_EPSILON) * FABS(val)
                            : SLC_TYPE(0.0);
         return SLC_RESULT(val, err);
     }
@@ -758,9 +758,9 @@ DEVICE_FUNC slc_result slc_sf_zeta_int_r(bool compute_err, slc_int_type n)
         } else if (n > -ZETA_NEG_TABLE_NMAX) {
             slc_type val = slc_sf_zeta_neg_int_lookup(n);
 #ifdef SLC_DOUBLE
-            slc_type err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_DBL_EPSILON) * FABS(val) : SLC_TYPE(0.0);
+            slc_type err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_EPSILON) * FABS(val) : SLC_TYPE(0.0);
 #else
-            slc_type err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_FLT_EPSILON) * FABS(val) : SLC_TYPE(0.0);
+            slc_type err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_EPSILON) * FABS(val) : SLC_TYPE(0.0);
 #endif
             return SLC_RESULT(val, err);
         } else {
@@ -771,16 +771,16 @@ DEVICE_FUNC slc_result slc_sf_zeta_int_r(bool compute_err, slc_int_type n)
     } else if (n <= ZETA_POS_TABLE_NMAX) {
         slc_type val = SLC_TYPE(1.0) + slc_sf_zetam1_pos_int_lookup(n);
 #ifdef SLC_DOUBLE
-        slc_type err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_DBL_EPSILON) * FABS(val) : SLC_TYPE(0.0);
+        slc_type err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_EPSILON) * FABS(val) : SLC_TYPE(0.0);
 #else
-        slc_type err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_FLT_EPSILON) * FABS(val) : SLC_TYPE(0.0);
+        slc_type err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_EPSILON) * FABS(val) : SLC_TYPE(0.0);
 #endif
         return SLC_RESULT(val, err);
     } else {
 #ifdef SLC_DOUBLE
-        slc_type err = compute_err ? SLC_TYPE(SLC_DBL_EPSILON) : SLC_TYPE(0.0);
+        slc_type err = compute_err ? SLC_TYPE(SLC_EPSILON) : SLC_TYPE(0.0);
 #else
-        slc_type err = compute_err ? SLC_TYPE(SLC_FLT_EPSILON) : SLC_TYPE(0.0);
+        slc_type err = compute_err ? SLC_TYPE(SLC_EPSILON) : SLC_TYPE(0.0);
 #endif
         return SLC_RESULT(SLC_TYPE(1.0), err);
     }
@@ -796,9 +796,9 @@ DEVICE_FUNC slc_result slc_sf_zetam1_int_r(bool compute_err, slc_int_type n)
         } else if (n > -ZETA_NEG_TABLE_NMAX) {
             slc_type val = slc_sf_zeta_neg_int_lookup(n) - SLC_TYPE(1.0);
 #ifdef SLC_DOUBLE
-            slc_type err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_DBL_EPSILON) * FABS(val) : SLC_TYPE(0.0);
+            slc_type err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_EPSILON) * FABS(val) : SLC_TYPE(0.0);
 #else
-            slc_type err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_FLT_EPSILON) * FABS(val) : SLC_TYPE(0.0);
+            slc_type err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_EPSILON) * FABS(val) : SLC_TYPE(0.0);
 #endif
             return SLC_RESULT(val, err);
         } else {
@@ -810,9 +810,9 @@ DEVICE_FUNC slc_result slc_sf_zetam1_int_r(bool compute_err, slc_int_type n)
     } else if (n <= ZETA_POS_TABLE_NMAX) {
         slc_type val = slc_sf_zetam1_pos_int_lookup(n);
 #ifdef SLC_DOUBLE
-        slc_type err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_DBL_EPSILON) * FABS(val) : SLC_TYPE(0.0);
+        slc_type err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_EPSILON) * FABS(val) : SLC_TYPE(0.0);
 #else
-        slc_type err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_FLT_EPSILON) * FABS(val) : SLC_TYPE(0.0);
+        slc_type err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_EPSILON) * FABS(val) : SLC_TYPE(0.0);
 #endif
         return SLC_RESULT(val, err);
     } else {
@@ -824,9 +824,9 @@ DEVICE_FUNC slc_type slc_sf_zetam1_int(slc_int_type n) { return slc_sf_zetam1_in
 DEVICE_FUNC slc_result slc_sf_eta_int_r(bool compute_err, slc_int_type n)
 {
 #ifdef SLC_DOUBLE
-    slc_type eps = SLC_TYPE(SLC_DBL_EPSILON);
+    slc_type eps = SLC_TYPE(SLC_EPSILON);
 #else
-    slc_type eps = SLC_TYPE(SLC_FLT_EPSILON);
+    slc_type eps = SLC_TYPE(SLC_EPSILON);
 #endif
 
     if (n > ETA_POS_TABLE_NMAX) {
@@ -857,5 +857,108 @@ DEVICE_FUNC slc_result slc_sf_eta_int_r(bool compute_err, slc_int_type n)
     }
 }
 DEVICE_FUNC slc_type slc_sf_eta_int(slc_int_type n) { return slc_sf_eta_int_r(false, n).x; }
+
+/* -------------------------------------------------------------------------
+ * slc_sf_hzeta_r -- Hurwitz zeta function ζ(s,q)
+ *
+ * GSL reference: gsl/specfunc/zeta.c : gsl_sf_hzeta_e
+ *
+ * Branches (s > 1, q > 0 required):
+ *   s <= 1 || q <= 0           : NAN (domain error)
+ *   -s*log(q) < LOG_MIN + 1    : 0   (underflow; Divergence: GSL UNDERFLOW_ERROR)
+ *   -s*log(q) > LOG_MAX - 1    : NAN (overflow)
+ *   s > 54 && (q<1 || q<0.25) : pow(q,−s)              [1-term or 3-term approx]
+ *   s > 27 && q < 1            : q^(−s)*(1+(q/(1+q))^s+(q/(2+q))^s)
+ *   otherwise                  : Euler-Maclaurin with 10 direct terms +
+ *                                12 Bernoulli correction terms (hzeta_c[15])
+ *
+ * Coefficient table hzeta_c[15] = B_{2j}/(2j)!, j=0..14, defined locally.
+ *
+ * Dependencies: SLC_LOG_MIN, SLC_LOG_MAX, SLC_EPSILON, SLC_NAN,
+ *               FABS, pow, log, SLC_TYPE, SLC_RESULT, DEVICE_FUNC
+ * ------------------------------------------------------------------------- */
+DEVICE_FUNC slc_result slc_sf_hzeta_r(bool compute_err, slc_type s, slc_type q)
+{
+    if (s <= SLC_TYPE(1.0) || q <= SLC_TYPE(0.0))
+        return SLC_RESULT(SLC_TYPE(SLC_NAN), SLC_TYPE(0.0));
+
+    slc_type ln_term0 = -s * log(q);
+
+    /* Divergence: GSL returns UNDERFLOW_ERROR; SLC returns 0 silently */
+    if (ln_term0 < SLC_TYPE(SLC_LOG_MIN) + SLC_TYPE(1.0))
+        return SLC_RESULT(SLC_TYPE(0.0), SLC_TYPE(0.0));
+
+    if (ln_term0 > SLC_TYPE(SLC_LOG_MAX) - SLC_TYPE(1.0))
+        return SLC_RESULT(SLC_TYPE(SLC_NAN), SLC_TYPE(0.0));
+
+    slc_type EPS       = SLC_TYPE(SLC_EPSILON);
+    slc_type max_bits  = SLC_TYPE(54.0);
+
+    /* Single-term approximation: all terms beyond k=0 are below machine epsilon */
+    if ((s > max_bits && q < SLC_TYPE(1.0)) ||
+        (s > SLC_TYPE(0.5) * max_bits && q < SLC_TYPE(0.25))) {
+        slc_type val = pow(q, -s);
+        slc_type err = compute_err ? SLC_TYPE(2.0) * EPS * FABS(val) : SLC_TYPE(0.0);
+        return SLC_RESULT(val, err);
+    }
+
+    /* Three-term approximation */
+    if (s > SLC_TYPE(0.5) * max_bits && q < SLC_TYPE(1.0)) {
+        slc_type p1  = pow(q, -s);
+        slc_type p2  = pow(q / (SLC_TYPE(1.0) + q), s);
+        slc_type p3  = pow(q / (SLC_TYPE(2.0) + q), s);
+        slc_type val = p1 * (SLC_TYPE(1.0) + p2 + p3);
+        slc_type err = compute_err
+            ? (SLC_TYPE(0.5) * s + SLC_TYPE(2.0)) * EPS * FABS(val)
+            : SLC_TYPE(0.0);
+        return SLC_RESULT(val, err);
+    }
+
+    /* Euler-Maclaurin summation [Moshier p.400].
+     * hzeta_c[j] = B_{2j}/(2j)!, j = 0..14 */
+    const slc_type hzeta_c[15] = slc_type[15](
+         1.00000000000000000000000000000e+00,
+         8.33333333333333333333333333333e-02,
+        -1.38888888888888888888888888889e-03,
+         3.30687830687830687830687830687e-05,
+        -8.26719576719576719576719576720e-07,
+         2.08767569878680989792100903210e-08,
+        -5.28419013868749318484768220220e-10,
+         1.33825365306846788328269809750e-11,
+        -3.38968029632258286683019539120e-13,
+         8.58606205627784456413590545040e-15,
+        -2.17486869855806187304151641390e-16,
+         5.50900282836022951520265260890e-18,
+        -1.39544646858125233407076862640e-19,
+         3.53470703962946747169322997780e-21,
+        -8.95351742703754685040261131810e-23
+    );
+
+    const int jmax = 12;
+    const int kmax = 10;
+
+    slc_type pmax = pow(SLC_TYPE(kmax) + q, -s);
+    slc_type scp  = s;
+    slc_type pcp  = pmax / (SLC_TYPE(kmax) + q);
+    slc_type ans  = pmax * ((SLC_TYPE(kmax) + q) / (s - SLC_TYPE(1.0)) + SLC_TYPE(0.5));
+
+    for (int k = 0; k < kmax; k++)
+        ans += pow(SLC_TYPE(k) + q, -s);
+
+    for (int j = 0; j <= jmax; j++) {
+        slc_type delta = hzeta_c[j + 1] * scp * pcp;
+        ans += delta;
+        if (FABS(delta / ans) < SLC_TYPE(0.5) * EPS) break;
+        scp *= (s + SLC_TYPE(2*j + 1)) * (s + SLC_TYPE(2*j + 2));
+        pcp /= (SLC_TYPE(kmax) + q) * (SLC_TYPE(kmax) + q);
+    }
+
+    slc_type err = compute_err
+        ? SLC_TYPE(2.0) * SLC_TYPE(jmax + 1) * EPS * FABS(ans)
+        : SLC_TYPE(0.0);
+    return SLC_RESULT(ans, err);
+}
+
+DEVICE_FUNC slc_type slc_sf_hzeta(slc_type s, slc_type q) { return slc_sf_hzeta_r(false, s, q).x; }
 
 #endif

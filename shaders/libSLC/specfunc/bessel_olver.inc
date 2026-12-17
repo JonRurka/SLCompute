@@ -412,9 +412,9 @@ DEVICE_FUNC slc_type slc_olver_cheb_B3_gt1(slc_type x) {
 /* A1(z, abs_zeta): first-order correction to Asum; returns (val, err) */
 DEVICE_FUNC slc_result slc_olver_A1(slc_type z, slc_type abs_zeta) {
 #ifdef SLC_DOUBLE
-    const slc_type eps_mach = SLC_TYPE(SLC_DBL_EPSILON);
+    const slc_type eps_mach = SLC_TYPE(SLC_EPSILON);
 #else
-    const slc_type eps_mach = SLC_TYPE(SLC_FLT_EPSILON);
+    const slc_type eps_mach = SLC_TYPE(SLC_EPSILON);
 #endif
     slc_type val, err;
     if (z < SLC_TYPE(0.98)) {
@@ -655,9 +655,9 @@ DEVICE_FUNC slc_type slc_olver_B3(slc_type z) {
 /* Asum: 1 + A1/ν² + A2/ν⁴ + A3/ν⁶ + A4/ν⁸; returns (val, err) */
 DEVICE_FUNC slc_result slc_olver_Asum(slc_type nu, slc_type z, slc_type abs_zeta) {
 #ifdef SLC_DOUBLE
-    const slc_type eps_mach = SLC_TYPE(SLC_DBL_EPSILON);
+    const slc_type eps_mach = SLC_TYPE(SLC_EPSILON);
 #else
-    const slc_type eps_mach = SLC_TYPE(SLC_FLT_EPSILON);
+    const slc_type eps_mach = SLC_TYPE(SLC_EPSILON);
 #endif
     slc_type nu2   = nu * nu;
     slc_result A1r = slc_olver_A1(z, abs_zeta);

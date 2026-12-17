@@ -18,15 +18,24 @@ DEVICE_FUNC slc_type slc_sf_cos_pi (bool gpu, slc_type x); /* cos(πx), exact fo
 
 /* Exponential functions (gsl_sf_exp) */
 
-DEVICE_FUNC slc_type slc_sf_exp      (slc_type x);                         /* e^x */
-DEVICE_FUNC slc_type slc_sf_expm1    (bool gpu, slc_type x);               /* e^x - 1, accurate for small x */
-DEVICE_FUNC slc_type slc_sf_exprel   (bool gpu, slc_type x);               /* (e^x - 1)/x, accurate near x=0 */
-DEVICE_FUNC slc_type slc_sf_exprel_2 (bool gpu, slc_type x);               /* 2(e^x - 1 - x)/x^2 */
+DEVICE_FUNC slc_type   slc_sf_exp          (slc_type x);                            /* e^x */
+DEVICE_FUNC slc_type   slc_sf_expm1        (bool gpu, slc_type x);                  /* e^x - 1, accurate for small x */
+DEVICE_FUNC slc_result slc_sf_exp_mult_r   (bool compute_err, slc_type x, slc_type y); /* y·eˣ with overflow handling */
+DEVICE_FUNC slc_type   slc_sf_exp_mult     (slc_type x, slc_type y);                /* y·eˣ with overflow handling */
+DEVICE_FUNC slc_type   slc_sf_exprel       (bool gpu, slc_type x);                  /* (e^x - 1)/x, accurate near x=0 */
+DEVICE_FUNC slc_type   slc_sf_exprel_2     (bool gpu, slc_type x);                  /* 2(e^x - 1 - x)/x^2 */
+DEVICE_FUNC slc_result slc_sf_exprel_n_r   (bool compute_err, int n, slc_type x);   /* n!(eˣ − Σxᵏ/k!)/xⁿ with error estimate */
+DEVICE_FUNC slc_type   slc_sf_exprel_n     (int n, slc_type x);                     /* n!(eˣ − Σxᵏ/k!)/xⁿ via CF or asymptotic */
 
 /* Power integer (gsl_sf_pow_int) */
 
 DEVICE_FUNC slc_result slc_sf_pow_int_r (bool compute_err, slc_type x, int n); /* xⁿ with error estimate */
 DEVICE_FUNC slc_type   slc_sf_pow_int   (slc_type x, int n);                   /* xⁿ via repeated squaring, O(log n) */
+
+/* Elementary functions (gsl_sf_elementary) */
+
+DEVICE_FUNC slc_result slc_sf_multiply_r (bool compute_err, slc_type x, slc_type y); /* x·y with overflow/underflow guard */
+DEVICE_FUNC slc_type   slc_sf_multiply   (slc_type x, slc_type y);                   /* x·y with error estimate */
 
 /* Logarithm functions (gsl_sf_log) */
 
@@ -51,8 +60,34 @@ DEVICE_FUNC slc_type   slc_sf_dawson   (slc_type x);                   /* Daw(x)
 
 /* Exponential integrals (gsl_sf_expint) */
 
-DEVICE_FUNC slc_result slc_sf_expint_E1_r (bool compute_err, slc_type x); /* E₁(x) with error estimate */
-DEVICE_FUNC slc_type   slc_sf_expint_E1   (slc_type x);                   /* E₁(x) = ∫ₓ∞ e^(−t)/t dt, x≠0 */
+DEVICE_FUNC slc_result slc_sf_expint_E1_r         (bool compute_err, slc_type x);        /* E₁(x) with error estimate */
+DEVICE_FUNC slc_type   slc_sf_expint_E1           (slc_type x);                          /* E₁(x) = ∫ₓ∞ e^(−t)/t dt, x≠0 */
+DEVICE_FUNC slc_result slc_sf_expint_E2_r         (bool compute_err, slc_type x);        /* E₂(x) with error estimate */
+DEVICE_FUNC slc_type   slc_sf_expint_E2           (slc_type x);                          /* E₂(x) = ∫₁∞ e^(−xt)/t² dt, x≠0 */
+DEVICE_FUNC slc_result slc_sf_expint_En_r         (bool compute_err, int n, slc_type x); /* Eₙ(x) with error estimate */
+DEVICE_FUNC slc_type   slc_sf_expint_En           (int n, slc_type x);                   /* Eₙ(x) = ∫₁∞ e^(−xt)/tⁿ dt, x≠0 */
+DEVICE_FUNC slc_result slc_sf_expint_E1_scaled_r  (bool compute_err, slc_type x);        /* eˣ·E₁(x) with error estimate */
+DEVICE_FUNC slc_type   slc_sf_expint_E1_scaled    (slc_type x);                          /* eˣ·E₁(x), x≠0 */
+DEVICE_FUNC slc_result slc_sf_expint_E2_scaled_r  (bool compute_err, slc_type x);        /* eˣ·E₂(x) with error estimate */
+DEVICE_FUNC slc_type   slc_sf_expint_E2_scaled    (slc_type x);                          /* eˣ·E₂(x), x≠0 */
+DEVICE_FUNC slc_result slc_sf_expint_En_scaled_r  (bool compute_err, int n, slc_type x); /* eˣ·Eₙ(x) with error estimate */
+DEVICE_FUNC slc_type   slc_sf_expint_En_scaled    (int n, slc_type x);                   /* eˣ·Eₙ(x), x≠0 */
+DEVICE_FUNC slc_result slc_sf_expint_Ei_r        (bool compute_err, slc_type x); /* Ei(x) with error estimate */
+DEVICE_FUNC slc_type   slc_sf_expint_Ei          (slc_type x);                   /* Ei(x) = PV∫₋∞ˣ eᵗ/t dt, x≠0 */
+DEVICE_FUNC slc_result slc_sf_expint_Ei_scaled_r (bool compute_err, slc_type x); /* e^(−x)·Ei(x) with error estimate */
+DEVICE_FUNC slc_type   slc_sf_expint_Ei_scaled   (slc_type x);                   /* e^(−x)·Ei(x), x≠0 */
+DEVICE_FUNC slc_result slc_sf_Shi_r              (bool compute_err, slc_type x); /* Shi(x) with error estimate */
+DEVICE_FUNC slc_type   slc_sf_Shi                (slc_type x);                   /* Shi(x) = ∫₀ˣ sinh(t)/t dt */
+DEVICE_FUNC slc_result slc_sf_Chi_r              (bool compute_err, slc_type x); /* Chi(x) with error estimate */
+DEVICE_FUNC slc_type   slc_sf_Chi                (slc_type x);                   /* Chi(x) = γ_E + log(x) + ∫₀ˣ (cosh(t)−1)/t dt, x≠0 */
+DEVICE_FUNC slc_result slc_sf_expint_3_r         (bool compute_err, slc_type x); /* Ei₃(x) with error estimate */
+DEVICE_FUNC slc_type   slc_sf_expint_3           (slc_type x);                   /* Ei₃(x) = ∫₀ˣ e^(−t³) dt, x≥0 */
+DEVICE_FUNC slc_result slc_sf_Si_r               (bool compute_err, slc_type x); /* Si(x) with error estimate */
+DEVICE_FUNC slc_type   slc_sf_Si                 (slc_type x);                   /* Si(x) = ∫₀ˣ sin(t)/t dt */
+DEVICE_FUNC slc_result slc_sf_Ci_r               (bool compute_err, slc_type x); /* Ci(x) with error estimate */
+DEVICE_FUNC slc_type   slc_sf_Ci                 (slc_type x);                   /* Ci(x) = −∫ₓ∞ cos(t)/t dt, x>0 */
+DEVICE_FUNC slc_result slc_sf_atanint_r          (bool compute_err, slc_type x); /* AtanInt(x) with error estimate */
+DEVICE_FUNC slc_type   slc_sf_atanint            (slc_type x);                   /* AtanInt(x) = ∫₀ˣ arctan(t)/t dt */
 
 /* Clausen integral (gsl_sf_clausen) */
 
@@ -189,8 +224,12 @@ DEVICE_FUNC slc_result slc_sf_fermi_dirac_mhalf_r (bool compute_err, slc_type x)
 DEVICE_FUNC slc_type   slc_sf_fermi_dirac_mhalf   (slc_type x);                   /* F₋½(x) */
 DEVICE_FUNC slc_result slc_sf_fermi_dirac_half_r  (bool compute_err, slc_type x); /* F½(x) with error estimate */
 DEVICE_FUNC slc_type   slc_sf_fermi_dirac_half    (slc_type x);                   /* F½(x) */
-DEVICE_FUNC slc_result slc_sf_fermi_dirac_3half_r (bool compute_err, slc_type x); /* F³/₂(x) with error estimate */
-DEVICE_FUNC slc_type   slc_sf_fermi_dirac_3half   (slc_type x);                   /* F³/₂(x) */
+DEVICE_FUNC slc_result slc_sf_fermi_dirac_3half_r (bool compute_err, slc_type x);           /* F³/₂(x) with error estimate */
+DEVICE_FUNC slc_type   slc_sf_fermi_dirac_3half   (slc_type x);                             /* F³/₂(x) */
+DEVICE_FUNC slc_result slc_sf_fermi_dirac_int_r   (bool compute_err, int j, slc_type x);    /* Fⱼ(x) general integer order with error estimate */
+DEVICE_FUNC slc_type   slc_sf_fermi_dirac_int     (int j, slc_type x);                      /* Fⱼ(x) = (1/Γ(j+1))∫₀^∞ tʲ/(eᵗ⁻ˣ+1) dt */
+DEVICE_FUNC slc_result slc_sf_fermi_dirac_inc_0_r (bool compute_err, slc_type x, slc_type b); /* F₀^inc(x,b) incomplete F-D with error estimate */
+DEVICE_FUNC slc_type   slc_sf_fermi_dirac_inc_0   (slc_type x, slc_type b);                 /* F₀^inc(x,b) = log(1+e^(b−x)) − (b−x), b≥0 */
 
 /* Gamma functions (gsl_sf_gamma) — section 3a */
 
@@ -258,10 +297,14 @@ DEVICE_FUNC slc_result slc_sf_legendre_P2_r (bool compute_err, slc_type x); /* P
 DEVICE_FUNC slc_type   slc_sf_legendre_P2   (slc_type x);                   /* Legendre polynomial degree 2 */
 DEVICE_FUNC slc_result slc_sf_legendre_P3_r (bool compute_err, slc_type x); /* P₃(x) = (5x³−3x)/2 */
 DEVICE_FUNC slc_type   slc_sf_legendre_P3   (slc_type x);                   /* Legendre polynomial degree 3 */
+DEVICE_FUNC slc_result slc_sf_legendre_Pl_r (bool compute_err, int l, slc_type x); /* Pₗ(x) order-l Legendre polynomial, |x|≤1, with error estimate */
+DEVICE_FUNC slc_type   slc_sf_legendre_Pl   (int l, slc_type x);                   /* Pₗ(x) via Bonnet recurrence; asymptotic for l≥100000 */
 DEVICE_FUNC slc_result slc_sf_legendre_Q0_r (bool compute_err, slc_type x); /* Q₀(x) = ½ log((1+x)/(1−x)) */
 DEVICE_FUNC slc_type   slc_sf_legendre_Q0   (slc_type x);                   /* Legendre function 2nd kind degree 0 */
 DEVICE_FUNC slc_result slc_sf_legendre_Q1_r (bool compute_err, slc_type x); /* Q₁(x) = x·Q₀(x)−1 */
 DEVICE_FUNC slc_type   slc_sf_legendre_Q1   (slc_type x);                   /* Legendre function 2nd kind degree 1 */
+DEVICE_FUNC slc_result slc_sf_legendre_Ql_r (bool compute_err, int l, slc_type x); /* Qₗ(x) order-l Legendre function 2nd kind, x≠±1, with error estimate */
+DEVICE_FUNC slc_type   slc_sf_legendre_Ql   (int l, slc_type x);                   /* Qₗ(x) via forward recurrence (|x|<1) or backward+CF1 (x>1) */
 
 /* Eta / Zeta functions (gsl_sf_zeta) */
 
@@ -277,6 +320,8 @@ DEVICE_FUNC slc_result slc_sf_zeta_int_r   (bool compute_err, slc_int_type n); /
 DEVICE_FUNC slc_type   slc_sf_zeta_int     (slc_int_type n);                   /* ζ(n) for integer n */
 DEVICE_FUNC slc_result slc_sf_zetam1_int_r (bool compute_err, slc_int_type n); /* ζ(n)−1 with error estimate */
 DEVICE_FUNC slc_type   slc_sf_zetam1_int   (slc_int_type n);                   /* ζ(n)−1 for integer n */
+DEVICE_FUNC slc_result slc_sf_hzeta_r      (bool compute_err, slc_type s, slc_type q); /* ζ(s,q) Hurwitz zeta with error estimate */
+DEVICE_FUNC slc_type   slc_sf_hzeta        (slc_type s, slc_type q);                   /* ζ(s,q) = Σ(k+q)^(−s), k=0..∞, s>1, q>0 */
 
 /* Hermite polynomials (gsl_sf_hermite) — section 3b */
 
@@ -284,6 +329,45 @@ DEVICE_FUNC slc_result slc_sf_hermite_r      (bool compute_err, slc_int_type n, 
 DEVICE_FUNC slc_type   slc_sf_hermite        (slc_int_type n, slc_type x);                   /* Hₙ(x) physicists' Hermite polynomial */
 DEVICE_FUNC slc_result slc_sf_hermite_prob_r (bool compute_err, slc_int_type n, slc_type x); /* Heₙ(x) with error estimate */
 DEVICE_FUNC slc_type   slc_sf_hermite_prob   (slc_int_type n, slc_type x);                   /* Heₙ(x) probabilists' Hermite polynomial */
+
+/* Gegenbauer polynomials (gsl_sf_gegenbauer) — section 3c */
+
+DEVICE_FUNC slc_result slc_sf_gegenpoly_1_r (bool compute_err, slc_type lambda, slc_type x); /* C₁^λ(x) with error estimate */
+DEVICE_FUNC slc_type   slc_sf_gegenpoly_1   (slc_type lambda, slc_type x);                   /* C₁^λ(x) = 2λx  (λ=0: 2x) */
+DEVICE_FUNC slc_result slc_sf_gegenpoly_2_r (bool compute_err, slc_type lambda, slc_type x); /* C₂^λ(x) with error estimate */
+DEVICE_FUNC slc_type   slc_sf_gegenpoly_2   (slc_type lambda, slc_type x);                   /* C₂^λ(x) = λ(−1+2(1+λ)x²)  (λ=0: 2x²−1) */
+DEVICE_FUNC slc_result slc_sf_gegenpoly_3_r (bool compute_err, slc_type lambda, slc_type x); /* C₃^λ(x) with error estimate */
+DEVICE_FUNC slc_type   slc_sf_gegenpoly_3   (slc_type lambda, slc_type x);                   /* C₃^λ(x) = 2λx(−1−λ+cx²/3), c=4+λ(6+2λ)  (λ=0: x(−2+4x²/3)) */
+
+/* Laguerre polynomials (gsl_sf_laguerre) — section 3c */
+
+DEVICE_FUNC slc_result slc_sf_laguerre_1_r (bool compute_err, slc_type a, slc_type x); /* L₁^a(x) with error estimate */
+DEVICE_FUNC slc_type   slc_sf_laguerre_1   (slc_type a, slc_type x);                   /* L₁^a(x) = 1+a−x */
+DEVICE_FUNC slc_result slc_sf_laguerre_2_r (bool compute_err, slc_type a, slc_type x); /* L₂^a(x) with error estimate */
+DEVICE_FUNC slc_type   slc_sf_laguerre_2   (slc_type a, slc_type x);                   /* L₂^a(x) = ½(2+a)(1+a) − (2+a)x + ½x²/(2+a); special case a=−2 */
+DEVICE_FUNC slc_result slc_sf_laguerre_3_r (bool compute_err, slc_type a, slc_type x); /* L₃^a(x) with error estimate */
+DEVICE_FUNC slc_type   slc_sf_laguerre_3   (slc_type a, slc_type x);                   /* L₃^a(x) Horner form; special cases a=−2, a=−3 */
+
+/* Elliptic integrals (gsl_sf_ellint) — mode param dropped; precision is compile-time */
+
+DEVICE_FUNC slc_result slc_sf_ellint_Kcomp_r (bool compute_err, slc_type k); /* K(k) complete elliptic 1st kind with error estimate */
+DEVICE_FUNC slc_type   slc_sf_ellint_Kcomp   (slc_type k);                   /* K(k) = RF(0, 1−k², 1); A&S 17.3.34 near k=1 */
+DEVICE_FUNC slc_result slc_sf_ellint_Ecomp_r (bool compute_err, slc_type k); /* E(k) complete elliptic 2nd kind with error estimate */
+DEVICE_FUNC slc_type   slc_sf_ellint_Ecomp   (slc_type k);                   /* E(k) = RF(0,1−k²,1) − k²/3·RD(0,1−k²,1); A&S 17.3.36 near k=1 */
+
+/* Hypergeometric functions (gsl_sf_hyperg) */
+
+DEVICE_FUNC slc_result slc_sf_hyperg_1F1_int_r (bool compute_err, slc_int_type m, slc_int_type n, slc_type x); /* M(m;n;x) with error estimate */
+DEVICE_FUNC slc_type   slc_sf_hyperg_1F1_int   (slc_int_type m, slc_int_type n, slc_type x);                   /* M(m;n;x) = Σ(m)_k xᵏ/((n)_k k!) */
+DEVICE_FUNC slc_result slc_sf_hyperg_U_int_r   (bool compute_err, slc_int_type m, slc_int_type n, slc_type x); /* U(m;n;x) with error estimate */
+DEVICE_FUNC slc_type   slc_sf_hyperg_U_int     (slc_int_type m, slc_int_type n, slc_type x);                   /* U(m;n;x) = 1/Γ(m) ∫₀^∞ e^(−xt) t^(m−1)(1+t)^(n−m−1) dt */
+
+/* Mathieu characteristic values (gsl_sf_mathieu) — section 3c */
+
+DEVICE_FUNC slc_result slc_sf_mathieu_a_r (bool compute_err, int order, slc_type q); /* aₙ(q) with error estimate */
+DEVICE_FUNC slc_type   slc_sf_mathieu_a   (int order, slc_type q);                   /* aₙ(q) even Mathieu characteristic value */
+DEVICE_FUNC slc_result slc_sf_mathieu_b_r (bool compute_err, int order, slc_type q); /* bₙ(q) with error estimate */
+DEVICE_FUNC slc_type   slc_sf_mathieu_b   (int order, slc_type q);                   /* bₙ(q) odd Mathieu characteristic value, n≥1 */
 
 
 
