@@ -2064,5 +2064,61 @@ DEVICE_FUNC slc_result slc_sf_choose_r(bool compute_err, slc_uint_type n, slc_ui
 }
 DEVICE_FUNC slc_type slc_sf_choose(slc_uint_type n, slc_uint_type m) { return slc_sf_choose_r(false, n, m).x; }
 
+/* Lanczos accumulation for complex z = zr + i·zi; same coefficients as
+ * slc_lngamma_lanczos.  GSL: lngamma_lanczos_complex (static in gamma.c) */
+DEVICE_FUNC slc_vec2_type slc_lngamma_lanczos_complex(slc_type zr, slc_type zi)
+{
+    const slc_type LogRootTwoPi = SLC_TYPE(0.9189385332046727418);
+    const slc_type c[9] = slc_type[9](
+        SLC_TYPE( 0.99999999999980993227684700473478),
+        SLC_TYPE( 676.520368121885098567009190444019),
+        SLC_TYPE(-1259.13921672240287047156078755283),
+        SLC_TYPE( 771.3234287776530788486528258894),
+        SLC_TYPE(-176.61502916214059906584551354),
+        SLC_TYPE(  12.507343278686904814458936853),
+        SLC_TYPE(  -0.13857109526572011689554707),
+        SLC_TYPE(   9.984369578019570859563e-6),
+        SLC_TYPE(   1.50563273514931155834e-7)
+    );
+
+    zr -= SLC_TYPE(1.0); /* Lanczos writes z! instead of Γ(z) */
+
+    /* Ag(z) = c[0] + Σ c[k]/(z+k), accumulated in complex arithmetic */
+    slc_type Ag_r = c[0], Ag_i = SLC_TYPE(0.0);
+    for (int k = 1; k <= 8; k++) {
+        slc_type R = zr + SLC_TYPE(k);
+        slc_type a = c[k] / (R*R + zi*zi); /* c[k]/|z+k|² */
+        Ag_r +=  a * R;
+        Ag_i -=  a * zi;
+    }
+
+    /* log(z+7.5) and log(Ag(z)) */
+    slc_vec2_type log1  = slc_sf_complex_log(false, zr + SLC_TYPE(7.5), zi);
+    slc_vec2_type logAg = slc_sf_complex_log(false, Ag_r, Ag_i);
+
+    /* ln Γ(z) = (z+0.5)·log(z+7.5) − (z+7.5) + ln√(2π) + log(Ag(z)) */
+    slc_type yr = (zr+SLC_TYPE(0.5))*log1.x - zi*log1.y - (zr+SLC_TYPE(7.5)) + LogRootTwoPi + logAg.x;
+    slc_type yi = zi*log1.x + (zr+SLC_TYPE(0.5))*log1.y - zi + logAg.y;
+    yi = slc_sf_angle_restrict_symm(false, yi);
+    return slc_vec2_type(yr, yi);
+}
+
+/* ln|Γ(zR + i·zI)| and arg(Γ(zR + i·zI)) for complex z.
+ * GSL reference: gsl/specfunc/gamma.c : gsl_sf_lngamma_complex_e
+ *
+ * zR > 0.5: direct Lanczos.
+ * zR ≤ 0.5: reflection  ln Γ(z) = ln π − ln sin(πz) − ln Γ(1−z).
+ * .x = ln|Γ(z)|, .y = arg(Γ(z)) ∈ (−π, π] */
+DEVICE_FUNC slc_vec2_type slc_sf_lngamma_complex(slc_type zR, slc_type zI)
+{
+    if (zR <= SLC_TYPE(0.5)) {
+        slc_vec2_type lanc   = slc_lngamma_lanczos_complex(SLC_TYPE(1.0) - zR, -zI);
+        slc_vec2_type lnsin  = slc_sf_complex_logsin(false, SLC_TYPE(M_PI)*zR, SLC_TYPE(M_PI)*zI);
+        slc_type yr = log(SLC_TYPE(M_PI)) - lnsin.x - lanc.x;
+        slc_type yi = slc_sf_angle_restrict_symm(false, -lnsin.y - lanc.y);
+        return slc_vec2_type(yr, yi);
+    }
+    return slc_lngamma_lanczos_complex(zR, zI);
+}
 
 #endif

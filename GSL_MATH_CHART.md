@@ -265,6 +265,7 @@ Each function exists in two forms: `double gsl_sf_X(params)` (simple, direct ret
 | `gsl_sf_gamma_inc_Q` | `double a, double x` | `double` | Q(a,x) = Γ(a,x)/Γ(a) regularized upper incomplete gamma | [specfunc/gsl_sf_gamma.h:220](reference/gsl/specfunc/gsl_sf_gamma.h) | S | |
 | `gsl_sf_gamma_inc_P` | `double a, double x` | `double` | P(a,x) = 1−Q(a,x) regularized lower | [specfunc/gsl_sf_gamma.h:232](reference/gsl/specfunc/gsl_sf_gamma.h) | S | |
 | `gsl_sf_lngamma_sgn` | `double x, double* sgn` | `double` | log\|Γ(x)\|; writes sign(Γ(x)) to *sgn | [specfunc/gsl_sf_gamma.h:58](reference/gsl/specfunc/gsl_sf_gamma.h) | S | |
+| `gsl_sf_lngamma_complex` | `double zr, double zi` | `double` | log\|Γ(zr+i·zi)\| and arg(Γ) for complex z | [specfunc/gsl_sf_gamma.h:103](reference/gsl/specfunc/gsl_sf_gamma.h) | S | |
 | `gsl_sf_bessel_Jn` | `int n, double x` | `double` | Jₙ(x) order-n cylindrical Bessel | [specfunc/gsl_sf_bessel.h:64](reference/gsl/specfunc/gsl_sf_bessel.h) | S | |
 | `gsl_sf_bessel_Yn` | `int n, double x` | `double` | Yₙ(x) | [specfunc/gsl_sf_bessel.h:98](reference/gsl/specfunc/gsl_sf_bessel.h) | S | |
 | `gsl_sf_bessel_In` | `int n, double x` | `double` | Iₙ(x) | [specfunc/gsl_sf_bessel.h:130](reference/gsl/specfunc/gsl_sf_bessel.h) | S | |
@@ -333,18 +334,18 @@ Each function exists in two forms: `double gsl_sf_X(params)` (simple, direct ret
 | `gsl_sf_ellint_RC` | `double x, double y, gsl_mode_t mode` | `double` | Carlson RC(x,y) symmetric form | [specfunc/gsl_sf_ellint.h:98](reference/gsl/specfunc/gsl_sf_ellint.h) | S | |
 | `gsl_sf_mathieu_ce` | `int order, double q, double x` | `double` | ceₙ(q,x) even angular Mathieu function | [specfunc/gsl_sf_mathieu.h:86](reference/gsl/specfunc/gsl_sf_mathieu.h) | | |
 | `gsl_sf_mathieu_se` | `int order, double q, double x` | `double` | seₙ(q,x) odd angular Mathieu function | [specfunc/gsl_sf_mathieu.h:88](reference/gsl/specfunc/gsl_sf_mathieu.h) | | |
-| `gsl_sf_hyperg_0F1` | `double c, double x` | `double` | ₀F₁(;c;x) confluent hypergeometric limit | [specfunc/gsl_sf_hyperg.h:48](reference/gsl/specfunc/gsl_sf_hyperg.h) | | |
+| `gsl_sf_hyperg_0F1` | `double c, double x` | `double` | ₀F₁(;c;x) confluent hypergeometric limit | [specfunc/gsl_sf_hyperg.h:48](reference/gsl/specfunc/gsl_sf_hyperg.h) | S | |
 | `gsl_sf_hyperg_1F1_int` | `int m, int n, double x` | `double` | M(m;n;x) Kummer M with integer parameters | [specfunc/gsl_sf_hyperg.h:57](reference/gsl/specfunc/gsl_sf_hyperg.h) | S | |
-| `gsl_sf_hyperg_1F1` | `double a, double b, double x` | `double` | ₁F₁(a;b;x) = M(a,b,x) Kummer M | [specfunc/gsl_sf_hyperg.h:66](reference/gsl/specfunc/gsl_sf_hyperg.h) | | |
-| `gsl_sf_hyperg_U_int` | `int m, int n, double x` | `double` | U(m;n;x) Tricomi U with integer parameters | [specfunc/gsl_sf_hyperg.h:75](reference/gsl/specfunc/gsl_sf_hyperg.h) | | |
-| `gsl_sf_hyperg_U` | `double a, double b, double x` | `double` | U(a,b,x) Kummer U function | [specfunc/gsl_sf_hyperg.h:92](reference/gsl/specfunc/gsl_sf_hyperg.h) | | |
-| `gsl_sf_hyperg_2F0` | `double a, double b, double x` | `double` | ₂F₀(a,b;x) asymptotic series | [specfunc/gsl_sf_hyperg.h:149](reference/gsl/specfunc/gsl_sf_hyperg.h) | | |
+| `gsl_sf_hyperg_1F1` | `double a, double b, double x` | `double` | ₁F₁(a;b;x) = M(a,b,x) Kummer M | [specfunc/gsl_sf_hyperg.h:66](reference/gsl/specfunc/gsl_sf_hyperg.h) | S | |
+| `gsl_sf_hyperg_U_int` | `int m, int n, double x` | `double` | U(m;n;x) Tricomi U with integer parameters | [specfunc/gsl_sf_hyperg.h:75](reference/gsl/specfunc/gsl_sf_hyperg.h) | S | |
+| `gsl_sf_hyperg_U` | `double a, double b, double x` | `double` | U(a,b,x) Kummer U function | [specfunc/gsl_sf_hyperg.h:92](reference/gsl/specfunc/gsl_sf_hyperg.h) | S | |
+| `gsl_sf_hyperg_2F0` | `double a, double b, double x` | `double` | ₂F₀(a,b;x) asymptotic series | [specfunc/gsl_sf_hyperg.h:149](reference/gsl/specfunc/gsl_sf_hyperg.h) | S | |
 | `gsl_sf_hydrogenicR` | `int n, int l, double Z, double r` | `double` | Rₙₗ(r) hydrogenic radial wave function | [specfunc/gsl_sf_coulomb.h:53](reference/gsl/specfunc/gsl_sf_coulomb.h) | | |
 | `gsl_sf_ellint_P` | `double phi, double k, double n, gsl_mode_t mode` | `double` | P(φ,k,n) incomplete elliptic third kind | [specfunc/gsl_sf_ellint.h:82](reference/gsl/specfunc/gsl_sf_ellint.h) | S | |
-| `gsl_sf_hyperg_2F1` | `double a, double b, double c, double x` | `double` | ₂F₁(a,b;c;x) Gauss hypergeometric, \|x\|<1 | [specfunc/gsl_sf_hyperg.h:109](reference/gsl/specfunc/gsl_sf_hyperg.h) | | |
-| `gsl_sf_hyperg_2F1_conj` | `double aR, double aI, double c, double x` | `double` | ₂F₁ with conjugate complex parameter pair | [specfunc/gsl_sf_hyperg.h:119](reference/gsl/specfunc/gsl_sf_hyperg.h) | | |
-| `gsl_sf_hyperg_2F1_renorm` | `double a, double b, double c, double x` | `double` | ₂F₁(a,b;c;x)/Γ(c) regularized | [specfunc/gsl_sf_hyperg.h:129](reference/gsl/specfunc/gsl_sf_hyperg.h) | | |
-| `gsl_sf_hyperg_2F1_conj_renorm` | `double aR, double aI, double c, double x` | `double` | ₂F₁(aR+iaI,aR−iaI;c;x)/Γ(c) conjugate-pair regularized | [specfunc/gsl_sf_hyperg.h:139](reference/gsl/specfunc/gsl_sf_hyperg.h) | | |
+| `gsl_sf_hyperg_2F1` | `double a, double b, double c, double x` | `double` | ₂F₁(a,b;c;x) Gauss hypergeometric, \|x\|<1 | [specfunc/gsl_sf_hyperg.h:109](reference/gsl/specfunc/gsl_sf_hyperg.h) | S | |
+| `gsl_sf_hyperg_2F1_conj` | `double aR, double aI, double c, double x` | `double` | ₂F₁ with conjugate complex parameter pair | [specfunc/gsl_sf_hyperg.h:119](reference/gsl/specfunc/gsl_sf_hyperg.h) | S | |
+| `gsl_sf_hyperg_2F1_renorm` | `double a, double b, double c, double x` | `double` | ₂F₁(a,b;c;x)/Γ(c) regularized | [specfunc/gsl_sf_hyperg.h:129](reference/gsl/specfunc/gsl_sf_hyperg.h) | S | |
+| `gsl_sf_hyperg_2F1_conj_renorm` | `double aR, double aI, double c, double x` | `double` | ₂F₁(aR+iaI,aR−iaI;c;x)/Γ(c) conjugate-pair regularized | [specfunc/gsl_sf_hyperg.h:139](reference/gsl/specfunc/gsl_sf_hyperg.h) | S | |
 | `gsl_sf_mathieu_Mc` | `int kind, int order, double q, double x` | `double` | Mcₙ^(kind)(q,x) radial Mathieu, kind=1,2 | [specfunc/gsl_sf_mathieu.h:99](reference/gsl/specfunc/gsl_sf_mathieu.h) | | |
 | `gsl_sf_mathieu_Ms` | `int kind, int order, double q, double x` | `double` | Msₙ^(kind)(q,x) radial Mathieu odd | [specfunc/gsl_sf_mathieu.h:102](reference/gsl/specfunc/gsl_sf_mathieu.h) | | |
 | `gsl_sf_ellint_RD` | `double x, double y, double z, gsl_mode_t mode` | `double` | Carlson RD(x,y,z) symmetric form | [specfunc/gsl_sf_ellint.h:101](reference/gsl/specfunc/gsl_sf_ellint.h) | S | |

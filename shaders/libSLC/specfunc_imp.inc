@@ -142,6 +142,7 @@
 #define FUNC_ID_SF_GAMMA_INC_Q              98
 #define FUNC_ID_SF_GAMMA_INC_P              99
 #define FUNC_ID_SF_LNGAMMA_SGN              100
+#define FUNC_ID_SF_LNGAMMA_COMPLEX          181
 #define FUNC_ID_SF_LNCHOOSE                 149
 #define FUNC_ID_SF_CHOOSE                   150
 
@@ -199,7 +200,16 @@
 #define FUNC_ID_SF_ELLINT_P                 170
 
 // Hypergeometric functions (gsl_sf_hyperg)
+#define FUNC_ID_SF_HYPERG_0F1               173
 #define FUNC_ID_SF_HYPERG_1F1_INT           171
+#define FUNC_ID_SF_HYPERG_U_INT             172
+#define FUNC_ID_SF_HYPERG_1F1               174
+#define FUNC_ID_SF_HYPERG_U                 175
+#define FUNC_ID_SF_HYPERG_2F0               176
+#define FUNC_ID_SF_HYPERG_2F1               177
+#define FUNC_ID_SF_HYPERG_2F1_CONJ          178
+#define FUNC_ID_SF_HYPERG_2F1_RENORM        179
+#define FUNC_ID_SF_HYPERG_2F1_CONJ_RENORM   180
 
 // Jacobi elliptic functions (gsl_sf_elljac)
 #define FUNC_ID_SF_ELLJAC                   160
@@ -515,6 +525,7 @@ IMPLEMENT(FLT_EXECUTE_FLT2,     slc_sf_gamma_inc)
 IMPLEMENT(FLT_EXECUTE_FLT2,     slc_sf_gamma_inc_Q)
 IMPLEMENT(FLT_EXECUTE_FLT2,     slc_sf_gamma_inc_P)
 IMPLEMENT(FVEC2_EXECUTE_FLT1,   slc_sf_lngamma_sgn)
+IMPLEMENT(FVEC2_EXECUTE_FLT2,   slc_sf_lngamma_complex)
 
 // Psi / Polygamma functions
 IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_psi)
@@ -611,7 +622,16 @@ IMPLEMENT(FLT_EXECUTE_FLT2, slc_sf_fermi_dirac_inc_0)
 IMPLEMENT(FLT_EXECUTE_FLT2, slc_sf_hydrogenicR_1)
 
 // Hypergeometric functions
+IMPLEMENT(FLT_EXECUTE_FLT2,      slc_sf_hyperg_0F1)
 IMPLEMENT(FLT_EXECUTE_INT2_FLT1, slc_sf_hyperg_1F1_int)
+IMPLEMENT(FLT_EXECUTE_INT2_FLT1, slc_sf_hyperg_U_int)
+IMPLEMENT(FLT_EXECUTE_FLT3,      slc_sf_hyperg_1F1)
+IMPLEMENT(FLT_EXECUTE_FLT3,      slc_sf_hyperg_U)
+IMPLEMENT(FLT_EXECUTE_FLT3,      slc_sf_hyperg_2F0)
+IMPLEMENT(FLT_EXECUTE_FLT4,      slc_sf_hyperg_2F1)
+IMPLEMENT(FLT_EXECUTE_FLT4,      slc_sf_hyperg_2F1_conj)
+IMPLEMENT(FLT_EXECUTE_FLT4,      slc_sf_hyperg_2F1_renorm)
+IMPLEMENT(FLT_EXECUTE_FLT4,      slc_sf_hyperg_2F1_conj_renorm)
 
 
 
@@ -753,6 +773,7 @@ void Execute(uint x) {
 		case FUNC_ID_SF_GAMMA_INC_Q:            slc_sf_gamma_inc_Q_main(x);            break;
 		case FUNC_ID_SF_GAMMA_INC_P:            slc_sf_gamma_inc_P_main(x);            break;
 		case FUNC_ID_SF_LNGAMMA_SGN:            slc_sf_lngamma_sgn_main(x);            break;
+		case FUNC_ID_SF_LNGAMMA_COMPLEX:        slc_sf_lngamma_complex_main(x);        break;
 
 		// Psi / Polygamma functions
 		case FUNC_ID_SF_PSI:                    slc_sf_psi_main(x);                    break;
@@ -850,7 +871,16 @@ void Execute(uint x) {
 		case FUNC_ID_SF_HYDROGENICR_1:          slc_sf_hydrogenicR_1_main(x);          break;
 
 		// Hypergeometric functions
+		case FUNC_ID_SF_HYPERG_0F1:             slc_sf_hyperg_0F1_main(x);             break;
 		case FUNC_ID_SF_HYPERG_1F1_INT:         slc_sf_hyperg_1F1_int_main(x);         break;
+		case FUNC_ID_SF_HYPERG_U_INT:           slc_sf_hyperg_U_int_main(x);           break;
+		case FUNC_ID_SF_HYPERG_1F1:             slc_sf_hyperg_1F1_main(x);             break;
+		case FUNC_ID_SF_HYPERG_U:               slc_sf_hyperg_U_main(x);               break;
+		case FUNC_ID_SF_HYPERG_2F0:             slc_sf_hyperg_2F0_main(x);             break;
+		case FUNC_ID_SF_HYPERG_2F1:             slc_sf_hyperg_2F1_main(x);             break;
+		case FUNC_ID_SF_HYPERG_2F1_CONJ:        slc_sf_hyperg_2F1_conj_main(x);        break;
+		case FUNC_ID_SF_HYPERG_2F1_RENORM:      slc_sf_hyperg_2F1_renorm_main(x);      break;
+		case FUNC_ID_SF_HYPERG_2F1_CONJ_RENORM: slc_sf_hyperg_2F1_conj_renorm_main(x); break;
 
 		default: break;
 	}

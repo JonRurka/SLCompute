@@ -285,8 +285,9 @@ DEVICE_FUNC slc_type   slc_sf_lndoublefact   (slc_uint_type n);                 
 
 /* Gamma — two-input (gsl_sf_gamma) — section 3c */
 
-slc_vec2_result slc_sf_lngamma_sgn_r (bool compute_err, slc_type x); /* .val.x = ln|Γ(x)|, .val.y = sign(Γ(x)), .err.x = err on lngamma */
-slc_vec2_type   slc_sf_lngamma_sgn   (slc_type x);                  /* .x = ln|Γ(x)|, .y = sign(Γ(x)) */
+slc_vec2_result slc_sf_lngamma_sgn_r     (bool compute_err, slc_type x); /* .val.x = ln|Γ(x)|, .val.y = sign(Γ(x)), .err.x = err on lngamma */
+slc_vec2_type   slc_sf_lngamma_sgn       (slc_type x);                  /* .x = ln|Γ(x)|, .y = sign(Γ(x)) */
+DEVICE_FUNC slc_vec2_type slc_sf_lngamma_complex (slc_type zR, slc_type zI); /* .x = ln|Γ(zR+i·zI)|, .y = arg(Γ(zR+i·zI)) */
 DEVICE_FUNC slc_result slc_sf_lnbeta_r      (bool compute_err, slc_type a, slc_type b); /* log B(a,b) */
 DEVICE_FUNC slc_type   slc_sf_lnbeta        (slc_type a, slc_type b);
 DEVICE_FUNC slc_result slc_sf_beta_r        (bool compute_err, slc_type a, slc_type b); /* B(a,b) = Γ(a)Γ(b)/Γ(a+b) */
