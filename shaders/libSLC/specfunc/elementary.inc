@@ -40,4 +40,14 @@ DEVICE_FUNC slc_result slc_sf_multiply_r(bool compute_err, slc_type x, slc_type 
 
 DEVICE_FUNC slc_type slc_sf_multiply(slc_type x, slc_type y) { return slc_sf_multiply_r(false, x, y).x; }
 
+/* slc_sf_multiply_err_r: (x±dx)·(y±dy) with first-order error propagation.
+ * GSL port: elementary.c:68 (gsl_sf_multiply_err_e). */
+DEVICE_FUNC slc_result slc_sf_multiply_err_r(bool compute_err, slc_type x, slc_type dx, slc_type y, slc_type dy)
+{
+    slc_result r = slc_sf_multiply_r(compute_err, x, y);
+    r.y += FABS(dx*y) + FABS(dy*x);
+    return r;
+}
+DEVICE_FUNC slc_type slc_sf_multiply_err(slc_type x, slc_type dx, slc_type y, slc_type dy) { return slc_sf_multiply_err_r(false, x, dx, y, dy).x; }
+
 #endif

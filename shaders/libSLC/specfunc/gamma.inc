@@ -1999,4 +1999,70 @@ DEVICE_FUNC slc_result slc_sf_gamma_inc_P_r(bool compute_err, slc_type a, slc_ty
 DEVICE_FUNC slc_type slc_sf_gamma_inc_P(slc_type a, slc_type x) { return slc_sf_gamma_inc_P_r(false, a, x).x; }
 
 
+/* ---- binomial coefficients ---- */
+
+#ifndef SLC_SF_LNCHOOSE_USE_GPU_IMPL
+#define SLC_SF_LNCHOOSE_USE_GPU_IMPL false
+#endif
+
+#ifndef SLC_SF_CHOOSE_USE_GPU_IMPL
+#define SLC_SF_CHOOSE_USE_GPU_IMPL false
+#endif
+
+DEVICE_FUNC slc_result slc_sf_lnchoose_r(bool compute_err, slc_uint_type n, slc_uint_type m)
+{
+    if (m > n)
+        return SLC_RESULT(SLC_TYPE(SLC_NAN), SLC_TYPE(0.0));
+    if (m == n || m == UINT(0))
+        return SLC_RESULT(SLC_TYPE(0.0), SLC_TYPE(0.0));
+    /* use smaller half to reduce lnfact argument */
+    if (m * UINT(2) > n) m = n - m;
+    slc_result nf   = slc_sf_lnfact_r(compute_err, n);
+    slc_result mf   = slc_sf_lnfact_r(compute_err, m);
+    slc_result nmmf = slc_sf_lnfact_r(compute_err, n - m);
+    slc_type val = nf.x - mf.x - nmmf.x;
+    slc_type err = nf.y + mf.y + nmmf.y
+                   + SLC_TYPE(2.0) * SLC_TYPE(SLC_EPSILON) * FABS(val);
+    return SLC_RESULT(val, compute_err ? err : SLC_TYPE(0.0));
+}
+DEVICE_FUNC slc_type slc_sf_lnchoose(slc_uint_type n, slc_uint_type m) { return slc_sf_lnchoose_r(false, n, m).x; }
+
+DEVICE_FUNC slc_result slc_sf_choose_r(bool compute_err, slc_uint_type n, slc_uint_type m)
+{
+    if (m > n)
+        return SLC_RESULT(SLC_TYPE(SLC_NAN), SLC_TYPE(0.0));
+    if (m == n || m == UINT(0))
+        return SLC_RESULT(SLC_TYPE(1.0), SLC_TYPE(0.0));
+    if (n <= UINT(SLC_SF_FACT_NMAX)) {
+        slc_type val = (slc_sf_fact_r(false, n).x / slc_sf_fact_r(false, m).x)
+                       / slc_sf_fact_r(false, n - m).x;
+        slc_type err = compute_err ? SLC_TYPE(6.0) * SLC_TYPE(SLC_EPSILON) * FABS(val) : SLC_TYPE(0.0);
+        return SLC_RESULT(val, err);
+    }
+    /* use larger half so the product loop runs at most n-m steps */
+    if (m * UINT(2) < n) m = n - m;
+    if (n - m < UINT(64)) {
+        slc_type prod = SLC_TYPE(1.0);
+        for (slc_uint_type k = n; k >= m + UINT(1); k--) {
+            slc_type tk = slc_type(k) / slc_type(k - m);
+            if (tk > SLC_TYPE(SLC_MAX) / prod)
+                return SLC_RESULT(SLC_TYPE(SLC_NAN), SLC_TYPE(0.0)); /* overflow */
+            prod *= tk;
+        }
+        slc_type err = compute_err
+                       ? SLC_TYPE(2.0) * SLC_TYPE(SLC_EPSILON) * prod * FABS(slc_type(n - m))
+                       : SLC_TYPE(0.0);
+        return SLC_RESULT(prod, err);
+    }
+    /* large n: exp(ln C(n,m)) — inline gsl_sf_exp_err_e */
+    slc_result lc  = slc_sf_lnchoose_r(compute_err, n, m);
+    slc_type   val = exp(lc.x);
+    slc_type   err = compute_err
+                     ? val * lc.y + SLC_TYPE(2.0) * SLC_TYPE(SLC_EPSILON) * FABS(val)
+                     : SLC_TYPE(0.0);
+    return SLC_RESULT(val, err);
+}
+DEVICE_FUNC slc_type slc_sf_choose(slc_uint_type n, slc_uint_type m) { return slc_sf_choose_r(false, n, m).x; }
+
+
 #endif

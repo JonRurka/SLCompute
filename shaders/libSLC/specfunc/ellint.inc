@@ -302,6 +302,337 @@ DEVICE_FUNC slc_type slc_sf_ellint_Ecomp(slc_type k)
     return slc_sf_ellint_Ecomp_r(false, k).x;
 }
 
+/* slc_sf_ellint_RC_r -- Carlson RC(x,y) = RF(x,y,y) degenerate symmetric form.
+ * GSL port: ellint.c:74 (gsl_sf_ellint_RC_e).
+ *
+ * Preconditions: x ≥ 0, y ≥ 0, x+y ≥ 5·SLC_MIN, max(x,y) < 0.2·SLC_MAX
+ *
+ * Algorithm: single-variable duplication on s = (y+mu)/mu − 2
+ *   mu = (x + 2y) / 3
+ *   iterate: lambda = 2√x·√y + y; x,y ← (·+lambda)/4; until |sn| < errtol
+ *   s = sn²·(0.3 + sn·(1/7 + sn·(0.375 + sn·9/22)))
+ *   val = (1+s)/√mu,  err = ε·|val| */
+DEVICE_FUNC slc_result slc_sf_ellint_RC_r(bool compute_err, slc_type x, slc_type y)
+{
+    const slc_type lolim = SLC_TYPE(5.0) * SLC_TYPE(SLC_MIN);
+    const slc_type uplim = SLC_TYPE(0.2) * SLC_TYPE(SLC_MAX);
+
+    if (x < SLC_TYPE(0.0) || y < SLC_TYPE(0.0) || x + y < lolim)
+        return SLC_RESULT(SLC_TYPE(SLC_NAN), SLC_TYPE(0.0));
+    if (max(x, y) >= uplim)
+        return SLC_RESULT(SLC_TYPE(SLC_NAN), SLC_TYPE(0.0));
+
+    const slc_type c1 = SLC_TYPE(1.0 /  7.0);
+    const slc_type c2 = SLC_TYPE(9.0 / 22.0);
+
+    slc_type xn = x, yn = y;
+    slc_type mu = SLC_TYPE(0.0), sn = SLC_TYPE(0.0);
+    bool converged = false;
+
+    for (int n = 0; n < 10000; n++) {
+        mu = (xn + yn + yn) / SLC_TYPE(3.0);
+        sn = (yn + mu) / mu - SLC_TYPE(2.0);
+        if (FABS(sn) < SLC_ELLINT_ERRTOL) { converged = true; break; }
+        slc_type lamda = SLC_TYPE(2.0) * sqrt(xn) * sqrt(yn) + yn;
+        xn = (xn + lamda) * SLC_TYPE(0.25);
+        yn = (yn + lamda) * SLC_TYPE(0.25);
+    }
+
+    if (!converged)
+        return SLC_RESULT(SLC_TYPE(SLC_NAN), SLC_TYPE(0.0));
+
+    slc_type s   = sn * sn * (SLC_TYPE(0.3) + sn * (c1 + sn * (SLC_TYPE(0.375) + sn * c2)));
+    slc_type val = (SLC_TYPE(1.0) + s) / sqrt(mu);
+    slc_type err = compute_err ? SLC_TYPE(SLC_EPSILON) * FABS(val) : SLC_TYPE(0.0);
+    return SLC_RESULT(val, err);
+}
+DEVICE_FUNC slc_type slc_sf_ellint_RC(slc_type x, slc_type y) { return slc_sf_ellint_RC_r(false, x, y).x; }
+
+/* slc_sf_ellint_RJ_r -- Carlson RJ(x,y,z,p) fourth symmetric form.
+ * GSL port: ellint.c:242 (gsl_sf_ellint_RJ_e).
+ *
+ * Preconditions: x,y,z ≥ 0; x+y, x+z, y+z ≥ lolim; p ≥ lolim;
+ *                max(x,y,z,p) < uplim
+ *   lolim = (5·SLC_MIN)^(1/3),  uplim = 0.3·(0.2·SLC_MAX)^(1/3)
+ *
+ * Per-iteration: lambda = √x(√y+√z)+√y√z;
+ *   alfa = (p(√x+√y+√z) + √x√y√z)²,  beta = p(p+lambda)²
+ *   sigma += power4 · RC(alfa, beta);  x,y,z,p ← (·+lambda)/4
+ *
+ * Final polynomial (c1=3/14, c2=1/3, c3=3/22, c4=3/26):
+ *   mu = (x+y+z+2p)/5;  deviations (mu−·)/mu
+ *   ea = xd(yd+zd)+yd·zd;  eb = xd·yd·zd;  ec = pd²
+ *   e2 = ea−3ec;  e3 = eb+2pd(ea−ec)
+ *   s1 = 1+e2(−c1+¾c3·e2−3/2·c4·e3)
+ *   s2 = eb(½c2+pd(−2c3+pd·c4))
+ *   s3 = pd·ea(c2−pd·c3) − c2·pd·ec
+ *   val = 3sigma + power4(s1+s2+s3)/(mu√mu) */
+DEVICE_FUNC slc_result slc_sf_ellint_RJ_r(bool compute_err, slc_type x, slc_type y, slc_type z, slc_type p)
+{
+    const slc_type lolim = pow(SLC_TYPE(5.0) * SLC_TYPE(SLC_MIN), SLC_TYPE(1.0/3.0));
+    const slc_type uplim = SLC_TYPE(0.3) * pow(SLC_TYPE(0.2) * SLC_TYPE(SLC_MAX), SLC_TYPE(1.0/3.0));
+
+    if (x < SLC_TYPE(0.0) || y < SLC_TYPE(0.0) || z < SLC_TYPE(0.0))
+        return SLC_RESULT(SLC_TYPE(SLC_NAN), SLC_TYPE(0.0));
+    if (x+y < lolim || x+z < lolim || y+z < lolim || p < lolim)
+        return SLC_RESULT(SLC_TYPE(SLC_NAN), SLC_TYPE(0.0));
+    if (max(x, max(y, max(z, p))) >= uplim)
+        return SLC_RESULT(SLC_TYPE(SLC_NAN), SLC_TYPE(0.0));
+
+    const slc_type c1 = SLC_TYPE(3.0 / 14.0);
+    const slc_type c2 = SLC_TYPE(1.0 /  3.0);
+    const slc_type c3 = SLC_TYPE(3.0 / 22.0);
+    const slc_type c4 = SLC_TYPE(3.0 / 26.0);
+
+    slc_type xn = x, yn = y, zn = z, pn = p;
+    slc_type sigma  = SLC_TYPE(0.0);
+    slc_type power4 = SLC_TYPE(1.0);
+    slc_type mu     = SLC_TYPE(0.0);
+    slc_type xndev  = SLC_TYPE(0.0), yndev = SLC_TYPE(0.0);
+    slc_type zndev  = SLC_TYPE(0.0), pndev = SLC_TYPE(0.0);
+    bool converged = false;
+
+    for (int n = 0; n < 10000; n++) {
+        mu    = (xn + yn + zn + pn + pn) * SLC_TYPE(0.2);
+        xndev = (mu - xn) / mu;
+        yndev = (mu - yn) / mu;
+        zndev = (mu - zn) / mu;
+        pndev = (mu - pn) / mu;
+        if (max(FABS(xndev), max(FABS(yndev), max(FABS(zndev), FABS(pndev)))) < SLC_ELLINT_ERRTOL) {
+            converged = true;
+            break;
+        }
+        slc_type xnroot = sqrt(xn);
+        slc_type ynroot = sqrt(yn);
+        slc_type znroot = sqrt(zn);
+        slc_type lamda  = xnroot * (ynroot + znroot) + ynroot * znroot;
+        slc_type alfa   = pn * (xnroot + ynroot + znroot) + xnroot * ynroot * znroot;
+        alfa = alfa * alfa;
+        slc_type beta   = pn * (pn + lamda) * (pn + lamda);
+        slc_result rc   = slc_sf_ellint_RC_r(compute_err, alfa, beta);
+        if (rc.x != rc.x) /* RC domain error — propagate NaN */
+            return SLC_RESULT(SLC_TYPE(SLC_NAN), SLC_TYPE(0.0));
+        sigma  += power4 * rc.x;
+        power4 *= SLC_TYPE(0.25);
+        xn = (xn + lamda) * SLC_TYPE(0.25);
+        yn = (yn + lamda) * SLC_TYPE(0.25);
+        zn = (zn + lamda) * SLC_TYPE(0.25);
+        pn = (pn + lamda) * SLC_TYPE(0.25);
+    }
+
+    if (!converged)
+        return SLC_RESULT(SLC_TYPE(SLC_NAN), SLC_TYPE(0.0));
+
+    slc_type ea  = xndev * (yndev + zndev) + yndev * zndev;
+    slc_type eb  = xndev * yndev * zndev;
+    slc_type ec  = pndev * pndev;
+    slc_type e2  = ea - SLC_TYPE(3.0) * ec;
+    slc_type e3  = eb + SLC_TYPE(2.0) * pndev * (ea - ec);
+    slc_type s1  = SLC_TYPE(1.0) + e2 * (-c1 + SLC_TYPE(0.75)*c3*e2 - SLC_TYPE(1.5)*c4*e3);
+    slc_type s2  = eb * (SLC_TYPE(0.5)*c2 + pndev * (-c3 - c3 + pndev * c4));
+    slc_type s3  = pndev * ea * (c2 - pndev * c3) - c2 * pndev * ec;
+    slc_type val = SLC_TYPE(3.0)*sigma + power4*(s1 + s2 + s3) / (mu * sqrt(mu));
+    slc_type err = compute_err ? SLC_TYPE(SLC_EPSILON) * FABS(val) : SLC_TYPE(0.0);
+    return SLC_RESULT(val, err);
+}
+DEVICE_FUNC slc_type slc_sf_ellint_RJ(slc_type x, slc_type y, slc_type z, slc_type p) { return slc_sf_ellint_RJ_r(false, x, y, z, p).x; }
+
+/* slc_sf_ellint_Dcomp_r -- D(π/2,k) = RD(0,1−k²,1)/3.
+ * GSL port: ellint.c:485 (gsl_sf_ellint_Dcomp_e). [Carlson 1979 (4.3)]
+ * Domain: |k| < 1. */
+DEVICE_FUNC slc_result slc_sf_ellint_Dcomp_r(bool compute_err, slc_type k)
+{
+    if (FABS(k) >= SLC_TYPE(1.0))
+        return SLC_RESULT(SLC_TYPE(SLC_NAN), SLC_TYPE(0.0));
+    slc_type kc2 = SLC_TYPE(1.0) - k*k;
+    slc_result rd = slc_sf_ellint_RD_r(compute_err, SLC_TYPE(0.0), kc2, SLC_TYPE(1.0));
+    return SLC_RESULT(rd.x / SLC_TYPE(3.0), rd.y / SLC_TYPE(3.0));
+}
+DEVICE_FUNC slc_type slc_sf_ellint_Dcomp(slc_type k) { return slc_sf_ellint_Dcomp_r(false, k).x; }
+
+/* slc_sf_ellint_Pcomp_r -- Π(n,k) = RF(0,1−k²,1) − n/3·RJ(0,1−k²,1,1+n).
+ * GSL port: ellint.c:569 (gsl_sf_ellint_Pcomp_e).
+ * Domain: |k| < 1; n > −1 (so that p = 1+n > 0 satisfies RJ lolim). */
+DEVICE_FUNC slc_result slc_sf_ellint_Pcomp_r(bool compute_err, slc_type k, slc_type n)
+{
+    if (FABS(k) >= SLC_TYPE(1.0))
+        return SLC_RESULT(SLC_TYPE(SLC_NAN), SLC_TYPE(0.0));
+    slc_type kc2 = SLC_TYPE(1.0) - k*k;
+    slc_result rf = slc_sf_ellint_RF_r(compute_err, SLC_TYPE(0.0), kc2, SLC_TYPE(1.0));
+    slc_result rj = slc_sf_ellint_RJ_r(compute_err, SLC_TYPE(0.0), kc2, SLC_TYPE(1.0), SLC_TYPE(1.0) + n);
+    if (rf.x != rf.x || rj.x != rj.x)
+        return SLC_RESULT(SLC_TYPE(SLC_NAN), SLC_TYPE(0.0));
+    slc_type val = rf.x - (n / SLC_TYPE(3.0)) * rj.x;
+    slc_type err = compute_err ? rf.y + FABS(n / SLC_TYPE(3.0)) * rj.y : SLC_TYPE(0.0);
+    return SLC_RESULT(val, err);
+}
+DEVICE_FUNC slc_type slc_sf_ellint_Pcomp(slc_type k, slc_type n) { return slc_sf_ellint_Pcomp_r(false, k, n).x; }
+
+/* slc_sf_ellint_F_r -- F(φ,k) incomplete elliptic integral of the first kind.
+ * GSL port: ellint.c:329 (gsl_sf_ellint_F_e). [Carlson (4.1)]
+ *
+ * Period-reduce φ to [-π/2, π/2): nc = floor(φ/π + ½), phi_red = φ − nc·π
+ *   x = cos²(phi_red),  y = 1 − k²·sin²(phi_red)
+ *   val = sin(phi_red)·RF(x, y, 1) + 2·nc·Kcomp(k)
+ *   err = |sin|·RF.err + 2|nc|·Kcomp.err + ε|val|
+ * Domain: |k| ≤ 1, y ≥ 0. */
+DEVICE_FUNC slc_result slc_sf_ellint_F_r(bool compute_err, slc_type phi, slc_type k)
+{
+    if (FABS(k) > SLC_TYPE(1.0))
+        return SLC_RESULT(SLC_TYPE(SLC_NAN), SLC_TYPE(0.0));
+    INT nc         = INT(floor(phi / SLC_TYPE(M_PI) + SLC_TYPE(0.5)));
+    slc_type phi_r = phi - FLOAT(nc) * SLC_TYPE(M_PI);
+    slc_type sp    = sin(phi_r);
+    slc_type sp2   = sp * sp;
+    slc_type cp2   = SLC_TYPE(1.0) - sp2;
+    slc_type y     = SLC_TYPE(1.0) - k*k * sp2;
+    if (y < SLC_TYPE(0.0))
+        return SLC_RESULT(SLC_TYPE(SLC_NAN), SLC_TYPE(0.0));
+    slc_result rf  = slc_sf_ellint_RF_r(compute_err, cp2, y, SLC_TYPE(1.0));
+    if (rf.x != rf.x)
+        return SLC_RESULT(SLC_TYPE(SLC_NAN), SLC_TYPE(0.0));
+    slc_type val, err;
+    if (nc == 0) {
+        val = sp * rf.x;
+        err = compute_err ? FABS(sp) * rf.y + SLC_TYPE(SLC_EPSILON) * FABS(val) : SLC_TYPE(0.0);
+    } else {
+        slc_result kc = slc_sf_ellint_Kcomp_r(compute_err, k);
+        val = sp * rf.x + SLC_TYPE(2.0) * FLOAT(nc) * kc.x;
+        err = compute_err ? FABS(sp) * rf.y + SLC_TYPE(2.0) * FABS(FLOAT(nc)) * kc.y
+                            + SLC_TYPE(SLC_EPSILON) * FABS(val) : SLC_TYPE(0.0);
+    }
+    return SLC_RESULT(val, err);
+}
+DEVICE_FUNC slc_type slc_sf_ellint_F(slc_type phi, slc_type k) { return slc_sf_ellint_F_r(false, phi, k).x; }
+
+/* slc_sf_ellint_E_r -- E(φ,k) incomplete elliptic integral of the second kind.
+ * GSL port: ellint.c:362 (gsl_sf_ellint_E_e). [Carlson (4.2)]
+ *
+ * Period-reduce φ identically to F.  Let sp=sin(phi_red), sp2=sp², cp2=1-sp2,
+ * y=1-k²sp2.  Then:
+ *   core = sp · (RF(cp2,y,1) − k²·sp2/3 · RD(cp2,y,1))
+ *   val  = core + 2·nc·Ecomp(k)
+ *   err  = |sp|·(RF.err + k²·sp2/3·RD.err) + 2|nc|·Ecomp.err + ε|val|
+ * Domain: |k| ≤ 1, y ≥ 0. */
+DEVICE_FUNC slc_result slc_sf_ellint_E_r(bool compute_err, slc_type phi, slc_type k)
+{
+    if (FABS(k) > SLC_TYPE(1.0))
+        return SLC_RESULT(SLC_TYPE(SLC_NAN), SLC_TYPE(0.0));
+    INT nc         = INT(floor(phi / SLC_TYPE(M_PI) + SLC_TYPE(0.5)));
+    slc_type phi_r = phi - FLOAT(nc) * SLC_TYPE(M_PI);
+    slc_type sp    = sin(phi_r);
+    slc_type sp2   = sp * sp;
+    slc_type cp2   = SLC_TYPE(1.0) - sp2;
+    slc_type y     = SLC_TYPE(1.0) - k*k * sp2;
+    if (y < SLC_TYPE(0.0))
+        return SLC_RESULT(SLC_TYPE(SLC_NAN), SLC_TYPE(0.0));
+    slc_result rf = slc_sf_ellint_RF_r(compute_err, cp2, y, SLC_TYPE(1.0));
+    slc_result rd = slc_sf_ellint_RD_r(compute_err, cp2, y, SLC_TYPE(1.0));
+    if (rf.x != rf.x || rd.x != rd.x)
+        return SLC_RESULT(SLC_TYPE(SLC_NAN), SLC_TYPE(0.0));
+    slc_type k2sp2o3 = k*k * sp2 / SLC_TYPE(3.0);
+    slc_type core    = sp * (rf.x - k2sp2o3 * rd.x);
+    slc_type val, err;
+    if (nc == 0) {
+        val = core;
+        err = compute_err ? FABS(sp) * (rf.y + k2sp2o3 * rd.y)
+                            + SLC_TYPE(SLC_EPSILON) * FABS(val) : SLC_TYPE(0.0);
+    } else {
+        slc_result ec = slc_sf_ellint_Ecomp_r(compute_err, k);
+        val = core + SLC_TYPE(2.0) * FLOAT(nc) * ec.x;
+        err = compute_err ? FABS(sp) * (rf.y + k2sp2o3 * rd.y)
+                            + SLC_TYPE(2.0) * FABS(FLOAT(nc)) * ec.y
+                            + SLC_TYPE(SLC_EPSILON) * FABS(val) : SLC_TYPE(0.0);
+    }
+    return SLC_RESULT(val, err);
+}
+DEVICE_FUNC slc_type slc_sf_ellint_E(slc_type phi, slc_type k) { return slc_sf_ellint_E_r(false, phi, k).x; }
+
+/* slc_sf_ellint_D_r -- D(φ,k) = sin³(φ)/3 · RD(cos²φ, 1−k²sin²φ, 1).
+ * GSL port: ellint.c:452 (gsl_sf_ellint_D_e). [Carlson (4.4)]
+ *
+ * Period-reduce φ identically to F/E.  Let sp=sin(phi_red), sp2=sp², cp2=1−sp2,
+ * y=1−k²sp2.  Then:
+ *   core = sp·sp2/3 · RD(cp2, y, 1)
+ *   val  = core + 2·nc·Dcomp(k)
+ *   err  = |sp·sp2|/3·RD.err + 2|nc|·Dcomp.err + ε|val|
+ * Domain: |k| ≤ 1, y ≥ 0. */
+DEVICE_FUNC slc_result slc_sf_ellint_D_r(bool compute_err, slc_type phi, slc_type k)
+{
+    if (FABS(k) > SLC_TYPE(1.0))
+        return SLC_RESULT(SLC_TYPE(SLC_NAN), SLC_TYPE(0.0));
+    INT nc         = INT(floor(phi / SLC_TYPE(M_PI) + SLC_TYPE(0.5)));
+    slc_type phi_r = phi - FLOAT(nc) * SLC_TYPE(M_PI);
+    slc_type sp    = sin(phi_r);
+    slc_type sp2   = sp * sp;
+    slc_type cp2   = SLC_TYPE(1.0) - sp2;
+    slc_type y     = SLC_TYPE(1.0) - k*k * sp2;
+    if (y < SLC_TYPE(0.0))
+        return SLC_RESULT(SLC_TYPE(SLC_NAN), SLC_TYPE(0.0));
+    slc_result rd  = slc_sf_ellint_RD_r(compute_err, cp2, y, SLC_TYPE(1.0));
+    if (rd.x != rd.x)
+        return SLC_RESULT(SLC_TYPE(SLC_NAN), SLC_TYPE(0.0));
+    slc_type core  = sp * sp2 * rd.x / SLC_TYPE(3.0);
+    slc_type val, err;
+    if (nc == 0) {
+        val = core;
+        err = compute_err ? FABS(sp * sp2) * rd.y / SLC_TYPE(3.0)
+                            + SLC_TYPE(SLC_EPSILON) * FABS(val) : SLC_TYPE(0.0);
+    } else {
+        slc_result dc = slc_sf_ellint_Dcomp_r(compute_err, k);
+        val = core + SLC_TYPE(2.0) * FLOAT(nc) * dc.x;
+        err = compute_err ? FABS(sp * sp2) * rd.y / SLC_TYPE(3.0)
+                            + SLC_TYPE(2.0) * FABS(FLOAT(nc)) * dc.y
+                            + SLC_TYPE(SLC_EPSILON) * FABS(val) : SLC_TYPE(0.0);
+    }
+    return SLC_RESULT(val, err);
+}
+DEVICE_FUNC slc_type slc_sf_ellint_D(slc_type phi, slc_type k) { return slc_sf_ellint_D_r(false, phi, k).x; }
+
+/* slc_sf_ellint_P_r -- Π(φ,k,n) incomplete elliptic integral of the third kind.
+ * GSL port: ellint.c:411 (gsl_sf_ellint_P_e). [Carlson (4.3)]
+ *
+ * Period-reduce φ identically to F/E/D.  Let sp=sin(phi_red), sp2=sp², cp2=1−sp2,
+ * y=1−k²sp2, p=1+n·sp2.
+ *   core = sp·(RF(cp2,y,1) − n·sp2/3·RJ(cp2,y,1,p))
+ *   val  = core + 2·nc·Pcomp(k,−n)   [note: Pcomp takes negated n for periodicity]
+ *   err  = |sp|·(RF.err + |n·sp2|/3·RJ.err) + 2|nc|·Pcomp.err + ε|val|
+ * Domain: |k| ≤ 1, y ≥ 0, p ≠ 0 (RJ propagates NaN if p ≤ lolim). */
+DEVICE_FUNC slc_result slc_sf_ellint_P_r(bool compute_err, slc_type phi, slc_type k, slc_type n)
+{
+    if (FABS(k) > SLC_TYPE(1.0))
+        return SLC_RESULT(SLC_TYPE(SLC_NAN), SLC_TYPE(0.0));
+    INT nc         = INT(floor(phi / SLC_TYPE(M_PI) + SLC_TYPE(0.5)));
+    slc_type phi_r = phi - FLOAT(nc) * SLC_TYPE(M_PI);
+    slc_type sp    = sin(phi_r);
+    slc_type sp2   = sp * sp;
+    slc_type cp2   = SLC_TYPE(1.0) - sp2;
+    slc_type y     = SLC_TYPE(1.0) - k*k * sp2;
+    slc_type p     = SLC_TYPE(1.0) + n * sp2;
+    if (y < SLC_TYPE(0.0) || p == SLC_TYPE(0.0))
+        return SLC_RESULT(SLC_TYPE(SLC_NAN), SLC_TYPE(0.0));
+    slc_result rf  = slc_sf_ellint_RF_r(compute_err, cp2, y, SLC_TYPE(1.0));
+    slc_result rj  = slc_sf_ellint_RJ_r(compute_err, cp2, y, SLC_TYPE(1.0), p);
+    if (rf.x != rf.x || rj.x != rj.x)
+        return SLC_RESULT(SLC_TYPE(SLC_NAN), SLC_TYPE(0.0));
+    slc_type nsp2o3 = n * sp2 / SLC_TYPE(3.0);
+    slc_type core   = sp * (rf.x - nsp2o3 * rj.x);
+    slc_type val, err;
+    if (nc == 0) {
+        val = core;
+        err = compute_err ? FABS(sp) * (rf.y + FABS(nsp2o3) * rj.y)
+                            + SLC_TYPE(SLC_EPSILON) * FABS(val) : SLC_TYPE(0.0);
+    } else {
+        slc_result pc = slc_sf_ellint_Pcomp_r(compute_err, k, -n); /* negated n for periodicity */
+        val = core + SLC_TYPE(2.0) * FLOAT(nc) * pc.x;
+        err = compute_err ? FABS(sp) * (rf.y + FABS(nsp2o3) * rj.y)
+                            + SLC_TYPE(2.0) * FABS(FLOAT(nc)) * pc.y
+                            + SLC_TYPE(SLC_EPSILON) * FABS(val) : SLC_TYPE(0.0);
+    }
+    return SLC_RESULT(val, err);
+}
+DEVICE_FUNC slc_type slc_sf_ellint_P(slc_type phi, slc_type k, slc_type n) { return slc_sf_ellint_P_r(false, phi, k, n).x; }
+
 #undef SLC_ELLINT_ERRTOL
 
 #endif

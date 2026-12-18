@@ -18,6 +18,11 @@
 #define FUNC_ID_SF_LNCOSH                   5
 #define FUNC_ID_SF_ANGLE_RESTRICT_SYMM      6
 #define FUNC_ID_SF_ANGLE_RESTRICT_POS       7
+#define FUNC_ID_SF_POLAR_TO_RECT            152
+#define FUNC_ID_SF_RECT_TO_POLAR            153
+#define FUNC_ID_SF_COMPLEX_SIN              154
+#define FUNC_ID_SF_COMPLEX_COS              155
+#define FUNC_ID_SF_COMPLEX_LOGSIN           156
 
 // Exact sin/cos at multiples of π (gsl_sf_sincos_pi)
 #define FUNC_ID_SF_SIN_PI                   71
@@ -31,6 +36,7 @@
 
 // Dilogarithm (gsl_sf_dilog)
 #define FUNC_ID_SF_DILOG                    75
+#define FUNC_ID_SF_COMPLEX_DILOG            157
 
 // Lambert W functions (gsl_sf_lambert)
 #define FUNC_ID_SF_LAMBERT_W0               76
@@ -53,6 +59,7 @@
 #define FUNC_ID_SF_LOG_ABS                  13
 #define FUNC_ID_SF_LOG_1PLUSX               14
 #define FUNC_ID_SF_LOG_1PLUSX_MX            15
+#define FUNC_ID_SF_COMPLEX_LOG              158
 
 // Error functions (gsl_sf_erf)
 #define FUNC_ID_SF_ERFC                     16
@@ -135,6 +142,8 @@
 #define FUNC_ID_SF_GAMMA_INC_Q              98
 #define FUNC_ID_SF_GAMMA_INC_P              99
 #define FUNC_ID_SF_LNGAMMA_SGN              100
+#define FUNC_ID_SF_LNCHOOSE                 149
+#define FUNC_ID_SF_CHOOSE                   150
 
 // Psi / Polygamma functions (gsl_sf_psi)
 #define FUNC_ID_SF_PSI                      60
@@ -175,13 +184,34 @@
 #define FUNC_ID_SF_LAGUERRE_2               143
 #define FUNC_ID_SF_LAGUERRE_3               144
 
-// Elliptic integrals (gsl_sf_ellint) — RF/RD are internal helpers, not yet dispatched
+// Elliptic integrals (gsl_sf_ellint)
 #define FUNC_ID_SF_ELLINT_KCOMP             145
 #define FUNC_ID_SF_ELLINT_ECOMP             146
+#define FUNC_ID_SF_ELLINT_RC                161
+#define FUNC_ID_SF_ELLINT_RJ                162
+#define FUNC_ID_SF_ELLINT_RF                163
+#define FUNC_ID_SF_ELLINT_RD                164
+#define FUNC_ID_SF_ELLINT_DCOMP             165
+#define FUNC_ID_SF_ELLINT_PCOMP             166
+#define FUNC_ID_SF_ELLINT_F                 167
+#define FUNC_ID_SF_ELLINT_E                 168
+#define FUNC_ID_SF_ELLINT_D                 169
+#define FUNC_ID_SF_ELLINT_P                 170
+
+// Hypergeometric functions (gsl_sf_hyperg)
+#define FUNC_ID_SF_HYPERG_1F1_INT           171
+
+// Jacobi elliptic functions (gsl_sf_elljac)
+#define FUNC_ID_SF_ELLJAC                   160
+
+// Mathieu characteristic values (gsl_sf_mathieu)
+#define FUNC_ID_SF_MATHIEU_A                147
+#define FUNC_ID_SF_MATHIEU_B                148
 
 // Elementary functions (gsl_sf_elementary)
 #define FUNC_ID_SF_MULTIPLY                 132
 #define FUNC_ID_SF_POW_INT                  133
+#define FUNC_ID_SF_MULTIPLY_ERR             159
 
 // Exponential integral functions (gsl_sf_expint)
 #define FUNC_ID_SF_EXPINT_E1                120
@@ -210,6 +240,9 @@
 #define FUNC_ID_SF_FERMI_DIRAC_INT          137
 #define FUNC_ID_SF_FERMI_DIRAC_INC_0        138
 
+// Coulomb functions (gsl_sf_coulomb)
+#define FUNC_ID_SF_HYDROGENICR_1            151
+
 
 
 
@@ -226,6 +259,14 @@
     write_res_float(idx,             \
         func(                        \
             UINT(Get_Float(1, idx))  \
+            )                        \
+        );
+
+#define FLT_EXECUTE_UINT2(func, idx)\
+    write_res_float(idx,             \
+        func(                        \
+            UINT(Get_Float(1, idx)), \
+            UINT(Get_Float(2, idx))  \
             )                        \
         );
 
@@ -252,10 +293,54 @@
             )                     \
         );
 
+#define FLT_EXECUTE_FLT3(func, idx)\
+    write_res_float(idx,          \
+        func(                     \
+            Get_Float(1, idx),    \
+            Get_Float(2, idx),    \
+            Get_Float(3, idx)     \
+            )                     \
+        );
+
+#define FLT_EXECUTE_FLT4(func, idx)\
+    write_res_float(idx,          \
+        func(                     \
+            Get_Float(1, idx),    \
+            Get_Float(2, idx),    \
+            Get_Float(3, idx),    \
+            Get_Float(4, idx)     \
+            )                     \
+        );
+
 #define FVEC2_EXECUTE_FLT1(func, idx)\
     write_res_fvec2(idx,          \
         func(                     \
             Get_Float(1, idx)     \
+            )                     \
+        );
+
+#define FVEC2_EXECUTE_GPU_FLT2(func, idx)\
+    write_res_fvec2(idx,          \
+        func(                     \
+            true,                 \
+            Get_Float(1, idx),    \
+            Get_Float(2, idx)     \
+            )                     \
+        );
+
+#define FVEC2_EXECUTE_FLT2(func, idx)\
+    write_res_fvec2(idx,          \
+        func(                     \
+            Get_Float(1, idx),    \
+            Get_Float(2, idx)     \
+            )                     \
+        );
+
+#define FVEC3_EXECUTE_FLT2(func, idx)\
+    write_res_fvec3(idx,          \
+        func(                     \
+            Get_Float(1, idx),    \
+            Get_Float(2, idx)     \
             )                     \
         );
 
@@ -282,6 +367,15 @@
             )                         \
         );
 
+#define FLT_EXECUTE_INT2_FLT1(func, idx)\
+    write_res_float(idx,              \
+        func(                         \
+            INT(Get_Float(1, idx)),   \
+            INT(Get_Float(2, idx)),   \
+            Get_Float(3, idx)         \
+            )                         \
+        );
+
 
 
 
@@ -293,8 +387,13 @@ IMPLEMENT(FLT_EXECUTE_GPU_FLT1, slc_sf_cos)
 IMPLEMENT(FLT_EXECUTE_GPU_FLT1, slc_sf_sinc)
 IMPLEMENT(FLT_EXECUTE_GPU_FLT1, slc_sf_lnsinh)
 IMPLEMENT(FLT_EXECUTE_GPU_FLT1, slc_sf_lncosh)
-IMPLEMENT(FLT_EXECUTE_GPU_FLT1, slc_sf_angle_restrict_symm)
-IMPLEMENT(FLT_EXECUTE_GPU_FLT1, slc_sf_angle_restrict_pos)
+IMPLEMENT(FLT_EXECUTE_GPU_FLT1,   slc_sf_angle_restrict_symm)
+IMPLEMENT(FLT_EXECUTE_GPU_FLT1,   slc_sf_angle_restrict_pos)
+IMPLEMENT(FVEC2_EXECUTE_GPU_FLT2, slc_sf_polar_to_rect)
+IMPLEMENT(FVEC2_EXECUTE_GPU_FLT2, slc_sf_rect_to_polar)
+IMPLEMENT(FVEC2_EXECUTE_GPU_FLT2, slc_sf_complex_sin)
+IMPLEMENT(FVEC2_EXECUTE_GPU_FLT2, slc_sf_complex_cos)
+IMPLEMENT(FVEC2_EXECUTE_GPU_FLT2, slc_sf_complex_logsin)
 
 // Exact sin/cos at multiples of π
 IMPLEMENT(FLT_EXECUTE_GPU_FLT1, slc_sf_sin_pi)
@@ -307,7 +406,8 @@ IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_dawson)
 IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_clausen)
 
 // Dilogarithm
-IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_dilog)
+IMPLEMENT(FLT_EXECUTE_FLT1,   slc_sf_dilog)
+IMPLEMENT(FVEC2_EXECUTE_FLT2, slc_sf_complex_dilog)
 
 // Lambert W functions
 IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_lambert_W0)
@@ -338,10 +438,11 @@ IMPLEMENT(FLT_EXECUTE_GPU_FLT1,  slc_sf_exprel_2)
 IMPLEMENT(FLT_EXECUTE_INT1_FLT1, slc_sf_exprel_n)
 
 // Logarithm special functions
-IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_log)
-IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_log_abs)
+IMPLEMENT(FLT_EXECUTE_FLT1,     slc_sf_log)
+IMPLEMENT(FLT_EXECUTE_FLT1,     slc_sf_log_abs)
 IMPLEMENT(FLT_EXECUTE_GPU_FLT1, slc_sf_log_1plusx)
 IMPLEMENT(FLT_EXECUTE_GPU_FLT1, slc_sf_log_1plusx_mx)
+IMPLEMENT(FVEC2_EXECUTE_GPU_FLT2, slc_sf_complex_log)
 
 // Error functions
 IMPLEMENT(FLT_EXECUTE_GPU_FLT1, slc_sf_erfc)
@@ -403,6 +504,8 @@ IMPLEMENT(FLT_EXECUTE_UINT1,    slc_sf_fact)
 IMPLEMENT(FLT_EXECUTE_UINT1,    slc_sf_doublefact)
 IMPLEMENT(FLT_EXECUTE_UINT1,    slc_sf_lnfact)
 IMPLEMENT(FLT_EXECUTE_UINT1,    slc_sf_lndoublefact)
+IMPLEMENT(FLT_EXECUTE_UINT2,    slc_sf_lnchoose)
+IMPLEMENT(FLT_EXECUTE_UINT2,    slc_sf_choose)
 IMPLEMENT(FLT_EXECUTE_FLT2,     slc_sf_lnbeta)
 IMPLEMENT(FLT_EXECUTE_FLT2,     slc_sf_beta)
 IMPLEMENT(FLT_EXECUTE_FLT2,     slc_sf_lnpoch)
@@ -452,12 +555,29 @@ IMPLEMENT(FLT_EXECUTE_FLT2, slc_sf_laguerre_1)
 IMPLEMENT(FLT_EXECUTE_FLT2, slc_sf_laguerre_2)
 IMPLEMENT(FLT_EXECUTE_FLT2, slc_sf_laguerre_3)
 
-// Elliptic integrals (RF/RD internal helpers not dispatched here)
+// Elliptic integrals
 IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_ellint_Kcomp)
 IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_ellint_Ecomp)
+IMPLEMENT(FLT_EXECUTE_FLT2, slc_sf_ellint_RC)
+IMPLEMENT(FLT_EXECUTE_FLT4, slc_sf_ellint_RJ)
+IMPLEMENT(FLT_EXECUTE_FLT3, slc_sf_ellint_RF)
+IMPLEMENT(FLT_EXECUTE_FLT3, slc_sf_ellint_RD)
+IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_ellint_Dcomp)
+IMPLEMENT(FLT_EXECUTE_FLT2, slc_sf_ellint_Pcomp)
+IMPLEMENT(FLT_EXECUTE_FLT2, slc_sf_ellint_F)
+IMPLEMENT(FLT_EXECUTE_FLT2, slc_sf_ellint_E)
+IMPLEMENT(FLT_EXECUTE_FLT2, slc_sf_ellint_D)
+IMPLEMENT(FLT_EXECUTE_FLT3, slc_sf_ellint_P)
+// Jacobi elliptic functions
+IMPLEMENT(FVEC3_EXECUTE_FLT2, slc_sf_elljac)
+
+// Mathieu characteristic values
+IMPLEMENT(FLT_EXECUTE_INT1_FLT1, slc_sf_mathieu_a)
+IMPLEMENT(FLT_EXECUTE_INT1_FLT1, slc_sf_mathieu_b)
 
 // Elementary functions
-IMPLEMENT(FLT_EXECUTE_FLT2,     slc_sf_multiply)
+IMPLEMENT(FLT_EXECUTE_FLT2,      slc_sf_multiply)
+IMPLEMENT(FLT_EXECUTE_FLT4,      slc_sf_multiply_err)
 IMPLEMENT(FLT_EXECUTE_FLT1_INT1, slc_sf_pow_int)
 
 // Exponential integral functions
@@ -487,6 +607,11 @@ IMPLEMENT(FLT_EXECUTE_FLT1, slc_sf_fermi_dirac_3half)
 IMPLEMENT(FLT_EXECUTE_INT1_FLT1, slc_sf_fermi_dirac_int)
 IMPLEMENT(FLT_EXECUTE_FLT2, slc_sf_fermi_dirac_inc_0)
 
+// Coulomb functions
+IMPLEMENT(FLT_EXECUTE_FLT2, slc_sf_hydrogenicR_1)
+
+// Hypergeometric functions
+IMPLEMENT(FLT_EXECUTE_INT2_FLT1, slc_sf_hyperg_1F1_int)
 
 
 
@@ -502,6 +627,11 @@ void Execute(uint x) {
 		case FUNC_ID_SF_LNCOSH:                 slc_sf_lncosh_main(x);                 break;
 		case FUNC_ID_SF_ANGLE_RESTRICT_SYMM:    slc_sf_angle_restrict_symm_main(x);    break;
 		case FUNC_ID_SF_ANGLE_RESTRICT_POS:     slc_sf_angle_restrict_pos_main(x);     break;
+		case FUNC_ID_SF_POLAR_TO_RECT:          slc_sf_polar_to_rect_main(x);          break;
+		case FUNC_ID_SF_RECT_TO_POLAR:          slc_sf_rect_to_polar_main(x);          break;
+		case FUNC_ID_SF_COMPLEX_SIN:            slc_sf_complex_sin_main(x);            break;
+		case FUNC_ID_SF_COMPLEX_COS:            slc_sf_complex_cos_main(x);            break;
+		case FUNC_ID_SF_COMPLEX_LOGSIN:         slc_sf_complex_logsin_main(x);         break;
 
 		// Exact sin/cos at multiples of π
 		case FUNC_ID_SF_SIN_PI:                 slc_sf_sin_pi_main(x);                 break;
@@ -515,6 +645,7 @@ void Execute(uint x) {
 
 		// Dilogarithm
 		case FUNC_ID_SF_DILOG:                  slc_sf_dilog_main(x);                  break;
+		case FUNC_ID_SF_COMPLEX_DILOG:          slc_sf_complex_dilog_main(x);          break;
 
 		// Lambert W functions
 		case FUNC_ID_SF_LAMBERT_W0:             slc_sf_lambert_W0_main(x);             break;
@@ -549,6 +680,7 @@ void Execute(uint x) {
 		case FUNC_ID_SF_LOG_ABS:                slc_sf_log_abs_main(x);                break;
 		case FUNC_ID_SF_LOG_1PLUSX:             slc_sf_log_1plusx_main(x);             break;
 		case FUNC_ID_SF_LOG_1PLUSX_MX:          slc_sf_log_1plusx_mx_main(x);          break;
+		case FUNC_ID_SF_COMPLEX_LOG:            slc_sf_complex_log_main(x);            break;
 
 		// Error functions
 		case FUNC_ID_SF_ERFC:                   slc_sf_erfc_main(x);                   break;
@@ -610,6 +742,8 @@ void Execute(uint x) {
 		case FUNC_ID_SF_DOUBLEFACT:             slc_sf_doublefact_main(x);             break;
 		case FUNC_ID_SF_LNFACT:                 slc_sf_lnfact_main(x);                 break;
 		case FUNC_ID_SF_LNDOUBLEFACT:           slc_sf_lndoublefact_main(x);           break;
+		case FUNC_ID_SF_LNCHOOSE:               slc_sf_lnchoose_main(x);               break;
+		case FUNC_ID_SF_CHOOSE:                 slc_sf_choose_main(x);                 break;
 		case FUNC_ID_SF_LNBETA:                 slc_sf_lnbeta_main(x);                 break;
 		case FUNC_ID_SF_BETA:                   slc_sf_beta_main(x);                   break;
 		case FUNC_ID_SF_LNPOCH:                 slc_sf_lnpoch_main(x);                 break;
@@ -662,9 +796,27 @@ void Execute(uint x) {
 		// Elliptic integrals
 		case FUNC_ID_SF_ELLINT_KCOMP:           slc_sf_ellint_Kcomp_main(x);           break;
 		case FUNC_ID_SF_ELLINT_ECOMP:           slc_sf_ellint_Ecomp_main(x);           break;
+		case FUNC_ID_SF_ELLINT_RC:              slc_sf_ellint_RC_main(x);              break;
+		case FUNC_ID_SF_ELLINT_RJ:              slc_sf_ellint_RJ_main(x);              break;
+		case FUNC_ID_SF_ELLINT_RF:              slc_sf_ellint_RF_main(x);              break;
+		case FUNC_ID_SF_ELLINT_RD:              slc_sf_ellint_RD_main(x);              break;
+		case FUNC_ID_SF_ELLINT_DCOMP:           slc_sf_ellint_Dcomp_main(x);           break;
+		case FUNC_ID_SF_ELLINT_PCOMP:           slc_sf_ellint_Pcomp_main(x);           break;
+		case FUNC_ID_SF_ELLINT_F:               slc_sf_ellint_F_main(x);               break;
+		case FUNC_ID_SF_ELLINT_E:               slc_sf_ellint_E_main(x);               break;
+		case FUNC_ID_SF_ELLINT_D:               slc_sf_ellint_D_main(x);               break;
+		case FUNC_ID_SF_ELLINT_P:               slc_sf_ellint_P_main(x);               break;
+
+		// Jacobi elliptic functions
+		case FUNC_ID_SF_ELLJAC:                 slc_sf_elljac_main(x);                 break;
+
+		// Mathieu characteristic values
+		case FUNC_ID_SF_MATHIEU_A:              slc_sf_mathieu_a_main(x);              break;
+		case FUNC_ID_SF_MATHIEU_B:              slc_sf_mathieu_b_main(x);              break;
 
 		// Elementary functions
 		case FUNC_ID_SF_MULTIPLY:               slc_sf_multiply_main(x);               break;
+		case FUNC_ID_SF_MULTIPLY_ERR:           slc_sf_multiply_err_main(x);           break;
 		case FUNC_ID_SF_POW_INT:                slc_sf_pow_int_main(x);                break;
 
 		// Exponential integral functions
@@ -693,6 +845,12 @@ void Execute(uint x) {
 		case FUNC_ID_SF_FERMI_DIRAC_3HALF:      slc_sf_fermi_dirac_3half_main(x);      break;
 		case FUNC_ID_SF_FERMI_DIRAC_INT:        slc_sf_fermi_dirac_int_main(x);        break;
 		case FUNC_ID_SF_FERMI_DIRAC_INC_0:      slc_sf_fermi_dirac_inc_0_main(x);      break;
+
+		// Coulomb functions
+		case FUNC_ID_SF_HYDROGENICR_1:          slc_sf_hydrogenicR_1_main(x);          break;
+
+		// Hypergeometric functions
+		case FUNC_ID_SF_HYPERG_1F1_INT:         slc_sf_hyperg_1F1_int_main(x);         break;
 
 		default: break;
 	}

@@ -227,6 +227,7 @@ DEVICE_FUNC slc_result slc_sf_zeta_r(bool compute_err, slc_type s)
             slc_type fs  = s + SLC_TYPE(10.0) * slc_type(n);
             slc_type p   = pow(SLC_TYPE(2.0) * SLC_TYPE(M_PI), fs) / twopi_pow[n];
 
+            slc_result g;
             if (!compute_err) {
 #if USL_OPENCL
                 slc_result g = slc_sf_gamma_r(compute_err, true, SLC_TYPE(1.0) - s);

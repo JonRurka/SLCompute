@@ -468,4 +468,275 @@ DEVICE_FUNC slc_type slc_sf_angle_restrict_pos(bool gpu, slc_type theta) {
     return slc_sf_angle_restrict_pos_gsl(theta);
 }
 
+#ifndef SLC_SF_HYPOT_USE_GPU_IMPL
+#define SLC_SF_HYPOT_USE_GPU_IMPL false
+#endif
+
+
+#ifndef SLC_SF_POLAR_TO_RECT_USE_GPU_IMPL
+#define SLC_SF_POLAR_TO_RECT_USE_GPU_IMPL false
+#endif
+
+#ifndef SLC_SF_RECT_TO_POLAR_USE_GPU_IMPL
+#define SLC_SF_RECT_TO_POLAR_USE_GPU_IMPL false
+#endif
+
+#ifndef SLC_SF_COMPLEX_SIN_USE_GPU_IMPL
+#define SLC_SF_COMPLEX_SIN_USE_GPU_IMPL false
+#endif
+
+#ifndef SLC_SF_COMPLEX_COS_USE_GPU_IMPL
+#define SLC_SF_COMPLEX_COS_USE_GPU_IMPL false
+#endif
+
+#ifndef SLC_SF_COMPLEX_LOGSIN_USE_GPU_IMPL
+#define SLC_SF_COMPLEX_LOGSIN_USE_GPU_IMPL false
+#endif
+
+DEVICE_FUNC slc_type slc_sf_hypot_gpu(slc_type x, slc_type y)
+{
+    return sqrt(x*x + y*y);
+}
+
+DEVICE_FUNC slc_result slc_sf_hypot_gsl(bool compute_err, slc_type x, slc_type y)
+{
+    if (x == SLC_TYPE(0.0) && y == SLC_TYPE(0.0))
+        return SLC_RESULT(SLC_TYPE(0.0), SLC_TYPE(0.0));
+    slc_type a = FABS(x);
+    slc_type b = FABS(y);
+    slc_type mn = min(a, b);
+    slc_type mx = max(a, b);
+    slc_type rat       = mn / mx;
+    slc_type root_term = sqrt(SLC_TYPE(1.0) + rat * rat);
+    if (mx > SLC_TYPE(SLC_MAX) / root_term)
+        return SLC_RESULT(SLC_TYPE(SLC_NAN), SLC_TYPE(0.0)); /* overflow */
+    slc_type val = mx * root_term;
+    slc_type err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_EPSILON) * FABS(val) : SLC_TYPE(0.0);
+    return SLC_RESULT(val, err);
+}
+
+DEVICE_FUNC slc_result slc_sf_hypot_r(bool compute_err, bool gpu, slc_type x, slc_type y)
+{
+    if (SLC_SF_HYPOT_USE_GPU_IMPL || gpu)
+        return SLC_RESULT(slc_sf_hypot_gpu(x, y), SLC_TYPE(0.0));
+    return slc_sf_hypot_gsl(compute_err, x, y);
+}
+DEVICE_FUNC slc_type slc_sf_hypot(bool gpu, slc_type x, slc_type y) { return slc_sf_hypot_r(false, gpu, x, y).x; }
+
+
+DEVICE_FUNC slc_vec2_result slc_sf_polar_to_rect_gpu(slc_type r, slc_type theta)
+{
+    return slc_vec2_result(slc_vec2_type(r * cos(theta), r * sin(theta)),
+                           slc_vec2_type(SLC_TYPE(0.0), SLC_TYPE(0.0)));
+}
+
+DEVICE_FUNC slc_vec2_result slc_sf_polar_to_rect_gsl(bool compute_err, slc_type r, slc_type theta)
+{
+    slc_type t = slc_sf_angle_restrict_symm(false, theta);
+    slc_type c = cos(t);
+    slc_type s = sin(t);
+    slc_type xv = r * c;
+    slc_type yv = r * s;
+    slc_vec2_type val = slc_vec2_type(xv, yv);
+    /* x error: angular rounding (∂cos/∂t = -sin) + rounding on result
+     * y error: angular rounding (∂sin/∂t =  cos) + rounding on result */
+    slc_vec2_type err = compute_err
+                        ? slc_vec2_type(r * FABS(s * SLC_TYPE(SLC_EPSILON) * t) + SLC_TYPE(2.0) * SLC_TYPE(SLC_EPSILON) * FABS(xv),
+                                        r * FABS(c * SLC_TYPE(SLC_EPSILON) * t) + SLC_TYPE(2.0) * SLC_TYPE(SLC_EPSILON) * FABS(yv))
+                        : slc_vec2_type(SLC_TYPE(0.0), SLC_TYPE(0.0));
+    return slc_vec2_result(val, err);
+}
+
+DEVICE_FUNC slc_vec2_result slc_sf_polar_to_rect_r(bool compute_err, bool gpu, slc_type r, slc_type theta)
+{
+    if (SLC_SF_POLAR_TO_RECT_USE_GPU_IMPL || gpu) return slc_sf_polar_to_rect_gpu(r, theta);
+    return slc_sf_polar_to_rect_gsl(compute_err, r, theta);
+}
+DEVICE_FUNC slc_vec2_type slc_sf_polar_to_rect(bool gpu, slc_type r, slc_type theta) { return slc_sf_polar_to_rect_r(false, gpu, r, theta).val; }
+
+DEVICE_FUNC slc_vec2_result slc_sf_rect_to_polar_gpu(slc_type x, slc_type y)
+{
+    return slc_vec2_result(slc_vec2_type(sqrt(x*x + y*y), atan2(y, x)),
+                           slc_vec2_type(SLC_TYPE(0.0), SLC_TYPE(0.0)));
+}
+
+DEVICE_FUNC slc_vec2_result slc_sf_rect_to_polar_gsl(bool compute_err, slc_type x, slc_type y)
+{
+    slc_result h = slc_sf_hypot_gsl(compute_err, x, y);
+    if (h.x > SLC_TYPE(0.0)) {
+        slc_type th    = atan2(y, x);
+        slc_type th_err = compute_err ? SLC_TYPE(2.0) * SLC_TYPE(SLC_EPSILON) * FABS(th) : SLC_TYPE(0.0);
+        return slc_vec2_result(slc_vec2_type(h.x, th), slc_vec2_type(h.y, th_err));
+    }
+    return slc_vec2_result(slc_vec2_type(h.x, SLC_TYPE(SLC_NAN)), slc_vec2_type(SLC_TYPE(0.0), SLC_TYPE(0.0)));
+}
+
+DEVICE_FUNC slc_vec2_result slc_sf_rect_to_polar_r(bool compute_err, bool gpu, slc_type x, slc_type y)
+{
+    if (SLC_SF_RECT_TO_POLAR_USE_GPU_IMPL || gpu) return slc_sf_rect_to_polar_gpu(x, y);
+    return slc_sf_rect_to_polar_gsl(compute_err, x, y);
+}
+DEVICE_FUNC slc_vec2_type slc_sf_rect_to_polar(bool gpu, slc_type x, slc_type y) { return slc_sf_rect_to_polar_r(false, gpu, x, y).val; }
+
+DEVICE_FUNC slc_vec2_result slc_sf_complex_sin_gpu(slc_type zr, slc_type zi)
+{
+    return slc_vec2_result(slc_vec2_type(sin(zr) * cosh(zi), cos(zr) * sinh(zi)),
+                           slc_vec2_type(SLC_TYPE(0.0), SLC_TYPE(0.0)));
+}
+
+DEVICE_FUNC slc_vec2_result slc_sf_complex_sin_gsl(bool compute_err, slc_type zr, slc_type zi)
+{
+    slc_type szr, szi;
+    if (FABS(zi) < SLC_TYPE(1.0)) {
+        slc_type y = zi * zi;
+        slc_type sh = zi * (SLC_TYPE(1.0) + y * (
+                     SLC_TYPE(1.0/6.0) + y * (
+                     SLC_TYPE(1.0/120.0) + y * (
+                     SLC_TYPE(1.0/5040.0) + y * (
+                     SLC_TYPE(1.0/362880.0) + y * (
+                     SLC_TYPE(1.0/39916800.0) + y * (
+                     SLC_TYPE(1.0/6227020800.0) + y * (
+                     SLC_TYPE(1.0/1307674368000.0) + y *
+                     SLC_TYPE(1.0/355687428096000.0)))))))));
+        slc_type ch_m1 = y * (SLC_TYPE(0.5) + y * (
+                         SLC_TYPE(1.0/24.0) + y * (
+                         SLC_TYPE(1.0/720.0) + y * (
+                         SLC_TYPE(1.0/40320.0) + y * (
+                         SLC_TYPE(1.0/3628800.0) + y * (
+                         SLC_TYPE(1.0/479001600.0) + y * (
+                         SLC_TYPE(1.0/87178291200.0) + y * (
+                         SLC_TYPE(1.0/20922789888000.0) + y *
+                         SLC_TYPE(1.0/6402373705728000.0)))))))));
+        szr = sin(zr) * (ch_m1 + SLC_TYPE(1.0));
+        szi = cos(zr) * sh;
+    }
+    else if (FABS(zi) < SLC_TYPE(SLC_LOG_MAX)) {
+        slc_type ex = exp(zi);
+        slc_type ch = SLC_TYPE(0.5) * (ex + SLC_TYPE(1.0) / ex);
+        slc_type sh = SLC_TYPE(0.5) * (ex - SLC_TYPE(1.0) / ex);
+        szr = sin(zr) * ch;
+        szi = cos(zr) * sh;
+    }
+    else {
+        return slc_vec2_result(slc_vec2_type(SLC_NAN, SLC_NAN),
+                               slc_vec2_type(SLC_TYPE(0.0), SLC_TYPE(0.0)));
+    }
+    slc_vec2_type err = compute_err
+                        ? slc_vec2_type(SLC_TYPE(2.0) * SLC_TYPE(SLC_EPSILON) * FABS(szr),
+                                        SLC_TYPE(2.0) * SLC_TYPE(SLC_EPSILON) * FABS(szi))
+                        : slc_vec2_type(SLC_TYPE(0.0), SLC_TYPE(0.0));
+    return slc_vec2_result(slc_vec2_type(szr, szi), err);
+}
+
+DEVICE_FUNC slc_vec2_result slc_sf_complex_sin_r(bool compute_err, bool gpu, slc_type zr, slc_type zi)
+{
+    if (SLC_SF_COMPLEX_SIN_USE_GPU_IMPL || gpu) return slc_sf_complex_sin_gpu(zr, zi);
+    return slc_sf_complex_sin_gsl(compute_err, zr, zi);
+}
+DEVICE_FUNC slc_vec2_type slc_sf_complex_sin(bool gpu, slc_type zr, slc_type zi) { return slc_sf_complex_sin_r(false, gpu, zr, zi).val; }
+
+DEVICE_FUNC slc_vec2_result slc_sf_complex_cos_gpu(slc_type zr, slc_type zi)
+{
+    return slc_vec2_result(slc_vec2_type(cos(zr) * cosh(zi), -sin(zr) * sinh(zi)),
+                           slc_vec2_type(SLC_TYPE(0.0), SLC_TYPE(0.0)));
+}
+
+DEVICE_FUNC slc_vec2_result slc_sf_complex_cos_gsl(bool compute_err, slc_type zr, slc_type zi)
+{
+    slc_type czr, czi;
+    if (FABS(zi) < SLC_TYPE(1.0)) {
+        slc_type y = zi * zi;
+        slc_type sh = zi * (SLC_TYPE(1.0) + y * (
+                     SLC_TYPE(1.0/6.0) + y * (
+                     SLC_TYPE(1.0/120.0) + y * (
+                     SLC_TYPE(1.0/5040.0) + y * (
+                     SLC_TYPE(1.0/362880.0) + y * (
+                     SLC_TYPE(1.0/39916800.0) + y * (
+                     SLC_TYPE(1.0/6227020800.0) + y * (
+                     SLC_TYPE(1.0/1307674368000.0) + y *
+                     SLC_TYPE(1.0/355687428096000.0)))))))));
+        slc_type ch_m1 = y * (SLC_TYPE(0.5) + y * (
+                         SLC_TYPE(1.0/24.0) + y * (
+                         SLC_TYPE(1.0/720.0) + y * (
+                         SLC_TYPE(1.0/40320.0) + y * (
+                         SLC_TYPE(1.0/3628800.0) + y * (
+                         SLC_TYPE(1.0/479001600.0) + y * (
+                         SLC_TYPE(1.0/87178291200.0) + y * (
+                         SLC_TYPE(1.0/20922789888000.0) + y *
+                         SLC_TYPE(1.0/6402373705728000.0)))))))));
+        czr =  cos(zr) * (ch_m1 + SLC_TYPE(1.0));
+        czi = -sin(zr) * sh;
+    }
+    else if (FABS(zi) < SLC_TYPE(SLC_LOG_MAX)) {
+        slc_type ex = exp(zi);
+        slc_type ch = SLC_TYPE(0.5) * (ex + SLC_TYPE(1.0) / ex);
+        slc_type sh = SLC_TYPE(0.5) * (ex - SLC_TYPE(1.0) / ex);
+        czr =  cos(zr) * ch;
+        czi = -sin(zr) * sh;
+    }
+    else {
+        return slc_vec2_result(slc_vec2_type(SLC_NAN, SLC_NAN),
+                               slc_vec2_type(SLC_TYPE(0.0), SLC_TYPE(0.0)));
+    }
+    slc_vec2_type err = compute_err
+                        ? slc_vec2_type(SLC_TYPE(2.0) * SLC_TYPE(SLC_EPSILON) * FABS(czr),
+                                        SLC_TYPE(2.0) * SLC_TYPE(SLC_EPSILON) * FABS(czi))
+                        : slc_vec2_type(SLC_TYPE(0.0), SLC_TYPE(0.0));
+    return slc_vec2_result(slc_vec2_type(czr, czi), err);
+}
+
+DEVICE_FUNC slc_vec2_result slc_sf_complex_cos_r(bool compute_err, bool gpu, slc_type zr, slc_type zi)
+{
+    if (SLC_SF_COMPLEX_COS_USE_GPU_IMPL || gpu) return slc_sf_complex_cos_gpu(zr, zi);
+    return slc_sf_complex_cos_gsl(compute_err, zr, zi);
+}
+DEVICE_FUNC slc_vec2_type slc_sf_complex_cos(bool gpu, slc_type zr, slc_type zi) { return slc_sf_complex_cos_r(false, gpu, zr, zi).val; }
+
+DEVICE_FUNC slc_vec2_result slc_sf_complex_logsin_gpu(slc_type zr, slc_type zi)
+{
+    slc_vec2_result s   = slc_sf_complex_sin_gpu(zr, zi);
+    slc_vec2_result ls  = slc_sf_complex_log_gpu(s.val.x, s.val.y);
+    slc_type lszi = slc_sf_angle_restrict_symm(true, ls.val.y);
+    return slc_vec2_result(slc_vec2_type(ls.val.x, lszi),
+                           slc_vec2_type(SLC_TYPE(0.0), SLC_TYPE(0.0)));
+}
+
+DEVICE_FUNC slc_vec2_result slc_sf_complex_logsin_gsl(bool compute_err, slc_type zr, slc_type zi)
+{
+    slc_type lszr, lszi;
+    slc_type lszr_err = SLC_TYPE(0.0), lszi_err = SLC_TYPE(0.0);
+    if (zi > SLC_TYPE(60.0)) {
+        lszr = -SLC_TYPE(M_LN2) + zi;
+        lszi =  SLC_TYPE(0.5) * SLC_TYPE(M_PI) - zr;
+        if (compute_err) {
+            lszr_err = SLC_TYPE(2.0) * SLC_TYPE(SLC_EPSILON) * FABS(lszr);
+            lszi_err = SLC_TYPE(2.0) * SLC_TYPE(SLC_EPSILON) * FABS(lszi);
+        }
+    }
+    else if (zi < -SLC_TYPE(60.0)) {
+        lszr = -SLC_TYPE(M_LN2) - zi;
+        lszi = -SLC_TYPE(0.5) * SLC_TYPE(M_PI) + zr;
+        if (compute_err) {
+            lszr_err = SLC_TYPE(2.0) * SLC_TYPE(SLC_EPSILON) * FABS(lszr);
+            lszi_err = SLC_TYPE(2.0) * SLC_TYPE(SLC_EPSILON) * FABS(lszi);
+        }
+    }
+    else {
+        slc_vec2_result s  = slc_sf_complex_sin_gsl(compute_err, zr, zi);
+        slc_vec2_result ls = slc_sf_complex_log_gsl(compute_err, s.val.x, s.val.y);
+        lszr = ls.val.x;  lszi = ls.val.y;
+        lszr_err = ls.err.x; lszi_err = ls.err.y;
+    }
+    /* normalize imaginary part to (-π, π] — applied unconditionally, matches GSL */
+    lszi = slc_sf_angle_restrict_symm(false, lszi);
+    return slc_vec2_result(slc_vec2_type(lszr, lszi), slc_vec2_type(lszr_err, lszi_err));
+}
+
+DEVICE_FUNC slc_vec2_result slc_sf_complex_logsin_r(bool compute_err, bool gpu, slc_type zr, slc_type zi)
+{
+    if (SLC_SF_COMPLEX_LOGSIN_USE_GPU_IMPL || gpu) return slc_sf_complex_logsin_gpu(zr, zi);
+    return slc_sf_complex_logsin_gsl(compute_err, zr, zi);
+}
+DEVICE_FUNC slc_vec2_type slc_sf_complex_logsin(bool gpu, slc_type zr, slc_type zi) { return slc_sf_complex_logsin_r(false, gpu, zr, zi).val; }
+
 #endif

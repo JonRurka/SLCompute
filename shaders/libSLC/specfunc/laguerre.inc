@@ -85,7 +85,7 @@ DEVICE_FUNC slc_type slc_sf_laguerre_2(slc_type a, slc_type x)
  *               val = c0 + c1·x·(1 + c2·x·(1 + c3·x))
  *               err = 2ε(|c0| + 2|c1·x|·(1 + 2|c2·x|·(1 + 2|c3·x|))) + 2ε|val|
  *
- * Note: a == −1 produces NaN via 0/0 in c1; GSL does not special-case it. /* SLC port diverges from GSL: same NaN behaviour preserved intentionally */
+ * Note: a == −1 produces NaN via 0/0 in c1; GSL does not special-case it. SLC port diverges from GSL: same NaN behaviour preserved intentionally
  *
  * No external dependencies.
  * Dependencies: FABS, SLC_TYPE, SLC_RESULT, SLC_EPSILON, DEVICE_FUNC
@@ -127,5 +127,21 @@ DEVICE_FUNC slc_type slc_sf_laguerre_3(slc_type a, slc_type x)
 {
     return slc_sf_laguerre_3_r(false, a, x).x;
 }
+
+/* -------------------------------------------------------------------------
+ * slc_sf_laguerre_n_r -- Lₙ^a(x) generalized Laguerre polynomial, arbitrary n
+ *
+ * GSL reference: gsl/specfunc/laguerre.c : gsl_sf_laguerre_n_e
+ *
+ * Three-term recurrence: L₀^a=1, L₁^a=1+a−x,
+ *   Lₙ^a = ((2n−1+a−x)·Lₙ₋₁^a − (n−1+a)·Lₙ₋₂^a) / n
+ *
+ * Dependencies: none beyond arithmetic
+ * ------------------------------------------------------------------------- */
+DEVICE_FUNC slc_result slc_sf_laguerre_n_r(bool compute_err, int n, slc_type a, slc_type x)
+{
+    return SLC_RESULT(SLC_TYPE(SLC_NAN), SLC_TYPE(0.0)); /* stub */
+}
+DEVICE_FUNC slc_type slc_sf_laguerre_n(int n, slc_type a, slc_type x) { return slc_sf_laguerre_n_r(false, n, a, x).x; }
 
 #endif

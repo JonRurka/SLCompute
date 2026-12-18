@@ -2780,6 +2780,38 @@ DEVICE_FUNC slc_result slc_sf_bessel_zero_Jnu_r(bool compute_err, slc_type nu, s
 }
 DEVICE_FUNC slc_type slc_sf_bessel_zero_Jnu(slc_type nu, slc_uint_type s) { return slc_sf_bessel_zero_Jnu_r(false, nu, s).x; }
 
+/* -------------------------------------------------------------------------
+ * slc_sf_bessel_Jnu_r -- Jᵥ(x) Bessel function of the first kind, real order ν
+ *
+ * GSL reference: gsl/specfunc/bessel_Jnu.c : gsl_sf_bessel_Jnu_e
+ *
+ * For integer ν: delegates to slc_sf_bessel_Jn_r.
+ * For real ν: Debye/Olver uniform asymptotic, or forward recurrence from J0/J1.
+ *
+ * Dependencies: slc_sf_bessel_Jn_r (integer path), slc_sf_bessel_J0, slc_sf_bessel_J1
+ * ------------------------------------------------------------------------- */
+DEVICE_FUNC slc_result slc_sf_bessel_Jnu_r(bool compute_err, slc_type nu, slc_type x)
+{
+    return SLC_RESULT(SLC_TYPE(SLC_NAN), SLC_TYPE(0.0)); /* stub */
+}
+DEVICE_FUNC slc_type slc_sf_bessel_Jnu(slc_type nu, slc_type x) { return slc_sf_bessel_Jnu_r(false, nu, x).x; }
+
+/* -------------------------------------------------------------------------
+ * slc_sf_bessel_Inu_r -- Iᵥ(x) modified Bessel function, real order ν
+ *
+ * GSL reference: gsl/specfunc/bessel_Inu.c : gsl_sf_bessel_Inu_e
+ *
+ * For integer ν: delegates to slc_sf_bessel_In_r.
+ * For real ν: Miller backward recurrence from large order, or Debye asymptotics.
+ *
+ * Dependencies: slc_sf_bessel_In_r (integer path), slc_sf_bessel_I0, slc_sf_bessel_I1
+ * ------------------------------------------------------------------------- */
+DEVICE_FUNC slc_result slc_sf_bessel_Inu_r(bool compute_err, slc_type nu, slc_type x)
+{
+    return SLC_RESULT(SLC_TYPE(SLC_NAN), SLC_TYPE(0.0)); /* stub */
+}
+DEVICE_FUNC slc_type slc_sf_bessel_Inu(slc_type nu, slc_type x) { return slc_sf_bessel_Inu_r(false, nu, x).x; }
+
 
 
 #endif

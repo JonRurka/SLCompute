@@ -383,4 +383,61 @@ void write_res_fvec2(uint idx, slc_vec2_type val){
 // #### END Vec2 Accessors ####
 
 
+// #### Vec3 Accessors ####
+
+#ifndef write_fvec3
+#define write_fvec3(buf, idx, val_expr) \
+do{                                     \
+    slc_vec3_type v = val_expr;         \
+    write(buf, (idx) * 3 + 0, v.x);    \
+    write(buf, (idx) * 3 + 1, v.y);    \
+    write(buf, (idx) * 3 + 2, v.z);    \
+} while (false);
+#endif
+
+#ifndef write_fvec3_offset
+#define write_fvec3_offset(buf, offset, idx, val_expr) \
+do{                                                     \
+    slc_vec3_type v = val_expr;                         \
+    write(buf, (offset) + (idx) * 3 + 0, v.x);         \
+    write(buf, (offset) + (idx) * 3 + 1, v.y);         \
+    write(buf, (offset) + (idx) * 3 + 2, v.z);         \
+} while (false);
+#endif
+
+void write_res_fvec3_dynamic(uint idx, slc_vec3_type val){
+    write_fvec3(RES_BUFFER, idx, val);
+}
+void write_res_fvec3_static(uint idx, slc_vec3_type val){
+    switch(PARAM_STATIC_POOL_ID(0)){
+        case 0:
+            write_fvec3_offset(POOL_BUFFER_1, PARAM_STATIC_POOL_OFFSET(0), idx, val);
+            break;
+        case 1:
+            write_fvec3_offset(POOL_BUFFER_2, PARAM_STATIC_POOL_OFFSET(0), idx, val);
+            break;
+    }
+}
+void write_res_fvec3(uint idx, slc_vec3_type val){
+    switch(PARAM_POOL_TYPE(0)){
+        case POOL_TYPE_DYNAMIC:
+            write_res_fvec3_dynamic(idx, val);
+            break;
+        case POOL_TYPE_STATIC:
+            write_res_fvec3_static(idx, val);
+            break;
+        default: {
+            slc_vec3_type t_res;
+            t_res.x = SLC_TYPE(255.0);
+            t_res.y = SLC_TYPE(255.0);
+            t_res.z = SLC_TYPE(255.0);
+            write_res_fvec3_dynamic(idx, t_res);
+            break;
+        }
+    }
+}
+
+// #### END Vec3 Accessors ####
+
+
 #endif // _SLC_STANDARD_BUFFERS_INC_

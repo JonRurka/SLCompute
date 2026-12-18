@@ -16,6 +16,26 @@ DEVICE_FUNC slc_type slc_sf_angle_restrict_pos (bool gpu, slc_type theta);  /* r
 DEVICE_FUNC slc_type slc_sf_sin_pi (bool gpu, slc_type x); /* sin(πx), exact for integer x */
 DEVICE_FUNC slc_type slc_sf_cos_pi (bool gpu, slc_type x); /* cos(πx), exact for integer x */
 
+/* Trigonometric helpers — two outputs (gsl_sf_trig / gsl_sf_log) */
+
+DEVICE_FUNC slc_result      slc_sf_hypot_r       (bool compute_err, bool gpu, slc_type x, slc_type y); /* √(x²+y²) with overflow protection */
+DEVICE_FUNC slc_type        slc_sf_hypot         (bool gpu, slc_type x, slc_type y);
+DEVICE_FUNC slc_vec2_result slc_sf_complex_log_r (bool compute_err, bool gpu, slc_type zr, slc_type zi); /* log(z) → (.x=ln|z|, .y=arg(z)); helper for complex_logsin */
+DEVICE_FUNC slc_vec2_type   slc_sf_complex_log   (bool gpu, slc_type zr, slc_type zi);
+
+/* Trigonometric — two Real Inputs → Two Outputs (gsl_sf_trig, section 3d) */
+
+DEVICE_FUNC slc_vec2_result slc_sf_polar_to_rect_r  (bool compute_err, bool gpu, slc_type r, slc_type theta); /* (r,θ) → (.x=r·cosθ, .y=r·sinθ) */
+DEVICE_FUNC slc_vec2_type   slc_sf_polar_to_rect    (bool gpu, slc_type r, slc_type theta);
+DEVICE_FUNC slc_vec2_result slc_sf_rect_to_polar_r  (bool compute_err, bool gpu, slc_type x, slc_type y);    /* (x,y) → (.x=√(x²+y²), .y=atan2(y,x)) */
+DEVICE_FUNC slc_vec2_type   slc_sf_rect_to_polar    (bool gpu, slc_type x, slc_type y);
+DEVICE_FUNC slc_vec2_result slc_sf_complex_sin_r    (bool compute_err, bool gpu, slc_type zr, slc_type zi);  /* sin(z) → (.x=Re, .y=Im) */
+DEVICE_FUNC slc_vec2_type   slc_sf_complex_sin      (bool gpu, slc_type zr, slc_type zi);
+DEVICE_FUNC slc_vec2_result slc_sf_complex_cos_r    (bool compute_err, bool gpu, slc_type zr, slc_type zi);  /* cos(z) → (.x=Re, .y=Im) */
+DEVICE_FUNC slc_vec2_type   slc_sf_complex_cos      (bool gpu, slc_type zr, slc_type zi);
+DEVICE_FUNC slc_vec2_result slc_sf_complex_logsin_r (bool compute_err, bool gpu, slc_type zr, slc_type zi);  /* log(sin(z)) → (.x=Re, .y=Im) */
+DEVICE_FUNC slc_vec2_type   slc_sf_complex_logsin   (bool gpu, slc_type zr, slc_type zi);
+
 /* Exponential functions (gsl_sf_exp) */
 
 DEVICE_FUNC slc_type   slc_sf_exp          (slc_type x);                            /* e^x */
@@ -34,13 +54,17 @@ DEVICE_FUNC slc_type   slc_sf_pow_int   (slc_type x, int n);                   /
 
 /* Elementary functions (gsl_sf_elementary) */
 
-DEVICE_FUNC slc_result slc_sf_multiply_r (bool compute_err, slc_type x, slc_type y); /* x·y with overflow/underflow guard */
-DEVICE_FUNC slc_type   slc_sf_multiply   (slc_type x, slc_type y);                   /* x·y with error estimate */
+DEVICE_FUNC slc_result slc_sf_multiply_r     (bool compute_err, slc_type x, slc_type y);                              /* x·y with overflow/underflow guard */
+DEVICE_FUNC slc_type   slc_sf_multiply       (slc_type x, slc_type y);                                               /* x·y, no error */
+DEVICE_FUNC slc_result slc_sf_multiply_err_r (bool compute_err, slc_type x, slc_type dx, slc_type y, slc_type dy);   /* (x±dx)·(y±dy) with propagated error */
+DEVICE_FUNC slc_type   slc_sf_multiply_err   (slc_type x, slc_type dx, slc_type y, slc_type dy);                     /* value only */
 
 /* Logarithm functions (gsl_sf_log) */
 
-DEVICE_FUNC slc_type slc_sf_log           (slc_type x);                    /* log(x) */
-DEVICE_FUNC slc_type slc_sf_log_abs       (slc_type x);                    /* log|x| */
+DEVICE_FUNC slc_result slc_sf_log_r       (bool compute_err, slc_type x);  /* log(x) with error estimate */
+DEVICE_FUNC slc_type   slc_sf_log         (slc_type x);                    /* log(x) */
+DEVICE_FUNC slc_result slc_sf_log_abs_r   (bool compute_err, slc_type x);  /* log|x| with error estimate */
+DEVICE_FUNC slc_type   slc_sf_log_abs     (slc_type x);                    /* log|x| */
 DEVICE_FUNC slc_type slc_sf_log_1plusx    (bool gpu, slc_type x);          /* log(1+x), accurate near x=0 */
 DEVICE_FUNC slc_type slc_sf_log_1plusx_mx (bool gpu, slc_type x);          /* log(1+x) - x */
 
@@ -96,8 +120,10 @@ DEVICE_FUNC slc_type   slc_sf_clausen   (slc_type x);                   /* Cl₂
 
 /* Dilogarithm (gsl_sf_dilog) */
 
-DEVICE_FUNC slc_result slc_sf_dilog_r (bool compute_err, slc_type x); /* Li₂(x) with error estimate */
-DEVICE_FUNC slc_type   slc_sf_dilog   (slc_type x);                   /* Li₂(x) = −∫₀ˣ log(1−s)/s ds */
+DEVICE_FUNC slc_result      slc_sf_dilog_r          (bool compute_err, slc_type x);                    /* Li₂(x) with error estimate */
+DEVICE_FUNC slc_type        slc_sf_dilog            (slc_type x);                                      /* Li₂(x) = −∫₀ˣ log(1−s)/s ds */
+DEVICE_FUNC slc_vec2_result slc_sf_complex_dilog_r  (bool compute_err, slc_type r, slc_type theta);    /* Li₂(r·e^iθ) → (.x=Re, .y=Im) */
+DEVICE_FUNC slc_vec2_type   slc_sf_complex_dilog    (slc_type r, slc_type theta);                      /* Li₂(r·e^iθ) complex dilogarithm */
 
 /* Lambert W functions (gsl_sf_lambert) */
 
@@ -183,6 +209,10 @@ DEVICE_FUNC slc_result slc_sf_bessel_kl_scaled_r (bool compute_err, int l, slc_t
 DEVICE_FUNC slc_type   slc_sf_bessel_kl_scaled   (int l, slc_type x);
 DEVICE_FUNC slc_result slc_sf_bessel_zero_Jnu_r  (bool compute_err, slc_type nu, slc_uint_type s); /* s-th zero of Jᵥ for real order ν */
 DEVICE_FUNC slc_type   slc_sf_bessel_zero_Jnu    (slc_type nu, slc_uint_type s);
+DEVICE_FUNC slc_result slc_sf_bessel_Jnu_r       (bool compute_err, slc_type nu, slc_type x);     /* Jᵥ(x) real-order Bessel first kind */
+DEVICE_FUNC slc_type   slc_sf_bessel_Jnu         (slc_type nu, slc_type x);
+DEVICE_FUNC slc_result slc_sf_bessel_Inu_r       (bool compute_err, slc_type nu, slc_type x);     /* Iᵥ(x) real-order modified Bessel */
+DEVICE_FUNC slc_type   slc_sf_bessel_Inu         (slc_type nu, slc_type x);
 
 /* Transport functions (gsl_sf_transport) */
 
@@ -274,6 +304,13 @@ DEVICE_FUNC slc_type   slc_sf_gamma_inc_Q   (slc_type a, slc_type x);
 DEVICE_FUNC slc_result slc_sf_gamma_inc_P_r (bool compute_err, slc_type a, slc_type x); /* P(a,x) = 1−Q(a,x) regularized lower */
 DEVICE_FUNC slc_type   slc_sf_gamma_inc_P   (slc_type a, slc_type x);
 
+/* Binomial coefficients (gsl_sf_gamma) — section 3c (two uint inputs) */
+
+DEVICE_FUNC slc_result slc_sf_lnchoose_r (bool compute_err, slc_uint_type n, slc_uint_type m); /* log C(n,m) with error estimate */
+DEVICE_FUNC slc_type   slc_sf_lnchoose   (slc_uint_type n, slc_uint_type m);                   /* log C(n,m) = lnfact(n)−lnfact(m)−lnfact(n−m) */
+DEVICE_FUNC slc_result slc_sf_choose_r   (bool compute_err, slc_uint_type n, slc_uint_type m); /* C(n,m) = n!/(m!(n−m)!) with error estimate */
+DEVICE_FUNC slc_type   slc_sf_choose     (slc_uint_type n, slc_uint_type m);                   /* C(n,m) = n!/(m!(n−m)!) */
+
 /* Psi / Polygamma functions (gsl_sf_psi) */
 
 DEVICE_FUNC slc_result slc_sf_psi_r       (bool compute_err, slc_type x);        /* ψ(x) digamma, x not a non-positive integer */
@@ -347,13 +384,45 @@ DEVICE_FUNC slc_result slc_sf_laguerre_2_r (bool compute_err, slc_type a, slc_ty
 DEVICE_FUNC slc_type   slc_sf_laguerre_2   (slc_type a, slc_type x);                   /* L₂^a(x) = ½(2+a)(1+a) − (2+a)x + ½x²/(2+a); special case a=−2 */
 DEVICE_FUNC slc_result slc_sf_laguerre_3_r (bool compute_err, slc_type a, slc_type x); /* L₃^a(x) with error estimate */
 DEVICE_FUNC slc_type   slc_sf_laguerre_3   (slc_type a, slc_type x);                   /* L₃^a(x) Horner form; special cases a=−2, a=−3 */
+DEVICE_FUNC slc_result slc_sf_laguerre_n_r (bool compute_err, int n, slc_type a, slc_type x); /* Lₙ^a(x) via three-term recurrence */
+DEVICE_FUNC slc_type   slc_sf_laguerre_n   (int n, slc_type a, slc_type x);
 
 /* Elliptic integrals (gsl_sf_ellint) — mode param dropped; precision is compile-time */
 
-DEVICE_FUNC slc_result slc_sf_ellint_Kcomp_r (bool compute_err, slc_type k); /* K(k) complete elliptic 1st kind with error estimate */
-DEVICE_FUNC slc_type   slc_sf_ellint_Kcomp   (slc_type k);                   /* K(k) = RF(0, 1−k², 1); A&S 17.3.34 near k=1 */
-DEVICE_FUNC slc_result slc_sf_ellint_Ecomp_r (bool compute_err, slc_type k); /* E(k) complete elliptic 2nd kind with error estimate */
-DEVICE_FUNC slc_type   slc_sf_ellint_Ecomp   (slc_type k);                   /* E(k) = RF(0,1−k²,1) − k²/3·RD(0,1−k²,1); A&S 17.3.36 near k=1 */
+/* Carlson symmetric forms (internal + public) */
+DEVICE_FUNC slc_result slc_sf_ellint_RF_r    (bool compute_err, slc_type x, slc_type y, slc_type z);                      /* RF(x,y,z) = ½∫dt/√((t+x)(t+y)(t+z)) */
+DEVICE_FUNC slc_type   slc_sf_ellint_RF      (slc_type x, slc_type y, slc_type z);
+DEVICE_FUNC slc_result slc_sf_ellint_RD_r    (bool compute_err, slc_type x, slc_type y, slc_type z);                      /* RD(x,y,z) = 3/2∫dt/((t+x)½(t+y)½(t+z)^(3/2)) */
+DEVICE_FUNC slc_type   slc_sf_ellint_RD      (slc_type x, slc_type y, slc_type z);
+DEVICE_FUNC slc_result slc_sf_ellint_RC_r    (bool compute_err, slc_type x, slc_type y);                                  /* RC(x,y) = RF(x,y,y) degenerate case */
+DEVICE_FUNC slc_type   slc_sf_ellint_RC      (slc_type x, slc_type y);
+DEVICE_FUNC slc_result slc_sf_ellint_RJ_r    (bool compute_err, slc_type x, slc_type y, slc_type z, slc_type p);          /* RJ(x,y,z,p) fourth Carlson form */
+DEVICE_FUNC slc_type   slc_sf_ellint_RJ      (slc_type x, slc_type y, slc_type z, slc_type p);
+
+/* Complete elliptic integrals */
+DEVICE_FUNC slc_result slc_sf_ellint_Kcomp_r (bool compute_err, slc_type k);                                              /* K(k) complete elliptic 1st kind */
+DEVICE_FUNC slc_type   slc_sf_ellint_Kcomp   (slc_type k);                                                                /* K(k) = RF(0, 1−k², 1); A&S 17.3.34 near k=1 */
+DEVICE_FUNC slc_result slc_sf_ellint_Ecomp_r (bool compute_err, slc_type k);                                              /* E(k) complete elliptic 2nd kind */
+DEVICE_FUNC slc_type   slc_sf_ellint_Ecomp   (slc_type k);                                                                /* E(k) = RF(0,1−k²,1) − k²/3·RD(0,1−k²,1); A&S 17.3.36 near k=1 */
+DEVICE_FUNC slc_result slc_sf_ellint_Dcomp_r (bool compute_err, slc_type k);                                              /* D(π/2,k) = RD(0,1−k²,1)/3; internal helper for ellint_D periodicity */
+DEVICE_FUNC slc_type   slc_sf_ellint_Dcomp   (slc_type k);
+DEVICE_FUNC slc_result slc_sf_ellint_Pcomp_r (bool compute_err, slc_type k, slc_type n);                                  /* Π(n,k) = RF(0,1−k²,1) − n/3·RJ(0,1−k²,1,1+n) */
+DEVICE_FUNC slc_type   slc_sf_ellint_Pcomp   (slc_type k, slc_type n);
+
+/* Incomplete elliptic integrals */
+DEVICE_FUNC slc_result slc_sf_ellint_F_r     (bool compute_err, slc_type phi, slc_type k);                                /* F(φ,k) = sinφ·RF(cos²φ, 1−k²sin²φ, 1) + 2nc·K(k) */
+DEVICE_FUNC slc_type   slc_sf_ellint_F       (slc_type phi, slc_type k);
+DEVICE_FUNC slc_result slc_sf_ellint_E_r     (bool compute_err, slc_type phi, slc_type k);                                /* E(φ,k) = sinφ·RF − k²sin³φ/3·RD + 2nc·E(k) */
+DEVICE_FUNC slc_type   slc_sf_ellint_E       (slc_type phi, slc_type k);
+DEVICE_FUNC slc_result slc_sf_ellint_D_r     (bool compute_err, slc_type phi, slc_type k);                                /* D(φ,k) = sin³φ/3·RD(cos²φ,1−k²sin²φ,1) + 2nc·D(π/2,k) */
+DEVICE_FUNC slc_type   slc_sf_ellint_D       (slc_type phi, slc_type k);
+DEVICE_FUNC slc_result slc_sf_ellint_P_r     (bool compute_err, slc_type phi, slc_type k, slc_type n);                    /* P(φ,k,n) = sinφ·RF − n·sin³φ/3·RJ + 2nc·Π(n,k) */
+DEVICE_FUNC slc_type   slc_sf_ellint_P       (slc_type phi, slc_type k, slc_type n);
+
+/* Jacobi elliptic functions (gsl_sf_elljac) */
+
+DEVICE_FUNC slc_vec3_result slc_sf_elljac_r (bool compute_err, slc_type u, slc_type m); /* sn/cn/dn(u,m) → .val=(sn,cn,dn); no GSL error estimate */
+DEVICE_FUNC slc_vec3_type   slc_sf_elljac   (slc_type u, slc_type m);                   /* .x=sn, .y=cn, .z=dn */
 
 /* Hypergeometric functions (gsl_sf_hyperg) */
 
@@ -362,12 +431,34 @@ DEVICE_FUNC slc_type   slc_sf_hyperg_1F1_int   (slc_int_type m, slc_int_type n, 
 DEVICE_FUNC slc_result slc_sf_hyperg_U_int_r   (bool compute_err, slc_int_type m, slc_int_type n, slc_type x); /* U(m;n;x) with error estimate */
 DEVICE_FUNC slc_type   slc_sf_hyperg_U_int     (slc_int_type m, slc_int_type n, slc_type x);                   /* U(m;n;x) = 1/Γ(m) ∫₀^∞ e^(−xt) t^(m−1)(1+t)^(n−m−1) dt */
 
+DEVICE_FUNC slc_result slc_sf_hyperg_0F1_r         (bool compute_err, slc_type c, slc_type x);                           /* ₀F₁(;c;x) = Σ xᵏ/((c)_k k!) */
+DEVICE_FUNC slc_type   slc_sf_hyperg_0F1           (slc_type c, slc_type x);
+DEVICE_FUNC slc_result slc_sf_hyperg_1F1_r         (bool compute_err, slc_type a, slc_type b, slc_type x);               /* ₁F₁(a;b;x) = M(a;b;x) Kummer M */
+DEVICE_FUNC slc_type   slc_sf_hyperg_1F1           (slc_type a, slc_type b, slc_type x);
+DEVICE_FUNC slc_result slc_sf_hyperg_U_r           (bool compute_err, slc_type a, slc_type b, slc_type x);               /* U(a;b;x) Tricomi confluent hypergeometric */
+DEVICE_FUNC slc_type   slc_sf_hyperg_U             (slc_type a, slc_type b, slc_type x);
+DEVICE_FUNC slc_result slc_sf_hyperg_2F0_r         (bool compute_err, slc_type a, slc_type b, slc_type x);               /* ₂F₀(a,b;x) = (−1/x)^a·U(a,1+a−b,−1/x); x<0 only */
+DEVICE_FUNC slc_type   slc_sf_hyperg_2F0           (slc_type a, slc_type b, slc_type x);
+DEVICE_FUNC slc_result slc_sf_hyperg_2F1_r         (bool compute_err, slc_type a, slc_type b, slc_type c, slc_type x);  /* ₂F₁(a,b;c;x) Gauss hypergeometric, |x|<1 */
+DEVICE_FUNC slc_type   slc_sf_hyperg_2F1           (slc_type a, slc_type b, slc_type c, slc_type x);
+DEVICE_FUNC slc_result slc_sf_hyperg_2F1_conj_r    (bool compute_err, slc_type aR, slc_type aI, slc_type c, slc_type x); /* ₂F₁(aR+iaI,aR−iaI;c;x) conjugate-pair params */
+DEVICE_FUNC slc_type   slc_sf_hyperg_2F1_conj      (slc_type aR, slc_type aI, slc_type c, slc_type x);
+DEVICE_FUNC slc_result slc_sf_hyperg_2F1_renorm_r       (bool compute_err, slc_type a, slc_type b, slc_type c, slc_type x);  /* ₂F₁(a,b;c;x)/Γ(c) regularized */
+DEVICE_FUNC slc_type   slc_sf_hyperg_2F1_renorm         (slc_type a, slc_type b, slc_type c, slc_type x);
+DEVICE_FUNC slc_result slc_sf_hyperg_2F1_conj_renorm_r  (bool compute_err, slc_type aR, slc_type aI, slc_type c, slc_type x); /* ₂F₁_conj/Γ(c) */
+DEVICE_FUNC slc_type   slc_sf_hyperg_2F1_conj_renorm    (slc_type aR, slc_type aI, slc_type c, slc_type x);
+
 /* Mathieu characteristic values (gsl_sf_mathieu) — section 3c */
 
 DEVICE_FUNC slc_result slc_sf_mathieu_a_r (bool compute_err, int order, slc_type q); /* aₙ(q) with error estimate */
 DEVICE_FUNC slc_type   slc_sf_mathieu_a   (int order, slc_type q);                   /* aₙ(q) even Mathieu characteristic value */
 DEVICE_FUNC slc_result slc_sf_mathieu_b_r (bool compute_err, int order, slc_type q); /* bₙ(q) with error estimate */
 DEVICE_FUNC slc_type   slc_sf_mathieu_b   (int order, slc_type q);                   /* bₙ(q) odd Mathieu characteristic value, n≥1 */
+
+/* Coulomb wave functions (gsl_sf_coulomb) — section 3c */
+
+DEVICE_FUNC slc_result slc_sf_hydrogenicR_1_r (bool compute_err, slc_type Z, slc_type r); /* hydrogen 1s radial with error estimate */
+DEVICE_FUNC slc_type   slc_sf_hydrogenicR_1   (slc_type Z, slc_type r);                   /* 2Z^(3/2)·e^(−Zr) */
 
 
 
